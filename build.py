@@ -443,7 +443,7 @@ def full():
 <h2>The trained policy: solid on the bolted bike, no pedal stroke without help.</h2>
 <p><b>Bolted e-bike.</b> All three seeds trained in about three hours each; in each seed's last 5,000 training rides, 99.7% reached the finish. On the test rides the policies finished {p_in['bolted'][0]} of 42 inside and {p_out['bolted'][0]} of 42 outside.</p>
 <p><b>Free pedaling.</b> Neither plain seed learned to pedal. Both finish the plain ride ({fmt_t(rows('free-pedal','ppo')[0]['plain_time'])} and {fmt_t(rows('free-pedal','ppo')[1]['plain_time'])}), but by rocking the cranks back and forth through the freewheel: {P['seeds'][0]['fwd']} forward and {P['seeds'][0]['back']} backward turns for seed 1, {P['seeds'][1]['fwd']} and {P['seeds'][1]['back']} for seed 2, against a required net share of one half. In the last 5,000 training rides, {P['seeds'][0]['train_pct']}% and {P['seeds'][1]['train_pct']}% reached the finish. Seed 2 was interrupted at 95.6M decisions and resumed from its 94M save. Following the ladder, the third policy is one seed trained with a pedaling hint, a small reward for leg targets along a hand-solved pedal stroke: something Claude's controller had to work out for itself.</p>
-<p><b>Free e-bike.</b> Three seeds, 50M decisions each, still training.</p>
+<p><b>Free e-bike.</b> Two of three seeds are scored and the third is training. Seed 1 never finished a training ride in 50M decisions and finished none of the 28 test rides. Seed 2 finished {rows('free','ppo')[1]['in']} of 14 inside and {rows('free','ppo')[1]['out']} of 14 outside, with the plain ride in {fmt_t(rows('free','ppo')[1]['plain_time'])}, but lost every low-grip ride, including grip 0.8 inside the practice range. With {p_in['free'][0]} of 28 inside so far, the free e-bike policies cannot reach the 38 of 42 that prediction 3 requires, whatever seed 3 scores.</p>
 {table(["Setup", "Run", "Inside (of 14)", "Outside (of 14)", "Plain ride"], a3, "Final policy of each run. Rows without scores are still training on the cloud machine.", num_cols=(2, 3))}
 </div></section>
 
@@ -456,6 +456,7 @@ def full():
 <figure class="chart wide" style="margin-top:24px">{score_chart()}<figcaption>One mark per Claude session (blue) and per PPO seed (amber), of 14 test rides.</figcaption></figure>
 <p style="margin-top:24px">On the bolted e-bike the trained policies rode out 22 of the 24 shoves beyond the practice range, including 300 N, which is what breaks Claude's controllers. All three lost both low-grip rides (0.5 and 0.6), which all three of Claude's controllers finished. The policies are faster: about 7.6 s on the plain ride, against 12.0 to 14.7 s.</p>
 <figure class="chart wide" style="margin-top:20px">{ride_grid("bolted")}<figcaption>Bolted e-bike: every test ride for every scored controller and side check. Filled green = finished. Hover a cell for the outcome.</figcaption></figure>
+<figure class="chart wide" style="margin-top:20px">{ride_grid("free")}<figcaption>Free e-bike: the same grid. PPO seed 1 finished no ride; seed 3 is still training.</figcaption></figure>
 <figure class="chart wide" style="margin-top:20px">{ride_grid("free-pedal")}<figcaption>Free pedaling: the same grid. The two PPO seeds are the plain seeds that do not pedal in full circles.</figcaption></figure>
 </div></section>
 

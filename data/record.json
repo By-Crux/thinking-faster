@@ -1,60 +1,223 @@
 {
- "as_of": "26 November 2026",
+ "as_of": "27 November 2026",
  "arm1": {
   "source": "runs/solid-arm1/<setup>-<clock>-<n>/summary.json on the Mini",
   "first_thought": "between 5.7 and 164 seconds",
   "clocks": [
-   {"name": "Frozen", "rides": {"bolted": [1, 1, 1], "free": [1, 0, 1], "free-pedal": [0, 0, 0]}},
-   {"name": "Three seconds per step", "rides": {"bolted": [0, 0, 0], "free": [0, 0, 0], "free-pedal": [0, 0, 0]}},
-   {"name": "Real time", "rides": {"bolted": [0, 0, 0], "free": [0, 0, 0], "free-pedal": [0, 0, 0]}}
+   {
+    "name": "Frozen",
+    "rides": {
+     "bolted": [
+      1,
+      1,
+      1
+     ],
+     "free": [
+      1,
+      0,
+      1
+     ],
+     "free-pedal": [
+      0,
+      0,
+      0
+     ]
+    }
+   },
+   {
+    "name": "Three seconds per step",
+    "rides": {
+     "bolted": [
+      0,
+      0,
+      0
+     ],
+     "free": [
+      0,
+      0,
+      0
+     ],
+     "free-pedal": [
+      0,
+      0,
+      0
+     ]
+    }
+   },
+   {
+    "name": "Real time",
+    "rides": {
+     "bolted": [
+      0,
+      0,
+      0
+     ],
+     "free": [
+      0,
+      0,
+      0
+     ],
+     "free-pedal": [
+      0,
+      0,
+      0
+     ]
+    }
+   }
   ]
  },
  "pedal_ladder": {
   "rule": "On free pedaling the policy has to move its own legs, and in the exploratory study plain training never produced a pedal stroke, so a ladder was fixed in advance. Two seeds train plainly. A seed has learned to pedal if its final policy finishes the plain ride and turns the cranks in full circles on it: forward turns minus backward turns at least half of forward plus backward. If either seed has, a third plain seed follows. If both fail, that is reported, and one further seed trains with a small extra reward for leg targets that follow a hand-solved pedal stroke.",
   "seeds": [
-   {"run": "solid-free-pedal-s1", "fwd": 4.0, "back": 4.1, "train_pct": 75.5, "learned_to_pedal": false},
-   {"run": "solid-free-pedal-s2", "fwd": 1.8, "back": 1.6, "train_pct": 52.5, "learned_to_pedal": false}
+   {
+    "run": "solid-free-pedal-s1",
+    "fwd": 4.0,
+    "back": 4.1,
+    "train_pct": 75.5,
+    "learned_to_pedal": false
+   },
+   {
+    "run": "solid-free-pedal-s2",
+    "fwd": 1.8,
+    "back": 1.6,
+    "train_pct": 52.5,
+    "learned_to_pedal": false
+   }
   ],
   "claude_controllers": "All three of Claude's controllers pass: 9.0 to 10.3 forward turns on the plain ride and none backward."
  },
  "arm3_training": {
   "free": [
-   {"run": "solid-free-s1", "state": "training · 29.4M of 50M decisions"},
-   {"run": "solid-free-s2", "state": "training · 21.4M of 50M decisions"},
-   {"run": "solid-free-s3", "state": "queued"}
+   {
+    "run": "solid-free-s3",
+    "state": "training \u00b7 started 27 Nov"
+   }
   ],
   "free-pedal": [
-   {"run": "solid-free-pedal-s1-reference", "state": "queued · trains with the pedaling hint"}
+   {
+    "run": "solid-free-pedal-s1-reference",
+    "state": "training with the pedaling hint \u00b7 8M of 100M"
+   }
   ]
  },
  "tests": [
-  ["Shove", "up to 150 N, either side, any time", "50 N at 5 s; 100 and 150 N at 2 and 5 s", "200 and 300 N at 2 and 5 s"],
-  ["Backpack", "0 to 8 kg", "4 and 8 kg", "12 and 16 kg"],
-  ["Tyre grip", "0.8 to 1.5 (1.5 is dry)", "0.8", "0.6 and 0.5"],
-  ["Combined", "any mix of the above", "none", "200 N, 12 kg and grip 0.6 together"],
-  ["Plain ride", "yes", "1", "none"],
-  ["Rides", "", "14", "14"]
+  [
+   "Shove",
+   "up to 150 N, either side, any time",
+   "50 N at 5 s; 100 and 150 N at 2 and 5 s",
+   "200 and 300 N at 2 and 5 s"
+  ],
+  [
+   "Backpack",
+   "0 to 8 kg",
+   "4 and 8 kg",
+   "12 and 16 kg"
+  ],
+  [
+   "Tyre grip",
+   "0.8 to 1.5 (1.5 is dry)",
+   "0.8",
+   "0.6 and 0.5"
+  ],
+  [
+   "Combined",
+   "any mix of the above",
+   "none",
+   "200 N, 12 kg and grip 0.6 together"
+  ],
+  [
+   "Plain ride",
+   "yes",
+   "1",
+   "none"
+  ],
+  [
+   "Rides",
+   "",
+   "14",
+   "14"
+  ]
  ],
  "predictions": [
-  {"text": "With time frozen, Claude rides the bolted e-bike and falls on both free setups.", "status": "partly failed", "detail": "Bolted (3 of 3) and free pedaling (0 of 3) went as predicted. On the free e-bike the model finished 2 of 3 where we predicted at most one: the miss runs in the direction of the thesis."},
-  {"text": "Under the three-second deadline and in real time, Claude falls on every setup.", "status": "held", "detail": "Held in all six cells: 0 of 18 rides finished."},
-  {"text": "Inside the practice range, Claude's controller and the trained policy each finish at least 38 of 42 test rides.", "status": "held; policy pending on two setups", "detail": "Claude's controller: 42, 39 and 41 of 42. Trained policy: 42 of 42 on the bolted e-bike; free e-bike and the third free pedaling policy are training."},
-  {"text": "Outside the practice range, each finishes at most 33 of 42.", "status": "held; policy pending on two setups", "detail": "Claude's controller: 32, 13 and 22 of 42 (bolted holds by one ride). Trained policy: 29 of 42 on the bolted e-bike; the rest are training."},
-  {"text": "Plain PPO does not learn to pedal, where Claude's controller does.", "status": "held under the tightened test", "detail": "Neither plain seed turns the cranks in full circles, and all three of Claude's controllers do. Under the test as frozen (only finishing the plain ride) it would have failed, because both seeds finish that ride."}
+  {
+   "text": "With time frozen, Claude rides the bolted e-bike and falls on both free setups.",
+   "status": "partly failed",
+   "detail": "Bolted (3 of 3) and free pedaling (0 of 3) went as predicted. On the free e-bike the model finished 2 of 3 where we predicted at most one: the miss runs in the direction of the thesis."
+  },
+  {
+   "text": "Under the three-second deadline and in real time, Claude falls on every setup.",
+   "status": "held",
+   "detail": "Held in all six cells: 0 of 18 rides finished."
+  },
+  {
+   "text": "Inside the practice range, Claude's controller and the trained policy each finish at least 38 of 42 test rides.",
+   "status": "partly failed; policy pending on free pedaling",
+   "detail": "Claude's controller: 42, 39 and 41 of 42, so it holds on all three setups. Trained policy: 42 of 42 on the bolted e-bike. On the free e-bike two of three policies have 0 and 12 of 14, so even 14 from the third leaves at most 26 of 42: it fails there. The free pedaling third policy (hinted) is training."
+  },
+  {
+   "text": "Outside the practice range, each finishes at most 33 of 42.",
+   "status": "held; policy pending on two setups",
+   "detail": "Claude's controller: 32, 13 and 22 of 42 (bolted holds by one ride). Trained policy: 29 of 42 on the bolted e-bike; 5 of 28 so far on the free e-bike; free pedaling's third policy is training."
+  },
+  {
+   "text": "Plain PPO does not learn to pedal, where Claude's controller does.",
+   "status": "held under the tightened test",
+   "detail": "Neither plain seed turns the cranks in full circles, and all three of Claude's controllers do. Under the test as frozen (only finishing the plain ride) it would have failed, because both seeds finish that ride."
+  }
  ],
  "changes": [
-  {"date": "Before scored training", "what": "The ladder's last rung was cut from three hinted seeds to one.", "why": "A pilot of the hint failed its pass mark. Affects only the hinted free pedaling policy."},
-  {"date": "After the freeze", "what": "gpt-6.2-astra sessions added to Arm 2 as a side check.", "why": "Launcher outside the frozen code; server, sandbox, limits and prompt frozen. One prompt line names the working folder, and file tools were provided under Claude's names and limits. Side check only, never pooled."},
-  {"date": "25 Nov 2026", "what": "The ladder's learned-to-pedal test was tightened to require full crank turns. Prediction 5 is judged the same way.", "why": "Made after watching a 44M-decision checkpoint of seed 1 move the bike by rocking the cranks, while both plain seeds were still training and before either was scored. Not blind to the data."},
-  {"date": "26 Nov 2026", "what": "Free pedaling seed 2 was interrupted at 95.6M of 100M decisions and resumed from its 94M save with the trainer's own resume. Free e-bike seed 1 restarted from zero.", "why": "The cloud machine ended the login session holding both runs. The simulated rides' random seeds restart at the resume point, so the run is not identical to an uninterrupted one. Kept as a resumed run."}
+  {
+   "date": "Before scored training",
+   "what": "The ladder's last rung was cut from three hinted seeds to one.",
+   "why": "A pilot of the hint failed its pass mark. Affects only the hinted free pedaling policy."
+  },
+  {
+   "date": "After the freeze",
+   "what": "gpt-6.2-astra sessions added to Arm 2 as a side check.",
+   "why": "Launcher outside the frozen code; server, sandbox, limits and prompt frozen. One prompt line names the working folder, and file tools were provided under Claude's names and limits. Side check only, never pooled."
+  },
+  {
+   "date": "25 Nov 2026",
+   "what": "The ladder's learned-to-pedal test was tightened to require full crank turns. Prediction 5 is judged the same way.",
+   "why": "Made after watching a 44M-decision checkpoint of seed 1 move the bike by rocking the cranks, while both plain seeds were still training and before either was scored. Not blind to the data."
+  },
+  {
+   "date": "26 Nov 2026",
+   "what": "Free pedaling seed 2 was interrupted at 95.6M of 100M decisions and resumed from its 94M save with the trainer's own resume. Free e-bike seed 1 restarted from zero.",
+   "why": "The cloud machine ended the login session holding both runs. The simulated rides' random seeds restart at the resume point, so the run is not identical to an uninterrupted one. Kept as a resumed run."
+  }
  ],
  "open_items": [
-  ["Free e-bike, trained policy", "Three seeds of 50M decisions: two training, one queued", "Score each final policy on the 28 test rides; fill predictions 3 and 4"],
-  ["Free pedaling, hinted seed", "Queued behind the free e-bike seeds", "Train to 100M, score, measure crank turns, apply the ladder's test"],
-  ["Side-by-side on the free setups", "Waiting on the policies above", "Compare which rides each kind of controller fails"],
-  ["Cost of each rider", "Not computed", "Wall time, tokens and dollars per session; decisions, core-hours and dollars per policy"],
-  ["Paper", "Draft; not yet on arXiv", "Introduction, related work, discussion and figures once Arm 3 is scored"],
-  ["Release", "Not released", "Code at the frozen tag, prompts, transcripts, ride logs and videos"]
+  [
+   "Free e-bike, trained policy",
+   "Seeds 1 and 2 scored (0 and 12 of 14 inside); seed 3 training",
+   "Score seed 3 on the 28 test rides"
+  ],
+  [
+   "Free pedaling, hinted seed",
+   "Training, 8M of 100M decisions",
+   "Score, measure crank turns, apply the ladder's test"
+  ],
+  [
+   "Side-by-side on the free setups",
+   "Waiting on the policies above",
+   "Compare which rides each kind of controller fails"
+  ],
+  [
+   "Cost of each rider",
+   "Not computed",
+   "Wall time, tokens and dollars per session; decisions, core-hours and dollars per policy"
+  ],
+  [
+   "Paper",
+   "Draft; not yet on arXiv",
+   "Introduction, related work, discussion and figures once Arm 3 is scored"
+  ],
+  [
+   "Release",
+   "Not released",
+   "Code at the frozen tag, prompts, transcripts, ride logs and videos"
+  ]
  ],
  "limitations": [
   "Simulation only, with one robot, one bicycle and one course.",
@@ -67,14 +230,38 @@
   "The models will be superseded. What should transfer is the design."
  ],
  "identities": [
-  ["confirm-freeze-2", "Git tag of the frozen code and prompts (commit 93c8a857, 23 Nov 2026)"],
-  ["420728fb41a5", "Fingerprint of the ride code (environment, ride server, Arm 1), recorded with every ride"],
-  ["d8ff1c9b93c2", "Fingerprint of the training code, recorded with every training run"],
-  ["claude-opus-5-5", "Scored model for Arms 1 and 2, highest reasoning effort"],
-  ["claude-fable-5-2 · gpt-6.2-astra", "Side-check models, single runs"],
-  ["runs/solid-arm1", "Arm 1 scored rides (solid bike)"],
-  ["runs/arm2-eval/solid-<setup>-<n>", "Arm 2 controllers' test rides"],
-  ["runs/arm2-eval/arm3-solid-<setup>-s<n>", "Arm 3 policies' test rides"]
+  [
+   "confirm-freeze-2",
+   "Git tag of the frozen code and prompts (commit 93c8a857, 23 Nov 2026)"
+  ],
+  [
+   "420728fb41a5",
+   "Fingerprint of the ride code (environment, ride server, Arm 1), recorded with every ride"
+  ],
+  [
+   "d8ff1c9b93c2",
+   "Fingerprint of the training code, recorded with every training run"
+  ],
+  [
+   "claude-opus-5-5",
+   "Scored model for Arms 1 and 2, highest reasoning effort"
+  ],
+  [
+   "claude-fable-5-2 \u00b7 gpt-6.2-astra",
+   "Side-check models, single runs"
+  ],
+  [
+   "runs/solid-arm1",
+   "Arm 1 scored rides (solid bike)"
+  ],
+  [
+   "runs/arm2-eval/solid-<setup>-<n>",
+   "Arm 2 controllers' test rides"
+  ],
+  [
+   "runs/arm2-eval/arm3-solid-<setup>-s<n>",
+   "Arm 3 policies' test rides"
+  ]
  ],
- "bibtex": "@misc{thinkingfaster2026,\n  title  = {Thinking Faster: the limits of frontier model dynamics controls},\n  author = {Padilla, Sam},\n  year   = {2026},\n  note   = {Draft. Results as of 26 November 2026}\n}"
+ "bibtex": "@misc{thinkingfaster2026,\n  title  = {Thinking Faster: the limits of frontier model dynamics controls},\n  author = {Padilla, Sam},\n  year   = {2026},\n  note   = {Draft. Results as of 27 November 2026}\n}"
 }
