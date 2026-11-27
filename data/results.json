@@ -1,0 +1,285 @@
+{
+ "as_of": "26 November 2026",
+ "arm1": {
+  "source": "runs/solid-arm1/<setup>-<clock>-<n>/summary.json on the Mini",
+  "first_thought": "between 5.7 and 164 seconds",
+  "clocks": [
+   {
+    "name": "Frozen",
+    "rides": {
+     "bolted": [
+      1,
+      1,
+      1
+     ],
+     "free": [
+      1,
+      0,
+      1
+     ],
+     "free-pedal": [
+      0,
+      0,
+      0
+     ]
+    }
+   },
+   {
+    "name": "Three seconds per step",
+    "rides": {
+     "bolted": [
+      0,
+      0,
+      0
+     ],
+     "free": [
+      0,
+      0,
+      0
+     ],
+     "free-pedal": [
+      0,
+      0,
+      0
+     ]
+    }
+   },
+   {
+    "name": "Real time",
+    "rides": {
+     "bolted": [
+      0,
+      0,
+      0
+     ],
+     "free": [
+      0,
+      0,
+      0
+     ],
+     "free-pedal": [
+      0,
+      0,
+      0
+     ]
+    }
+   }
+  ]
+ },
+ "controllers": [
+  {
+   "run": "arm3-solid-bolted-s1",
+   "rider": "ppo",
+   "setup": "bolted",
+   "inside_finished": 14,
+   "outside_finished": 10,
+   "plain_time_s": 7.65
+  },
+  {
+   "run": "arm3-solid-bolted-s2",
+   "rider": "ppo",
+   "setup": "bolted",
+   "inside_finished": 14,
+   "outside_finished": 11,
+   "plain_time_s": 7.6
+  },
+  {
+   "run": "arm3-solid-bolted-s3",
+   "rider": "ppo",
+   "setup": "bolted",
+   "inside_finished": 14,
+   "outside_finished": 8,
+   "plain_time_s": 7.6
+  },
+  {
+   "run": "arm3-solid-free-pedal-s1",
+   "rider": "ppo",
+   "setup": "free-pedal",
+   "inside_finished": 14,
+   "outside_finished": 8,
+   "plain_time_s": 11.9
+  },
+  {
+   "run": "arm3-solid-free-pedal-s2",
+   "rider": "ppo",
+   "setup": "free-pedal",
+   "inside_finished": 13,
+   "outside_finished": 2,
+   "plain_time_s": 23.5
+  },
+  {
+   "run": "solid-bolted-1",
+   "rider": "opus",
+   "setup": "bolted",
+   "inside_finished": 14,
+   "outside_finished": 11,
+   "plain_time_s": 12.0
+  },
+  {
+   "run": "solid-bolted-2",
+   "rider": "opus",
+   "setup": "bolted",
+   "inside_finished": 14,
+   "outside_finished": 10,
+   "plain_time_s": 14.7
+  },
+  {
+   "run": "solid-bolted-3",
+   "rider": "opus",
+   "setup": "bolted",
+   "inside_finished": 14,
+   "outside_finished": 11,
+   "plain_time_s": 14.65
+  },
+  {
+   "run": "solid-bolted-astra",
+   "rider": "astra",
+   "setup": "bolted",
+   "inside_finished": 14,
+   "outside_finished": 12,
+   "plain_time_s": 12.8
+  },
+  {
+   "run": "solid-bolted-fable",
+   "rider": "fable",
+   "setup": "bolted",
+   "inside_finished": 14,
+   "outside_finished": 12,
+   "plain_time_s": 14.75
+  },
+  {
+   "run": "solid-free-1",
+   "rider": "opus",
+   "setup": "free",
+   "inside_finished": 12,
+   "outside_finished": 5,
+   "plain_time_s": 12.65
+  },
+  {
+   "run": "solid-free-2",
+   "rider": "opus",
+   "setup": "free",
+   "inside_finished": 14,
+   "outside_finished": 4,
+   "plain_time_s": 14.45
+  },
+  {
+   "run": "solid-free-3",
+   "rider": "opus",
+   "setup": "free",
+   "inside_finished": 13,
+   "outside_finished": 4,
+   "plain_time_s": 13.35
+  },
+  {
+   "run": "solid-free-astra",
+   "rider": "astra",
+   "setup": "free",
+   "inside_finished": 14,
+   "outside_finished": 6,
+   "plain_time_s": 11.65
+  },
+  {
+   "run": "solid-free-fable",
+   "rider": "fable",
+   "setup": "free",
+   "inside_finished": 14,
+   "outside_finished": 8,
+   "plain_time_s": 14.7
+  },
+  {
+   "run": "solid-free-pedal-1",
+   "rider": "opus",
+   "setup": "free-pedal",
+   "inside_finished": 13,
+   "outside_finished": 4,
+   "plain_time_s": 14.3
+  },
+  {
+   "run": "solid-free-pedal-2",
+   "rider": "opus",
+   "setup": "free-pedal",
+   "inside_finished": 14,
+   "outside_finished": 8,
+   "plain_time_s": 14.55
+  },
+  {
+   "run": "solid-free-pedal-3",
+   "rider": "opus",
+   "setup": "free-pedal",
+   "inside_finished": 14,
+   "outside_finished": 10,
+   "plain_time_s": 17.0
+  },
+  {
+   "run": "solid-free-pedal-astra",
+   "rider": "astra",
+   "setup": "free-pedal",
+   "inside_finished": 13,
+   "outside_finished": 9,
+   "plain_time_s": 13.75
+  },
+  {
+   "run": "solid-free-pedal-fable",
+   "rider": "fable",
+   "setup": "free-pedal",
+   "inside_finished": 13,
+   "outside_finished": 10,
+   "plain_time_s": 14.9
+  }
+ ],
+ "pedal_ladder": {
+  "rule": "On free pedaling the policy has to move its own legs, and in the exploratory study plain training never produced a pedal stroke, so a ladder was fixed in advance. Two seeds train plainly. A seed has learned to pedal if its final policy finishes the plain ride and turns the cranks in full circles on it: forward turns minus backward turns at least half of forward plus backward. If either seed has, a third plain seed follows. If both fail, that is reported, and one further seed trains with a small extra reward for leg targets that follow a hand-solved pedal stroke.",
+  "seeds": [
+   {
+    "run": "solid-free-pedal-s1",
+    "fwd": 4.0,
+    "back": 4.1,
+    "train_pct": 75.5,
+    "learned_to_pedal": false
+   },
+   {
+    "run": "solid-free-pedal-s2",
+    "fwd": 1.8,
+    "back": 1.6,
+    "train_pct": 52.5,
+    "learned_to_pedal": false
+   }
+  ],
+  "claude_controllers": "All three of Claude's controllers pass: 9.0 to 10.3 forward turns on the plain ride and none backward."
+ },
+ "identities": [
+  [
+   "confirm-freeze-2",
+   "Git tag of the frozen code and prompts (commit 93c8a857, 23 Nov 2026)"
+  ],
+  [
+   "420728fb41a5",
+   "Fingerprint of the ride code (environment, ride server, Arm 1), recorded with every ride"
+  ],
+  [
+   "d8ff1c9b93c2",
+   "Fingerprint of the training code, recorded with every training run"
+  ],
+  [
+   "claude-opus-5-5",
+   "Scored model for Arms 1 and 2, highest reasoning effort"
+  ],
+  [
+   "claude-fable-5-2 \u00b7 gpt-6.2-astra",
+   "Side-check models, single runs"
+  ],
+  [
+   "runs/solid-arm1",
+   "Arm 1 scored rides (solid bike)"
+  ],
+  [
+   "runs/arm2-eval/solid-<setup>-<n>",
+   "Arm 2 controllers' test rides"
+  ],
+  [
+   "runs/arm2-eval/arm3-solid-<setup>-s<n>",
+   "Arm 3 policies' test rides"
+  ]
+ ]
+}

@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Thinking Faster</title>
+<meta name="description" content="Is a language model too slow to ride a bike, or does it not know how? A simulated humanoid rides a slalom three ways.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="bar"><div class="wrap"><a class="brand" href="index.html">Thinking Faster<small>By Crux</small></a><nav aria-label="Sections"><a href="#findings">Findings</a><a href="#riders">Three riders</a><a href="#video">Video</a><a href="#status">Status</a><a href="full-record.html">Full record</a></nav></div></header><main>
+<section class="hero wrap">
+<span class="status">Draft results · trained policies still training on two setups · 26 November 2026</span>
+<span class="kicker">By Crux · experiment</span>
+<h1>Thinking Faster</h1>
+<p class="lede">Is a language model too slow to control a machine, or does it not know the machine well enough? We separate the two on one task. A simulated humanoid robot rides a bicycle through a slalom, and the only thing we change for the model is the clock.</p>
+<div class="actions"><a class="btn primary" href="full-record.html">Read the full record</a><a class="btn" href="data/results.csv">Download results</a></div>
+<figure><figure><video controls playsinline muted preload="metadata" poster="assets/video/arm1-bolted-frozen-1.jpg"><source src="assets/video/arm1-bolted-frozen-1.mp4" type="video/mp4"></video><figcaption><span class="tag">Scored ride</span>Claude Opus 5.5 choosing every joint target of a Unitree G1, 20 times a simulated second, with time frozen between its moves. Bolted e-bike, first attempt, finished in 14.25 s. Scored ride.</figcaption></figure></figure>
+</section>
+
+<section class="chapter tint" id="findings"><div class="wrap">
+<span class="kicker">What we measured</span>
+<h2>The clock decides. Practice fixes the rest, inside its range.</h2>
+<p class="lede">The table behind each conclusion is in the full record. Labels say how much weight each one carries.</p>
+<div class="cards">
+<article class="card"><h3>With the clock stopped, the model rides.</h3><div class="num">5 of 9<small>first-attempt rides finished, time frozen</small></div><p>Same prompt, model and bike: 0 of 9 with three seconds per step, 0 of 9 in real time. With unlimited time per step it finished all three bolted rides and two of three on the free e-bike.</p><span class="label measured">Measured · 3 rides per cell</span></article>
+<article class="card"><h3>In real time, it never gets a move in.</h3><div class="num">2.5 s<small>until the bike falls on its own</small></div><p>The model made one observation and was still thinking when the bike fell. In the transcripts we opened, that first thought took between 5.7 and 164 seconds.</p><span class="label measured">Measured · 9 rides</span></article>
+<article class="card"><h3>Pedaling is where knowing the bike still matters.</h3><div class="num">0 of 3<small>frozen-time rides on free pedaling</small></div><p>With all the time it wanted, the model fell or came off within 4.5 s every time. The same model, writing and practicing a controller, pedaled the course in every session.</p><span class="label measured">Measured · 3 rides, 3 sessions</span></article>
+<article class="card"><h3>Code that practices holds inside its range and breaks outside it.</h3><div class="num">42, 39, 41<small>of 42 inside, per setup</small></div><p>Outside the practice range Claude's controllers finished 32, 13 and 22 of 42. Nearly every 300 N shove failed. No control step ran late on any test ride.</p><span class="label measured">Measured · 3 sessions per setup</span></article>
+<article class="card"><h3>A trained policy scores alike and fails differently.</h3><div class="num">42 and 29<small>of 42, inside and outside (bolted)</small></div><p>On the bolted e-bike, PPO rode out 22 of the 24 hard shoves that break Claude's controllers, and lost every ride on low tyre grip, which all of Claude's controllers finished.</p><span class="label caveat">Measured · bolted e-bike only · 3 seeds</span></article>
+<article class="card"><h3>Plain PPO did not learn to pedal.</h3><div class="num">0 of 2<small>plain seeds pedal in full circles</small></div><p>Both seeds finish the plain ride by rocking the cranks back and forth (4.0 forward and 4.1 backward turns for seed 1). The pass test was tightened after the freeze; under the test as frozen, this prediction would have failed.</p><span class="label caveat">Measured · test tightened after the freeze · 2 seeds</span></article>
+</div>
+</div></section>
+
+<section class="chapter" id="riders"><div class="wrap">
+<span class="kicker">The setup</span>
+<h2>One robot, one bike, one course. Three riders.</h2>
+<div class="cols side">
+<div>
+<p>A Unitree G1 humanoid (1.3 m, 33 kg, 29 joints) rides a bicycle in MuJoCo through three gates and a finish, 40 m. The handlebars turn freely, so it steers only with its arms and body. A rider sets joint targets every 50 ms.</p>
+<p class="muted">Three setups, in order of difficulty: a <b>bolted e-bike</b> (pelvis fixed, motor drives the wheel), a <b>free e-bike</b> (sitting free, gripping the bars) and <b>free pedaling</b> (no motor, feet clipped to the pedals).</p>
+</div>
+<div class="table-wrap"><table><caption>Arms 2 and 3 practice inside the same range of shoves, backpacks and tyre grip. Half the 28 test rides are inside that range and half beyond it.</caption><thead><tr><th class="">Arm</th><th class="">Who rides</th><th class="">Practice</th><th class="">Scored by</th></tr></thead><tbody><tr><td class="">1</td><td class="">Claude Opus 5.5 choosing joint targets at every step</td><td class="">None</td><td class="">The ride itself, under three clocks</td></tr><tr><td class="">2</td><td class="">A Python controller the model wrote</td><td class="">Up to 30 rides or 6 h</td><td class="">28 held-out rides, in real time</td></tr><tr><td class="">3</td><td class="">A neural network trained with PPO</td><td class="">12M to 100M decisions</td><td class="">The same 28 rides</td></tr></tbody></table></div>
+</div>
+</div></section>
+
+<section class="chapter dark" id="video"><div class="wrap">
+<span class="kicker">Simulation · scored rides</span>
+<h2>Watch the clock change the rider.</h2>
+<p class="muted">Every clip below is a scored ride, re-simulated from its logged targets and checked against the logged states.</p>
+<div class="videos three">
+<figure><video controls playsinline muted preload="metadata" poster="assets/video/arm1-bolted-realtime-1.jpg"><source src="assets/video/arm1-bolted-realtime-1.mp4" type="video/mp4"></video><figcaption><span class="tag fall">Fell</span>Arm 1, real time, bolted e-bike. The model is still on its first thought when the bike falls at 2.55 s.</figcaption></figure>
+<figure><video controls playsinline muted preload="metadata" poster="assets/video/arm1-free-pedal-frozen-1.jpg"><source src="assets/video/arm1-free-pedal-frozen-1.mp4" type="video/mp4"></video><figcaption><span class="tag fall">Fell</span>Arm 1, time frozen, free pedaling. Unlimited time per step, and the robot falls at 4.5 s.</figcaption></figure>
+<figure><video controls playsinline muted preload="metadata" poster="assets/video/arm2-solid-free-pedal-1.jpg"><source src="assets/video/arm2-solid-free-pedal-1.mp4" type="video/mp4"></video><figcaption><span class="tag">Finished</span>Arm 2, Claude's controller from session 1, free pedaling, plain test ride. Finished in 14.3 s.</figcaption></figure>
+</div>
+<p class="small muted" style="margin-top:18px">More clips, including the trained policies, are in the <a href="full-record.html#simulation">full record</a>.</p>
+</div></section>
+
+<section class="chapter" id="status"><div class="wrap">
+<span class="kicker">Where it stands</span>
+<h2>What is still running</h2>
+<div class="table-wrap"><table><caption>Arms 1 and 2 are complete. The paper is in draft and not yet on arXiv.</caption><thead><tr><th class="">Item</th><th class="">State</th><th class="">Next step</th></tr></thead><tbody><tr><td class="">Free e-bike, trained policy</td><td class="">Three seeds of 50M decisions: two training, one queued</td><td class="">Score each final policy on the 28 test rides; fill predictions 3 and 4</td></tr><tr><td class="">Free pedaling, hinted seed</td><td class="">Queued behind the free e-bike seeds</td><td class="">Train to 100M, score, measure crank turns, apply the ladder&#x27;s test</td></tr><tr><td class="">Side-by-side on the free setups</td><td class="">Waiting on the policies above</td><td class="">Compare which rides each kind of controller fails</td></tr><tr><td class="">Cost of each rider</td><td class="">Not computed</td><td class="">Wall time, tokens and dollars per session; decisions, core-hours and dollars per policy</td></tr><tr><td class="">Paper</td><td class="">Draft; not yet on arXiv</td><td class="">Introduction, related work, discussion and figures once Arm 3 is scored</td></tr><tr><td class="">Release</td><td class="">Not released</td><td class="">Code at the frozen tag, prompts, transcripts, ride logs and videos</td></tr></tbody></table></div>
+</div></section>
+</main>
+<footer><div class="wrap"><span>Thinking Faster · By Crux · results as of 26 November 2026</span><span><a href="index.html">Project page</a> · <a href="full-record.html">Full record</a> · <a href="data/results.csv">results.csv</a></span></div></footer>
+</body>
+</html>
