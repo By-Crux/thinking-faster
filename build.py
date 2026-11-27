@@ -185,7 +185,7 @@ def bar(links):
 
 
 def footer():
-    return f"""<footer><div class="wrap"><span>Thinking Faster · By Crux · results as of {e(REC["as_of"])}</span><span><a href="index.html">Project page</a> · <a href="full-record.html">Full record</a> · <a href="data/results.csv">results.csv</a></span></div></footer>
+    return f"""<footer><div class="wrap"><span>Thinking Faster · Sam Padilla · By Crux · results as of {e(REC["as_of"])}</span><span><a href="index.html">Project page</a> · <a href="full-record.html">Full record</a> · <a href="data/results.csv">results.csv</a></span></div></footer>
 </body>
 </html>
 """
@@ -248,7 +248,7 @@ def index():
     o.append(f"""<main>
 <section class="hero wrap">
 <span class="status">Draft results · trained policies still training on two setups · {e(REC["as_of"])}</span>
-<span class="kicker">By Crux · experiment</span>
+<span class="kicker">Sam Padilla · By Crux · experiment</span>
 <h1>Thinking Faster</h1>
 <p class="lede">Is a language model too slow to control a machine, or does it not know the machine well enough? We separate the two on one task. A simulated humanoid robot rides a bicycle through a slalom, and the only thing we change for the model is the clock.</p>
 <div class="actions"><a class="btn primary" href="full-record.html">Read the full record</a><a class="btn" href="data/results.csv">Download results</a></div>
@@ -356,7 +356,7 @@ def full():
 <span class="kicker">Thinking Faster · full research record</span>
 <h1>Methods, results and the record behind them</h1>
 <p class="lede">Two reasons are usually given for why language models do not control machines at the level of motor commands. One is speed: a bicycle needs a decision every 50 ms, and a frontier model takes seconds to minutes. The other is grounding: the model may not know the dynamics well enough, however long it thinks. They call for different remedies and are rarely tested apart. This experiment tests them apart.</p>
-<p class="byline">By Crux · predictions fixed and code frozen before any scored run · tag <span class="mono">confirm-freeze-2</span></p>
+<p class="byline">Sam Padilla · By Crux · predictions fixed and code frozen before any scored run · tag <span class="mono">confirm-freeze-2</span></p>
 </section>
 
 <section class="chapter tint" id="setup"><div class="wrap">

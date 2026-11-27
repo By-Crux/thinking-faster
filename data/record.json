@@ -76,5 +76,5 @@
   ["runs/arm2-eval/solid-<setup>-<n>", "Arm 2 controllers' test rides"],
   ["runs/arm2-eval/arm3-solid-<setup>-s<n>", "Arm 3 policies' test rides"]
  ],
- "bibtex": "@misc{thinkingfaster2026,\n  title  = {Thinking Faster: the limits of frontier model dynamics controls},\n  author = {{By Crux}},\n  year   = {2026},\n  note   = {Draft. Results as of 26 November 2026}\n}"
+ "bibtex": "@misc{thinkingfaster2026,\n  title  = {Thinking Faster: the limits of frontier model dynamics controls},\n  author = {Padilla, Sam},\n  year   = {2026},\n  note   = {Draft. Results as of 26 November 2026}\n}"
 }
