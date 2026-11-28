@@ -654,12 +654,11 @@ def render(g):
   </figure>
 
   <h3 class="sub">Against code as policy</h3>
-  <p>Both ride the same 28 test rides. Inside the practice range the trained policies finished {p_in['bolted'][0]}, {p_in['free'][0]} and {p_in['free-pedal'][0]} of 42 on the three setups, against {c_in['bolted']}, {c_in['free']} and {c_in['free-pedal']} for Claude's controllers. Beyond it they finished {p_out['bolted'][0]}, {p_out['free'][0]} and {p_out['free-pedal'][0]}, against {c_out['bolted']}, {c_out['free']} and {c_out['free-pedal']}.</p>
+  <p>Every controller rides the same 28 test rides, 14 inside the practice range and 14 beyond it.</p>
   <figure class="panel">
     {score_figure(g)}
     <figcaption><b>Figure {next(F)}.</b> Share of the test rides finished, 14 per controller. Claude Opus 5.5 and PPO have three sessions or seeds each (of 42 rides); the Fable 5.2 and gpt-6.2-astra side checks one session each (of 14). Bars are shares so the two compare; the labels give the counts.</figcaption>
   </figure>
-  {table(["Setup", "Claude's controller · inside", "Trained policy · inside", "Claude's controller · beyond", "Trained policy · beyond"], score_rows, "Totals of 42, with per-session or per-seed counts of 14 in brackets. On free pedaling the third policy is the hinted seed.")}
   <p>The two kinds of controller lose different rides. On every setup the trained policies rode out more of the hardest shoves, and Claude's controllers kept more of the low-grip rides. On the e-bikes the policies that learned were also faster: about 7.6 s on the plain ride, against 12.0 to 14.7 s for Claude's controllers.</p>
   {table(["Setup", "300 N shoves · Claude", "300 N shoves · PPO", "Grip 0.5 and 0.6 · Claude", "Grip 0.5 and 0.6 · PPO"], profile_rows, "Rides finished across three sessions or three seeds: four 300 N shoves and two low-grip rides each, all beyond the practice range. On the free e-bike two of the three PPO seeds finished no test ride at all.")}
   <h3 class="sub">What each costs</h3>
