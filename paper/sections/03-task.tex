@@ -2,7 +2,16 @@
 \label{sec:task}
 
 \paragraph{Robot, bike and course.}
-A Unitree G1 humanoid, 1.3\m{} tall and 33\kg{} with 29 actuated joints, rides a bicycle in the MuJoCo physics simulator \citep{todorov2012mujoco}, using the G1 model from MuJoCo Menagerie \citep{menagerie2022github}. Each joint has a position servo with the real robot's torque limit. A rider sets target angles for the joints once every 50 milliseconds, which is 20 decisions a second. The bicycle has no steering motor: the handlebars turn freely, so the robot steers only through its arms and body. The bicycle is modelled on a kid's 22-inch city bike sized for the robot: 0.28\m{} wheel radius, a 0.88\m{} wheelbase, 0.07\m{} of trail and a steering axis tilted 19 degrees from vertical. The e-bike weighs 12.3\kg{}, including a 4\kg{} motor and battery, and its rear hub motor is capped at 40\,N\,m. The pedal bike weighs 8.3\kg{}. Its 0.14\m{} cranks drive the rear wheel through a chain, two wheel turns per crank turn, with a freewheel that passes at most 70\,N\,m to the wheel; a rolling resistance coefficient of 0.015 and a drag area of 0.5\,m$^2$ slow it down. The tyres' friction coefficient is 1.5, dry, unless a ride lowers it. % bike.py LAYOUT["mock"], MOTOR_TORQUE, PEDAL_SADDLE_DROP; env.py CHAIN_*, ROLLING, DRAG_AREA; masses from MuJoCo on bike.make("mock").
+% bike.py LAYOUT["mock"], MOTOR_TORQUE, PEDAL_SADDLE_DROP; env.py CHAIN_*, ROLLING, DRAG_AREA; masses from MuJoCo on bike.make("mock").
+A Unitree G1 humanoid, 1.3\m{} tall and 33\kg{} with 29 actuated joints, rides a bicycle in the MuJoCo physics simulator \citep{todorov2012mujoco}, using the G1 model from MuJoCo Menagerie \citep{menagerie2022github}.
+Each joint has a position servo with the real robot's torque limit.
+A rider sets target angles for the joints once every 50 milliseconds, which is 20 decisions a second.
+The bicycle has no steering motor: the handlebars turn freely, so the robot steers only through its arms and body.
+The bicycle is modelled on a kid's 22-inch city bike sized for the robot: 0.28\m{} wheel radius, a 0.88\m{} wheelbase, 0.07\m{} of trail and a steering axis tilted 19 degrees from vertical.
+The e-bike weighs 12.3\kg{}, including a 4\kg{} motor and battery, and its rear hub motor is capped at 40\,N\,m.
+The pedal bike weighs 8.3\kg{}.
+Its 0.14\m{} cranks drive the rear wheel through a chain, two wheel turns per crank turn, with a freewheel that passes at most 70\,N\,m to the wheel; a rolling resistance coefficient of 0.015 and a drag area of 0.5\,m$^2$ slow it down.
+The tyres' friction coefficient is 1.5, dry, unless a ride lowers it.
 
 The course is a slalom of three gates and a finish, 40\m{} long.
 The gates stand 10, 20 and 30\m{} ahead of the start, offset 2.5\m{} to the left, right and left of the centre line, and the finish is straight ahead at 40\m{}.
@@ -16,13 +25,13 @@ On the free setups the robot also falls off the bike if its hips rise more than 
 The same course is ridden in three setups, in order of difficulty.
 \begin{itemize}
   \item \textbf{Bolted e-bike.} The robot's pelvis is fixed to the frame, its feet are welded to the pedals and its hands are pinned to the grips, so it cannot come off; it can still fall over with the bike.
-    A rear hub motor drives the wheel.
-    The rider sets a speed with a throttle and steers.
+A rear hub motor drives the wheel.
+The rider sets a speed with a throttle and steers.
   \item \textbf{Free e-bike.} The robot sits on the saddle with nothing holding it there but its weight and friction, with its feet resting on the pedals, and grips the handlebar with its hands.
-    A hand lets go if it is pulled harder than about 100\N{}.
-    The motor still drives the wheel, so the rider has to stay on the bike as well as keep it up.
+A hand lets go if it is pulled harder than about 100\N{}.
+The motor still drives the wheel, so the rider has to stay on the bike as well as keep it up.
   \item \textbf{Free pedaling.} The robot sits free as above, there is no motor, and its feet are clipped to the pedals; a clip lets go if pulled harder than 1{,}000\N{} or twisted harder than 55\,N\,m.
-    Turning the cranks drives the rear wheel through a chain and a freewheel, and the bike slows from rolling resistance and drag, so the rider has to pedal to keep moving.
+Turning the cranks drives the rear wheel through a chain and a freewheel, and the bike slows from rolling resistance and drag, so the rider has to pedal to keep moving.
 \end{itemize}
 
 \paragraph{A solid bike.}
@@ -58,7 +67,7 @@ Rides & & 14 & 14 \\
 \bottomrule
 \end{tabular}
 \caption{What a practicing rider may practice on, and the 28 held-out test rides.
-  Every shove is tested from both sides.}
+Every shove is tested from both sides.}
 \label{tab:range}
 \end{table*}
 
@@ -66,7 +75,7 @@ Rides & & 14 & 14 \\
 \centering
 \includegraphics[width=\linewidth]{figures/task.pdf}
 \caption{(a) The course from above: three gates 10, 20 and 30\m{} ahead, offset 2.5\m{} left, right and left, each two solid posts 3\m{} apart, and the finish at 40\m{}.
-  (b)--(d) The robot on the bike at the start of a ride in the three setups, from its left.
-  Orange marks where it is held: the grips in every setup, the pelvis and feet on the bolted e-bike, and the clipped-in pedals on free pedaling.}
+(b)--(d) The robot on the bike at the start of a ride in the three setups, from its left.
+Orange marks where it is held: the grips in every setup, the pelvis and feet on the bolted e-bike, and the clipped-in pedals on free pedaling.}
 \label{fig:task}
 \end{figure*}

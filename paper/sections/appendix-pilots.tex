@@ -37,7 +37,15 @@ The pass marks are quoted from the plan, and the measured values are from the ru
 \end{table}
 
 \paragraph{1. Machine and speed.}
-The plan asked for a Google Cloud machine with at least 64 vCPUs for each training run, a speed measurement, and a new cost estimate. The machine was a GCP n2-standard-64 at \$3.11 an hour list price (from the handoff notes, not from a run folder). The benchmark (\path{bench/bench_g1.py 64 12}) ran on 24 November 2026 at 17:28 UTC, on the machine in us-central1-a under Ubuntu 24.04. It reported physics steps of 2\,ms: 15{,}886 a second on one process, and 606{,}411 a second in total across 64 processes. A decision is 50\,ms, or 25 steps, so 64 processes simulate about 24{,}300 decisions a second before any learning; training runs far slower. In the same session the test suite ran with 184 passing, 6 skipped and 2 failing. One failure was a rendering test that needs a display. The other was a five-start check of whether the free rider keeps its grip through the starting noise, whose third start differs by floating-point rounding on that processor; over 100 starts the rider kept its grip in 89 on both the Mac and the cloud machine. % Source: the benchmark output and test run are recorded only in the transcript of the session that ran them (24 Nov); the machine is deleted. The two training pilots below ran on this machine at the same time and give a working speed. Pilot 2 trained 12{,}001{,}280 decisions in 10{,}787.5 seconds, 1{,}113 decisions per second. Pilot 3 trained 5{,}005{,}312 in 5{,}894.1 seconds, 849 per second. Both numbers are for a machine shared by the two runs, so they understate a single run.
+% Source: the benchmark output and test run are recorded only in the transcript of the session that ran them (24 Nov); the machine is deleted. The two training pilots below ran on this machine at the same time and give a working speed. Pilot 2 trained 12{,}001{,}280 decisions in 10{,}787.5 seconds, 1{,}113 decisions per second. Pilot 3 trained 5{,}005{,}312 in 5{,}894.1 seconds, 849 per second. Both numbers are for a machine shared by the two runs, so they understate a single run.
+The plan asked for a Google Cloud machine with at least 64 vCPUs for each training run, a speed measurement, and a new cost estimate.
+The machine was a GCP n2-standard-64 at \$3.11 an hour list price (from the handoff notes, not from a run folder).
+The benchmark (\path{bench/bench_g1.py 64 12}) ran on 24 November 2026 at 17:28 UTC, on the machine in us-central1-a under Ubuntu 24.04.
+It reported physics steps of 2\,ms: 15{,}886 a second on one process, and 606{,}411 a second in total across 64 processes.
+A decision is 50\,ms, or 25 steps, so 64 processes simulate about 24{,}300 decisions a second before any learning; training runs far slower.
+In the same session the test suite ran with 184 passing, 6 skipped and 2 failing.
+One failure was a rendering test that needs a display.
+The other was a five-start check of whether the free rider keeps its grip through the starting noise, whose third start differs by floating-point rounding on that processor; over 100 starts the rider kept its grip in 89 on both the Mac and the cloud machine.
 
 \paragraph{2. 64 rides at once.}
 The training pilot was the bolted e-bike, seed 0, 64 rides at once with 128 decisions each per update, for 12 million decisions.
@@ -81,13 +89,13 @@ The plan describes one real ride that is stopped after its first restart.
 We ran two forced ones.
 \begin{itemize}
   \item \path{runs/pilots/restart-forced-1}, on 22 November 2026, on the first freeze's code (fingerprint \texttt{de282868080e}), before the bike was solid.
-    The first ride fell at 1.4\s{} after 28 steps, and the restarted ride was stopped after 6 steps.
-    In the restarted ride the model wrote: ``My first attempt failed when a sharp arm movement pulled my hands off the grips and the bike tipped over.
-    Before the final attempt I'm fixing the steering, stronger balance gains, a planned arc route, and gentler pedaling.''
+The first ride fell at 1.4\s{} after 28 steps, and the restarted ride was stopped after 6 steps.
+In the restarted ride the model wrote: ``My first attempt failed when a sharp arm movement pulled my hands off the grips and the bike tipped over.
+Before the final attempt I'm fixing the steering, stronger balance gains, a planned arc route, and gentler pedaling.''
   \item \path{runs/pilots/solid-restart-forced}, on 23 November 2026 from 00:10 to 00:26, on the final frozen code (\texttt{420728fb41a5}) and the solid bike.
-    The first ride fell at 1.4\s{} after 28 steps, and the restarted ride fell at 1.3\s{} after 26.
-    In the restarted ride the model wrote: ``The robot fell at 1.4 s after my first pedal stroke used too-large leg target jumps, which tore its feet and hands off the pedals and grips.
-    I'll restart once, steering with the shoulders from the start and pedaling in small, gradual increments.''
+The first ride fell at 1.4\s{} after 28 steps, and the restarted ride fell at 1.3\s{} after 26.
+In the restarted ride the model wrote: ``The robot fell at 1.4 s after my first pedal stroke used too-large leg target jumps, which tore its feet and hands off the pedals and grips.
+I'll restart once, steering with the shoulders from the start and pedaling in small, gradual increments.''
 \end{itemize}
 Both passed.
 The quoted sentences are from the model's reasoning text in each run's transcript file.
