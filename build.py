@@ -173,7 +173,7 @@ def head(title, desc):
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=3">
 </head>
 <body>
 """
@@ -246,13 +246,15 @@ def index():
     o = [head("Thinking Faster", "Is a language model too slow to ride a bike, or does it not know how? A simulated humanoid rides a slalom three ways.")]
     o.append(bar([("#findings", "Findings"), ("#riders", "Three riders"), ("#video", "Video"), ("#status", "Status"), ("full-record.html", "Full record")]))
     o.append(f"""<main>
-<section class="hero wrap">
-<span class="status">Draft results · all runs scored · {e(REC["as_of"])}</span>
+<section class="tiles-hero" aria-label="Thinking Faster">
+<video autoplay muted loop playsinline preload="auto" poster="assets/video/hero-tiles.jpg" aria-hidden="true"><source src="assets/video/hero-tiles.mp4" type="video/mp4"></video>
+<div class="tiles-shade"></div>
+<div class="tiles-text"><h1>Thinking Faster</h1><p>Is a language model too slow to control a machine, or does it not know the machine well enough?</p></div>
+</section>
+<section class="intro wrap">
 <span class="kicker">Sam Padilla · By Crux · experiment</span>
-<h1>Thinking Faster</h1>
-<p class="lede">Is a language model too slow to control a machine, or does it not know the machine well enough? We separate the two on one task. A simulated humanoid robot rides a bicycle through a slalom, and the only thing we change for the model is the clock.</p>
+<p class="lede">We separate the two on one task. A simulated humanoid robot rides a bicycle through a slalom, and the only thing we change for the model is the clock.</p>
 <div class="actions"><a class="btn primary" href="full-record.html">Read the full record</a><a class="btn" href="data/results.csv">Download results</a></div>
-<figure>{video("assets/video/arm1-bolted-frozen-1.mp4", "assets/video/arm1-bolted-frozen-1.jpg", "Claude Opus 5.5 choosing every joint target of a Unitree G1, 20 times a simulated second, with time frozen between its moves. Bolted e-bike, first attempt, finished in 14.25 s. Scored ride.", [("ok", "Scored ride")])}</figure>
 </section>
 
 <section class="chapter tint" id="findings"><div class="wrap">
@@ -352,7 +354,6 @@ def full():
 
     o.append(f"""<main>
 <section class="hero wrap" id="question">
-<span class="status">Draft · {e(REC["as_of"])} · all runs scored</span>
 <span class="kicker">Thinking Faster · full research record</span>
 <h1>Methods, results and the record behind them</h1>
 <p class="lede">Two reasons are usually given for why language models do not control machines at the level of motor commands. One is speed: a bicycle needs a decision every 50 ms, and a frontier model takes seconds to minutes. The other is grounding: the model may not know the dynamics well enough, however long it thinks. They call for different remedies and are rarely tested apart. This experiment tests them apart.</p>
