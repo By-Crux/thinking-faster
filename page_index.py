@@ -39,11 +39,13 @@ def hbar_chart(groups, maxv, W=760, label_w=210, unit="", title=None):
         if g:
             s.append(svg_text(0, y + 11, g.upper(), 10, fill=MUTED, mono=True, extra='letter-spacing="0.08em"'))
             y += 18
-        for label, v, col, bold in items:
+        for item in items:
+            label, v, col, bold = item[:4]
+            text = item[4] if len(item) > 4 else f"{v:g}{unit}"
             s.append(svg_text(0, y + 15, label, 13, weight=600 if bold else 400, fill=col if bold else INK))
             w = max(2, bw * v / maxv)
             s.append(f'<rect x="{label_w}" y="{y + 4}" width="{w:.1f}" height="14" rx="2" fill="{col}"/>')
-            s.append(svg_text(label_w + w + 8, y + 15, f"{v:g}{unit}", 12, mono=True, weight=600 if bold else 400))
+            s.append(svg_text(label_w + w + 8, y + 15, text, 12, mono=True, weight=600 if bold else 400))
             y += rowh
         y += gap
     s.append("</svg>")
@@ -51,18 +53,22 @@ def hbar_chart(groups, maxv, W=760, label_w=210, unit="", title=None):
 
 
 def score_figure(g):
+    """Share of test rides finished by each kind of controller: Opus sessions and PPO seeds (three each, of 42),
+    and the Fable and Astra side-check sessions (one each, of 14). Bars are shares so they compare; labels are counts."""
     rows, SETUP_NAME = g["rows"], g["SETUP_NAME"]
+    kinds = [("opus", "Claude Opus 5.5", C_CLAUDE, True), ("fable", "Fable 5.2 · side check", "#d9822b", False),
+             ("astra", "gpt-6.2-astra · side check", "#2a9d8f", False), ("ppo", "Trained policy (PPO)", C_PPO, False)]
     out = []
     for key, lab in (("in", "Inside the practice range"), ("out", "Beyond it")):
         groups = []
         for st in ("bolted", "free", "free-pedal"):
             items = []
-            c = sum(r[key] for r in rows(st, "opus"))
-            p = sum(r[key] for r in rows(st, "ppo"))
-            items.append(("Claude's controller", c, C_CLAUDE, True))
-            items.append(("Trained policy (PPO)", p, C_PPO, False))
+            for w, name, col, bold in kinds:
+                rs = rows(st, w)
+                got, n = sum(r[key] for r in rs), 14 * len(rs)
+                items.append((name, 100 * got / n, col, bold, f"{got} of {n}"))
             groups.append((SETUP_NAME[st], items))
-        out.append(f'<div class="fig-col"><div class="fig-sub">{lab}</div>{hbar_chart(groups, 42, W=440, label_w=150, unit="", title=lab)}</div>')
+        out.append(f'<div class="fig-col"><div class="fig-sub">{lab}</div>{hbar_chart(groups, 100, W=440, label_w=170, title=lab)}</div>')
     return '<div class="fig-cols">' + "".join(out) + "</div>"
 
 
@@ -647,11 +653,11 @@ def render(g):
     <figcaption><b>Figure {next(F)}.</b> Free pedaling, plain test ride. Claude's controller turns the cranks in circles; the plain and the hinted PPO policies ratchet.</figcaption>
   </figure>
 
-  <h3 class="sub">Against Claude's controllers</h3>
+  <h3 class="sub">Against code as policy</h3>
   <p>Both ride the same 28 test rides. Inside the practice range the trained policies finished {p_in['bolted'][0]}, {p_in['free'][0]} and {p_in['free-pedal'][0]} of 42 on the three setups, against {c_in['bolted']}, {c_in['free']} and {c_in['free-pedal']} for Claude's controllers. Beyond it they finished {p_out['bolted'][0]}, {p_out['free'][0]} and {p_out['free-pedal'][0]}, against {c_out['bolted']}, {c_out['free']} and {c_out['free-pedal']}.</p>
   <figure class="panel">
     {score_figure(g)}
-    <figcaption><b>Figure {next(F)}.</b> Test rides finished, of 42 per setup: three Claude Opus 5.5 sessions or three PPO seeds, 14 rides each.</figcaption>
+    <figcaption><b>Figure {next(F)}.</b> Share of the test rides finished, 14 per controller. Claude Opus 5.5 and PPO have three sessions or seeds each (of 42 rides); the Fable 5.2 and gpt-6.2-astra side checks one session each (of 14). Bars are shares so the two compare; the labels give the counts.</figcaption>
   </figure>
   {table(["Setup", "Claude's controller · inside", "Trained policy · inside", "Claude's controller · beyond", "Trained policy · beyond"], score_rows, "Totals of 42, with per-session or per-seed counts of 14 in brackets. On free pedaling the third policy is the hinted seed.")}
   <p>The two kinds of controller lose different rides. On every setup the trained policies rode out more of the hardest shoves, and Claude's controllers kept more of the low-grip rides. On the e-bikes the policies that learned were also faster: about 7.6 s on the plain ride, against 12.0 to 14.7 s for Claude's controllers.</p>
