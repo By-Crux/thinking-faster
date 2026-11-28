@@ -703,20 +703,18 @@ def render(g):
     </div>
     <figcaption><b>Figure {next(F)}.</b> The only step-by-step free pedaling finish in the study. Both clips are re-simulated from the ride logs.</figcaption>
   </figure>
-<details class="more"><summary>Every Arm 1 ride: {len(RUNS["arm1"])} rides and their restarts</summary>
+  <details class="more"><summary>Every Arm 1 ride: {len(RUNS["arm1"])} rides and their restarts</summary>
   {arm1_table(RUNS, "bolted", "Bolted e-bike", table)}
   {arm1_table(RUNS, "free", "Free e-bike", table)}
   {arm1_table(RUNS, "free-pedal", "Free pedaling", table)}
-</details>
   <p class="small muted">Sim time is how far into the 40 s limit the ride ended. Wall time is how long the model took. gpt-6.2-astra ran through its own command-line tool, in a harness added after the freeze.</p>
+</details>
 </section>
 
 <section class="sec" id="arm2">
   <h2>Arm 2 · Code as policy: the model writes a controller</h2>
   <p>All nine Opus sessions produced a controller. Six submitted one; three used all 30 practice rides without submitting, so the code their last ride ran was scored. Inside the practice range the controllers finished {c_in['bolted']}, {c_in['free']} and {c_in['free-pedal']} of 42 test rides on the three setups. Beyond it they finished {c_out['bolted']}, {c_out['free']} and {c_out['free-pedal']}, and the hardest shoves did the most damage: they lost {c300_lost} of the {c300_n} rides with a 300 N shove. No control step ran late on any test ride.</p>
-<details class="more"><summary>Every Arm 2 session: {len(RUNS["arm2"])} sessions and their practice rides</summary>
-  {arm2_table(RUNS, rows, table, SETS)}
-</details>
+
   <figure class="panel">
     <div class="vgrid three">
       {vid(V + "arm2-solid-bolted-1.mp4", V + "arm2-solid-bolted-1.jpg", "Bolted e-bike", f"{c_in['bolted']} of 42", "Finished in 12.0 s", True, "Session 1, plain test ride.")}
@@ -727,14 +725,15 @@ def render(g):
   </figure>
   <p>On free pedaling, where the same model riding step by step finished none of three rides, every controller pedals the course. On the plain ride they turned the cranks {crank_claude} times forward and never backward.</p>
   <p>The side checks wrote controllers the same way, one session per setup. <b>Claude Fable 5.2</b>'s finished {", ".join(str(r["in"]) for r in side2["fable"])} of 14 inside the practice range and {", ".join(str(r["out"]) for r in side2["fable"])} beyond it, on the three setups. <b>gpt-6.2-astra</b>'s finished {", ".join(str(r["in"]) for r in side2["astra"])} and {", ".join(str(r["out"]) for r in side2["astra"])}. Across all fifteen sessions no controller lost more than {14 - worst_in} of the 14 rides inside the practice range. On the plain ride every free pedaling controller turns the cranks forward only, and across all 28 test rides none of their net forward shares fell below {side_min:.2f}.</p>
+  <details class="more"><summary>Every Arm 2 session: {len(RUNS["arm2"])} sessions and their practice rides</summary>
+  {arm2_table(RUNS, rows, table, SETS)}
+</details>
 </section>
 
 <section class="sec" id="arm3">
   <h2>Arm 3 · PPO: a trained policy</h2>
   <p>PPO trains on the same practice range for a fixed budget per setup. On the bolted e-bike all three seeds learned within 12M decisions. On the free e-bike two of the three seeds learned to stay up and pass the first gate, then rode in circles around the second gate until they fell or ran out of time. Each finished {C3["solid-free-s1"]["training_rides_finished"]} of about {round(C3["solid-free-s1"]["training_rides"], -4):,} training rides in 50M decisions, and none of the 28 test rides. The third seed found the way through and finished the plain ride in 7.6 s. On free pedaling every policy finishes the course, but none pedals.</p>
-<details class="more"><summary>Every trained policy: training, cost and test rides</summary>
-  {arm3_table(COST, TRAIN, rows, table, SETS)}
-</details>
+
   <figure class="panel">
     {training_figure(g)}
     <figcaption><b>Figure {next(F)}.</b> How many decisions each method rode to get its controller, and how good the controller was, on a log scale. A code-as-policy session practiced on 19 to 30 rides, a few thousand decisions; a PPO seed trained on 12 to 100 million. The dots are scores on the 14 test rides inside the practice range.</figcaption>
@@ -764,7 +763,9 @@ def render(g):
   </figure>
   <p>The two kinds of controller lose different rides. On every setup the trained policies rode out more of the hardest shoves, and Claude's controllers kept more of the low-grip rides. On the e-bikes the policies that learned were also faster: about 7.6 s on the plain ride, against 12.0 to 14.7 s for Claude's controllers.</p>
   {table(["Setup", "300 N shoves · Claude", "300 N shoves · PPO", "Grip 0.5 and 0.6 · Claude", "Grip 0.5 and 0.6 · PPO"], profile_rows, "Rides finished across three sessions or three seeds: four 300 N shoves and two low-grip rides each, all beyond the practice range. On the free e-bike two of the three PPO seeds finished no test ride at all.")}
-
+  <details class="more"><summary>Every trained policy: training, cost and test rides</summary>
+  {arm3_table(COST, TRAIN, rows, table, SETS)}
+</details>
 </section>
 
 <section class="sec" id="cost">
