@@ -790,7 +790,6 @@ def render(g):
   <p><b>Code that practices holds up against a trained policy inside its range.</b> Claude's controllers finished {c_in['bolted']}, {c_in['free']} and {c_in['free-pedal']} of 42 test rides inside the practice range, against {p_in['bolted'][0]}, {p_in['free'][0]} and {p_in['free-pedal'][0]} for PPO, and no trained policy learned to pedal.</p>
   <p><b>Both break beyond the range, in different places.</b> Claude's controllers fall to the hardest shoves. The policies fall on low grip.</p>
   <p><b>Reasoning makes each attempt count.</b> Code as policy matched or beat PPO inside the practice range after {prac_rides[0]} to {prac_rides[1]} practice rides, about {prac_dec[0]:,} to {prac_dec[1]:,} decisions, where PPO trained on {min(BUDGETS)} to {max(BUDGETS)} million. Between rides the model read each one's log, failures included, and reasoned about it before the next.</p>
-  <p class="essay-note">Coming soon: an essay on what these results suggest about code as policy beyond this bicycle, as a path for controlling machines with fast dynamics wherever the conditions can be bounded and practiced on.</p>
   <h3 class="sub">Limitations</h3>
   <ul class="plain">{"".join(f"<li>{e(x)}</li>" for x in REC["limitations"])}</ul>
   <p class="small muted">Five predictions were fixed, and the code frozen, before any scored run. How each one turned out, and every change made after the freeze, are in the <a href="full-record.html#predictions">full record</a>.</p>
