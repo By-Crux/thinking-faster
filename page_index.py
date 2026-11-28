@@ -247,6 +247,17 @@ def render(g):
     side2 = {w: [rows(st, w)[0] for st, _ in SETS] for w in ("fable", "astra")}
     worst_in = min(r["in"] for st, _ in SETS for w in ("opus", "fable", "astra") for r in rows(st, w))
     C3 = {r["run"]: r for r in COST["arm3"]["runs"]}
+    A2C = [x for x in COST["arm2"] if x["model"] == "claude-opus-5-5"]
+    def cost_rng(xs, f):
+        lo, hi = f.format(int(min(xs) + 0.5)), f.format(int(max(xs) + 0.5))
+        return lo if lo == hi else f"{lo} to {hi}"
+    cost_rows = []
+    for st, name in SETS:
+        a = [x for x in A2C if x["setup"] == st]
+        pp = [x for x in COST["arm3"]["runs"] if x["setup"] == st]
+        span = lambda xs, unit="", pre="": (lambda lo, hi: f"{pre}{lo}{unit}" if lo == hi else f"{pre}{lo}–{hi}{unit}")(int(min(xs) + 0.5), int(max(xs) + 0.5))
+        cost_rows.append([name, span([x["wall_min"] for x in a], " min"), span([x["cost_usd_estimate"] for x in a], "", "$"),
+                          span([x["wall_h"] for x in pp], " h"), span([x["cost_usd"] for x in pp], "", "$")])
     F = iter(range(1, 100))  # figures number themselves in page order
     fmt_t = g["fmt_t"]
     t2 = lambda t: ((lambda x: x[:-1] if x.endswith("0") else x)(f"{t:.2f}") + " s") if t else "did not finish"
@@ -314,10 +325,9 @@ def render(g):
   <div class="highlights">
     <h3>Highlights</h3>
     <ul>
-      <li><b>With time frozen the model rode. With the clock running it did not.</b> Opus finished {frozen} of 9 first-attempt rides when the simulation waited for it, {dead} of 9 with three seconds per step, and {real} of 9 in real time. Same model, prompt and bike.</li>
-      <li><b>Pedaling took practice, not time.</b> Riding step by step with unlimited time, the model finished {ped_frozen} of 3 free pedaling rides. The controllers it wrote and practiced finished {c_in['free-pedal']} of 42 test rides inside the practice range.</li>
-      <li><b>On the free e-bike, Claude's controllers beat the trained policies.</b> Inside the practice range they finished {c_in['free']} of 42 test rides, against {p_in['free'][0]} for the policies. Two of the three PPO seeds never learned the task in 50M decisions.</li>
-      <li><b>No trained policy learned to pedal.</b> All {WORDS[n_claude_pedal]} of Claude's controllers turn the cranks in full circles. The {WORDS[n_ppo]} policies, including one trained with a pedaling hint, move the bike by rocking the cranks back and forth.</li>
+      <li><b>A frontier model learned to pedal after one fall.</b> Deciding every step with time frozen, Claude Fable 5.2 fell on free pedaling at {secs(fab("free-pedal")["sim_time"])}, then finished on its one restart in {secs(fab("free-pedal")["restart"]["sim_time"])}. No model finished free pedaling on its first attempt. A single side-check run.</li>
+      <li><b>Code as policy was the best method on every setup.</b> The controllers Claude wrote and practiced finished as many test rides as the trained policies or more on all three setups: {sum(c_in.values())} of 126 inside the practice range against {sum(p_in[x][0] for x in c_in)}, and {sum(c_out.values())} against {sum(p_out[x][0] for x in c_out)} beyond it.</li>
+      <li><b>No trained policy learned to pedal.</b> All {WORDS[n_ppo]} PPO policies, including one given a pedaling hint, settled on ratcheting: rocking the cranks back and forth so the freewheel catches each forward push. All {WORDS[n_claude_pedal]} of Claude's controllers pedal in full circles.</li>
     </ul>
   </div>
 </section>
@@ -325,6 +335,7 @@ def render(g):
 <section class="sec" id="method">
   <h2>Method</h2>
   <p>A simulated Unitree G1 humanoid (1.3 m, 33 kg, 29 actuated joints) rides a bicycle in MuJoCo through a 40 m slalom: three gates 10, 20 and 30 m ahead, offset 2.5 m to the left, right and left, then a finish. Each joint has a position servo with the real robot's torque limit, and a rider sets the joints' target angles every 50 ms. The handlebars turn freely, so the robot steers only with its arms and body. A ride starts upright at 3 m/s and ends at the finish, at a fall, or after 40 s. The robot collides with every part of the bike and with itself.</p>
+  <p>The bicycle is modelled on a kid's 22-inch city bike, sized for the robot: 56 cm wheels, an 88 cm wheelbase, 7 cm of trail and a steering axis tilted 19° from vertical. The e-bike weighs 12.3 kg, including a 4 kg motor and battery, and its rear hub motor is capped at 40 N m. The pedal bike weighs 8.3 kg. Its 14 cm cranks drive the rear wheel through a chain, two wheel turns per crank turn, with a freewheel, and rolling resistance and air drag slow it down. Tyre grip is 1.5, dry, unless a ride lowers it.</p>
   <p>The course is ridden in three setups, in order of difficulty.</p>
   <ul class="plain">
     <li><b>Bolted e-bike.</b> The robot's pelvis is fixed to the frame and a motor drives the rear wheel. The rider sets a throttle and steers.</li>
@@ -337,7 +348,7 @@ def render(g):
     <div class="arm"><span class="arm-n">Arm 1</span><h4>The model decides every step</h4>
       <p>Claude Opus 5.5, at its highest reasoning effort, is given two tools. <code>observe</code> returns the full state; <code>step</code> sets joint targets and advances the simulation 50 ms. It cannot run code, keep notes, reset or see a past ride. The only thing we change is the clock: <b>frozen</b> (the simulation waits for the model), <b>three seconds per step</b> (the step runs anyway with the last targets), or <b>real time</b>.</p>
       <dl><dt>Practice</dt><dd>None. Every ride is a first attempt.</dd><dt>Scored</dt><dd>Three rides per clock and setup.</dd></dl></div>
-    <div class="arm"><span class="arm-n">Arm 2</span><h4>The model writes a controller</h4>
+    <div class="arm"><span class="arm-n">Arm 2</span><h4>The model writes a controller: code as policy</h4>
       <p>In a fresh session the same model writes a Python function, <code>control(state)</code>, that the simulation calls 20 times a second. It practices by running full rides under conditions it picks from the practice range, reading their logs and frames, and running its own analysis. It has no access to the simulator or its model files.</p>
       <dl><dt>Practice</dt><dd>Up to 30 rides or 6 hours.</dd><dt>Scored</dt><dd>On the 28 test rides, in real time with 50 ms per call and no model present. Three sessions per setup.</dd></dl></div>
     <div class="arm"><span class="arm-n">Arm 3</span><h4>A trained policy</h4>
@@ -384,7 +395,7 @@ def render(g):
 </section>
 
 <section class="sec" id="arm2">
-  <h2>Arm 2 · The model writes a controller</h2>
+  <h2>Arm 2 · The model writes a controller: code as policy</h2>
   <p>All nine Opus sessions produced a controller. Six submitted one; three used all 30 practice rides without submitting, so the code their last ride ran was scored. Inside the practice range the controllers finished {c_in['bolted']}, {c_in['free']} and {c_in['free-pedal']} of 42 test rides on the three setups. Beyond it they finished {c_out['bolted']}, {c_out['free']} and {c_out['free-pedal']}, and the hardest shoves did the most damage: they lost {c300_lost} of the {c300_n} rides with a 300 N shove. No control step ran late on any test ride.</p>
   {arm2_table(RUNS, rows, table, SETS)}
   <figure class="panel">
@@ -433,6 +444,9 @@ def render(g):
   {table(["Setup", "Claude's controller · inside", "Trained policy · inside", "Claude's controller · beyond", "Trained policy · beyond"], score_rows, "Totals of 42, with per-session or per-seed counts of 14 in brackets. On free pedaling the third policy is the hinted seed.")}
   <p>The two kinds of controller lose different rides. On every setup the trained policies rode out more of the hardest shoves, and Claude's controllers kept more of the low-grip rides. On the e-bikes the policies that learned were also faster: about 7.6 s on the plain ride, against 12.0 to 14.7 s for Claude's controllers.</p>
   {table(["Setup", "300 N shoves · Claude", "300 N shoves · PPO", "Grip 0.5 and 0.6 · Claude", "Grip 0.5 and 0.6 · PPO"], profile_rows, "Rides finished across three sessions or three seeds: four 300 N shoves and two low-grip rides each, all beyond the practice range. On the free e-bike two of the three PPO seeds finished no test ride at all.")}
+  <h3 class="sub">What each costs</h3>
+  <p>A Claude session took {cost_rng([x["wall_min"] for x in A2C], "{:.0f}")} minutes; at API list prices its tokens come to an estimated {cost_rng([x["cost_usd_estimate"] for x in A2C], "${:.0f}")}. The sessions ran on a subscription, so that is a measure of size, not a bill. A trained policy took {cost_rng([x["wall_h"] for x in COST["arm3"]["runs"]], "{:.0f}")} hours on a 64-core cloud machine shared with one other run, at {cost_rng([x["cost_usd"] for x in COST["arm3"]["runs"]], "${:.0f}")} of list price. On the bolted e-bike a policy cost about a third of a session; on free pedaling a session cost about a third of a policy.</p>
+  {table(["Setup", "Claude session · minutes", "Claude session · est. cost", "Trained policy · hours", "Trained policy · cost"], cost_rows, "Ranges over the three sessions or seeds of each setup. Claude's cost is Claude Code's estimate at API list prices; the policies' is the cloud machine's list price for the hours each run held.", num_cols=(1, 2, 3, 4))}
   <figure class="panel scroll">{ride_grid("bolted")}<figcaption><b>Figure {next(F)}.</b> Bolted e-bike: every test ride for every controller. Filled = finished.</figcaption></figure>
   <figure class="panel scroll">{ride_grid("free")}<figcaption><b>Figure {next(F)}.</b> Free e-bike.</figcaption></figure>
   <figure class="panel scroll">{ride_grid("free-pedal")}<figcaption><b>Figure {next(F)}.</b> Free pedaling. None of the three PPO policies pedals.</figcaption></figure>

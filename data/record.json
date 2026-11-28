@@ -187,19 +187,19 @@
  ],
  "open_items": [
   [
-   "Side-by-side on the free setups",
-   "All scores in",
-   "Write the comparison of which rides each kind of controller fails"
+   "Side-by-side on all setups",
+   "Done",
+   "On every setup the policies ride out more 300 N shoves and Claude's controllers keep more low-grip rides"
   ],
   [
    "Cost of each rider",
-   "Not computed",
-   "Wall time, tokens and dollars per session; decisions, core-hours and dollars per policy"
+   "Done",
+   "Per session: wall time, tokens and Claude Code's API-price estimate. Per policy: hours and the cloud machine's list price"
   ],
   [
    "Paper",
-   "Draft; not yet on arXiv",
-   "Introduction, related work, discussion and figures once Arm 3 is scored"
+   "Full draft; not yet on arXiv",
+   "Sam's decisions on title, release and the open appendix items, then submission"
   ],
   [
    "Release",
