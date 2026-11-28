@@ -152,7 +152,10 @@ def secs(t):
 
 
 def mins(m):
-    return "–" if m is None else (f"{m:.0f} min" if m < 60 else f"{int(m // 60)} h {int(round(m % 60)):02d} min")
+    if m is None:
+        return "–"
+    m = int(m + 0.5)  # whole minutes, halves up
+    return f"{m} min" if m < 60 else f"{m // 60} h {m % 60:02d} min"
 
 
 def rider_label(r):
@@ -307,7 +310,7 @@ def render(g):
 <main>
 <section class="sec">
   <h2>Abstract</h2>
-  <p>Two reasons are usually given for why large language models do not control machines at the level of motor commands. One is speed: a fast machine needs a new command every few tens of milliseconds, and a frontier model takes seconds to minutes to produce one. The other is grounding: the model may not know the dynamics well enough to choose those commands, however long it thinks. The two call for different remedies, and they are rarely tested apart. We test them apart on bicycle riding, a clear case of fast control that depends on the dynamics: the rider has to act every 50 milliseconds, and the bike stays up only through how the rider steers and shifts its weight. A simulated Unitree G1 humanoid rides a bicycle through a slalom in three setups. In the first arm, Claude Opus 5.5 chooses joint targets at every step, and the only thing we change is the clock. In the second, the same model writes a controller in code and practices it. In the third, a neural network is trained with reinforcement learning. The last two are scored on the same 28 held-out rides, half inside the conditions they practiced on and half beyond them.</p>
+  <p>Two reasons are usually given for why large language models do not control machines at the level of motor commands. One is speed: a fast machine needs a new command every few tens of milliseconds, and a frontier model takes seconds to minutes to produce one. The other is grounding: the model may not know the dynamics well enough to choose those commands, however long it thinks. We test them apart on bicycle riding, a clear case of fast control that depends on the dynamics: the rider has to react quickly, and the bike stays up only through how the rider steers and shifts its weight. A simulated Unitree G1 humanoid rides a bicycle through a slalom in three setups. In the first arm, frontier models choose joint targets at every step, while we freeze the simulation 20 times per second to give them unlimited time to think; the same rides are then run with three seconds per step and in real time. In the second, the same models write a controller in code and practice it on full rides, within a fixed range of sideways shoves, backpacks and tyre grips. In the third, a neural network is trained with reinforcement learning on the same range. The last two are scored on the same 28 held-out rides, half inside the conditions they practiced on and half beyond them.</p>
   <div class="highlights">
     <h3>Highlights</h3>
     <ul>
