@@ -14,11 +14,13 @@ C_PPO = "#b9b9c6"      # trained policies
 C_SIDE = "#d9d6f5"     # side checks
 INK, MUTED, LINE = "#2e2e38", "#6b6b78", "#e6e6ec"
 
-CRANKS = [  # plain test ride, forward / backward crank turns (crank.py on the Mini)
-    ("Claude session 1", 9.8, 0.0, "claude"), ("Claude session 2", 10.3, 0.0, "claude"), ("Claude session 3", 9.0, 0.0, "claude"),
-    ("Fable (side check)", 10.5, 0.0, "side"), ("Astra (side check)", 10.1, 0.0, "side"),
-    ("PPO seed 1", 4.0, 4.1, "ppo"), ("PPO seed 2", 1.8, 1.6, "ppo"), ("PPO seed 1, hinted", 2.6, 2.6, "ppo"),
-]
+# Plain test ride, forward and backward crank turns, from record.json (paper/scripts/crank_turns.py).
+_CR = json.loads((HERE / "data/record.json").read_text())["cranks"]["runs"]
+CRANKS = [(lab, _CR[run]["fwd"], _CR[run]["back"], kind) for lab, run, kind in (
+    ("Claude session 1", "solid-free-pedal-1", "claude"), ("Claude session 2", "solid-free-pedal-2", "claude"),
+    ("Claude session 3", "solid-free-pedal-3", "claude"), ("Fable (side check)", "solid-free-pedal-fable", "side"),
+    ("Astra (side check)", "solid-free-pedal-astra", "side"), ("PPO seed 1", "arm3-solid-free-pedal-s1", "ppo"),
+    ("PPO seed 2", "arm3-solid-free-pedal-s2", "ppo"), ("PPO seed 1, hinted", "arm3-solid-free-pedal-s1-reference", "ppo"))]
 
 
 def svg_text(x, y, s, size=12, anchor="start", weight=400, fill=INK, mono=False, extra=""):
@@ -134,6 +136,92 @@ def vid(src, poster, title, pct=None, status=None, ok=True, desc=""):
             f'<figcaption><div class="vhead"><span class="vtitle">{title}</span>{p}</div>{st}<p>{e(desc)}</p></figcaption></figure>')
 
 
+RES = {"finished": ("Finished", "ok"), "fell": ("Fell", "bad"), "hit_post": ("Hit a post", "bad"),
+       "off_bike": ("Came off", "bad"), "timed_out": ("Out of time", "bad")}
+CLOCK = {"frozen": "Frozen", "deadline": "3 s per step", "realtime": "Real time"}
+MODEL = {"claude-opus-5-5": "Opus 5.5", "claude-fable-5-2": "Fable 5.2", "gpt-6.2-astra": "gpt-6.2-astra"}
+
+
+def res_pill(r):
+    lab, k = RES.get(r, (r, "bad"))
+    return f'<span class="res {k}">{lab}</span>'
+
+
+def secs(t):
+    return "–" if t is None else (lambda x: x[:-1] if x.endswith("0") else x)(f"{t:.2f}") + " s"
+
+
+def mins(m):
+    return "–" if m is None else (f"{m:.0f} min" if m < 60 else f"{int(m // 60)} h {int(round(m % 60)):02d} min")
+
+
+def rider_label(r):
+    if r["scored"]:
+        return f'Opus 5.5 · ride {r["id"].rsplit("-", 1)[1]}'
+    lab = MODEL.get(r["model"], r["model"])
+    extra = []
+    if r["effort"] != "max":
+        extra.append(f'{r["effort"]} effort')
+    if r.get("fast"):
+        extra.append("fast")
+    if r.get("announce_shove"):
+        extra.append(f'told of a {r["shove_n"]:.0f} N shove')
+    return lab + (", " + ", ".join(extra) if extra else "") + ' <span class="tagx">side check</span>'
+
+
+def arm1_order(r):
+    if r["scored"]:
+        return (0, {"frozen": 0, "deadline": 1, "realtime": 2}[r["clock"]], r["id"])
+    kind = ("fable-frozen", "astra-frozen", "opus-low-deadline", "astra-fast-deadline", "shove-150", "shove-300")
+    return (1, next(i for i, k in enumerate(kind) if r["id"].endswith(k)), r["id"])
+
+
+def arm1_table(runs, setup, name, table):
+    mine = sorted([r for r in runs["arm1"] if r["setup"] == setup], key=arm1_order)
+    body = []
+    for r in mine:
+        body.append([rider_label(r), CLOCK[r["clock"]], res_pill(r["result"]), f'{r["gates"]} of 3', secs(r["sim_time"]), mins(r["wall_min"])])
+        if r.get("restart"):
+            x = r["restart"]
+            body.append(['<span class="subrow">restart after the fall</span>', "", res_pill(x["result"]), f'{x["gates"]} of 3', secs(x["sim_time"]), mins(x["wall_min"])])
+    sc = [r for r in mine if r["scored"] and r["clock"] == "frozen"]
+    head = f'<h4 class="tabhead">{name} <span>{sum(r["result"] == "finished" for r in sc)} of {len(sc)} scored frozen-time rides finished</span></h4>'
+    return head + table(["Rider", "Clock", "Result", "Gates", "Sim time", "Wall time"], body, "", num_cols=(3, 4, 5))
+
+
+def strip(atts):
+    dots = "".join(f'<i class="{"ok" if a["result"] == "finished" else ""}" title="Ride {a["n"]}: {RES.get(a["result"], (a["result"],))[0]} at {secs(a["sim_time"])}"></i>' for a in atts)
+    return f'<span class="strip" role="img" aria-label="{sum(a["result"] == "finished" for a in atts)} of {len(atts)} practice rides finished">{dots}</span>'
+
+
+def arm2_table(runs, rows, table, setups):
+    body = []
+    for st, name in setups:
+        sess = sorted([s for s in runs["arm2"] if s["setup"] == st], key=lambda s: (not s["id"][-1].isdigit(), s["id"]))
+        for k, s in enumerate(sess):
+            sc = next(r for r in rows(st, {"claude-opus-5-5": "opus", "claude-fable-5-2": "fable", "gpt-6.2-astra": "astra"}[s["model"]]) if r["run"] == s["id"])
+            late = sum(x["late_steps"] or 0 for x in sc["rides"])
+            writer = f'Opus 5.5 · session {s["id"].rsplit("-", 1)[1]}' if s["id"][-1].isdigit() else MODEL[s["model"]] + ' <span class="tagx">side check</span>'
+            ended = "Submitted" if s["ended"] == "submitted" else "Used all 30 rides"
+            body.append([name if k == 0 else "", writer, ended, strip(s["practice"]), mins(s["wall_min"]), f'{sc["in"]} of 14', f'{sc["out"]} of 14', secs(sc["plain_time"]), str(late)])
+    return table(["Setup", "Writer", "Ended", "Practice rides", "Session", "Inside", "Beyond", "Plain ride", "Late steps"], body,
+                 "Practice rides: one dot per ride in order, filled if it finished. The writer picks each practice ride's conditions, so these are not a score. Inside and beyond: the 28 test rides, run with no model present.", num_cols=(4, 5, 6, 7, 8))
+
+
+def arm3_table(cost, training, rows, table, setups):
+    body = []
+    C = {r["run"]: r for r in cost["arm3"]["runs"]}
+    for st, name in setups:
+        for k, r in enumerate(rows(st, "ppo")):
+            run = r["run"].removeprefix("arm3-")
+            c, last = C[run], training[run][-1][1]
+            lab = ("Seed 1, hinted" if run.endswith("reference") else f'Seed {run.rsplit("-s", 1)[1]}') + (" · resumed" if c["resumed"] else "")
+            body.append([name if k == 0 else "", lab, f'{c["decisions_m"]}M', f'{c["training_rides_finished"]:,} of {c["training_rides"]:,}', f"{last:.1f}%",
+                         f'{c["wall_h"]:.1f} h', f'${c["cost_usd"]:.0f}', f'{r["in"]} of 14', f'{r["out"]} of 14', secs(r["plain_time"]) if r["plain_time"] else "did not finish"])
+    return table(["Setup", "Policy", "Decisions", "Training rides finished", "Last 5,000", "Training", "Machine cost", "Inside", "Beyond", "Plain ride"], body,
+                 "Training rides finished: all training rides, and the share of the last 5,000. Machine cost: the cloud machine's list price for the hours each run held, with two runs sharing it. Inside and beyond: the same 28 test rides as Arm 2.", num_cols=(2, 3, 4, 5, 6, 7, 8, 9))
+
+
 def render(g):
     rows, p_in, p_out, c_in, c_out = g["rows"], g["p_in"], g["p_out"], g["c_in"], g["c_out"]
     REC, ride_grid, table, pill = g["REC"], g["ride_grid"], g["table"], g["pill"]
@@ -144,6 +232,18 @@ def render(g):
     ped_frozen = sum(A1["clocks"][0]["rides"]["free-pedal"])
     n_claude_pedal = sum(1 for _, f, b, k in CRANKS if k == "claude" and f > 0 and (f - b) >= 0.5 * (f + b))
     n_ppo = len(REC["pedal_ladder"]["seeds"])
+    RUNS = json.loads((HERE / "data/runs.json").read_text())
+    COST = json.loads((HERE / "data/cost.json").read_text())
+    TRAIN = json.loads((HERE / "data/training.json").read_text())
+    SETS = (("bolted", "Bolted e-bike"), ("free", "Free e-bike"), ("free-pedal", "Free pedaling"))
+    R1 = {r["id"]: r for r in RUNS["arm1"]}
+    ped_restarts = [R1[f"free-pedal-frozen-{i}"]["restart"] for i in (1, 2, 3) if R1[f"free-pedal-frozen-{i}"].get("restart")]
+    fab, ast = (lambda st: R1[f"{st}-fable-frozen"]), (lambda st: R1[f"{st}-astra-frozen"])
+    low_free = R1["free-opus-low-deadline"]
+    astra_fast_fin = sum(R1[f"{st}-astra-fast-deadline"]["result"] == "finished" for st, _ in SETS)
+    side2 = {w: [rows(st, w)[0] for st, _ in SETS] for w in ("fable", "astra")}
+    worst_in = min(r["in"] for st, _ in SETS for w in ("opus", "fable", "astra") for r in rows(st, w))
+    C3 = {r["run"]: r for r in COST["arm3"]["runs"]}
     F = iter(range(1, 100))  # figures number themselves in page order
     fmt_t = g["fmt_t"]
     t2 = lambda t: ((lambda x: x[:-1] if x.endswith("0") else x)(f"{t:.2f}") + " s") if t else "did not finish"
@@ -184,7 +284,7 @@ def render(g):
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="paper.css?v=10">
+<link rel="stylesheet" href="paper.css?v=11">
 </head>
 <body>
 
@@ -271,12 +371,19 @@ def render(g):
     <figcaption><b>Figure {next(F)}.</b> The same model under the three clocks. The count is rides finished across all three setups.</figcaption>
   </figure>
   <p>Free pedaling is the exception. With unlimited time per step, Opus fell or came off within 4.5 s on all three rides. Removing the clock was not enough there.</p>
+  <h3 class="sub">Restarts and side checks</h3>
+  <p>In frozen time a ride that fell was restarted once in the same session, without warning, so the model's second ride could use what it saw in the first. The restart is a secondary measure and never replaces the first ride. Opus's three free pedaling restarts each lasted longer than the first try, but none passed a second gate, and all ended by {max(x["sim_time"] for x in ped_restarts):.1f} s.</p>
+  <p>Alongside the scored rides we ran single side checks, never pooled with them. <b>Claude Fable 5.2</b>, with time frozen, finished both e-bikes, in {secs(fab("bolted")["sim_time"])} and {secs(fab("free")["sim_time"])}. On free pedaling it passed {fab("free-pedal")["gates"]} gates and fell at {secs(fab("free-pedal")["sim_time"])}, then finished on its one restart in {secs(fab("free-pedal")["restart"]["sim_time"])}: the only free pedaling finish by any model riding step by step. <b>gpt-6.2-astra</b>, with time frozen and no restart, finished both e-bikes in {secs(ast("bolted")["sim_time"])} and {secs(ast("free")["sim_time"])} and fell at {secs(ast("free-pedal")["sim_time"])} on free pedaling; on its fastest setting under the deadline it finished {astra_fast_fin} of 3. <b>Opus at low effort</b>, under the deadline, passed all {low_free["gates"]} gates on the free e-bike before falling at {secs(low_free["sim_time"])}, further than any deadline ride at its highest effort. Told that a shove was coming, Opus in frozen time finished after a 150 N shove on both e-bikes; at 300 N it hit a post on the bolted e-bike, and its free e-bike ride came off before the shove landed.</p>
+  {arm1_table(RUNS, "bolted", "Bolted e-bike", table)}
+  {arm1_table(RUNS, "free", "Free e-bike", table)}
+  {arm1_table(RUNS, "free-pedal", "Free pedaling", table)}
+  <p class="small muted">Sim time is how far into the 40 s limit the ride ended. Wall time is how long the model took. gpt-6.2-astra ran through its own command-line tool, in a harness added after the freeze.</p>
 </section>
 
 <section class="sec" id="arm2">
   <h2>Arm 2 · The model writes a controller</h2>
   <p>All nine Opus sessions produced a controller. Six submitted one; three used all 30 practice rides without submitting, so the code their last ride ran was scored. Inside the practice range the controllers finished {c_in['bolted']}, {c_in['free']} and {c_in['free-pedal']} of 42 test rides on the three setups. Beyond it they finished {c_out['bolted']}, {c_out['free']} and {c_out['free-pedal']}, and the hardest shoves did the most damage: they lost {c300_lost} of the {c300_n} rides with a 300 N shove. No control step ran late on any test ride.</p>
-  {table(["Setup", "Session", "Inside (of 14)", "Beyond (of 14)", "Plain ride"], a2_rows, "Claude Opus 5.5 at its highest effort. Test rides run in real time, 50 ms per call, with no model present.", num_cols=(2, 3, 4))}
+  {arm2_table(RUNS, rows, table, SETS)}
   <figure class="panel">
     <div class="vgrid three">
       {vid(V + "arm2-solid-bolted-1.mp4", V + "arm2-solid-bolted-1.jpg", "Bolted e-bike", f"{c_in['bolted']} of 42", "Finished in 12.0 s", True, "Session 1, plain test ride.")}
@@ -286,11 +393,13 @@ def render(g):
     <figcaption><b>Figure {next(F)}.</b> Claude's controllers, running with no model present. The count is test rides finished inside the practice range across the three sessions.</figcaption>
   </figure>
   <p>On free pedaling, where the same model riding step by step finished none of three rides, every controller pedals the course. On the plain ride they turned the cranks {crank_claude} times forward and never backward.</p>
+  <p>The side checks wrote controllers the same way, one session per setup. <b>Claude Fable 5.2</b>'s finished {", ".join(str(r["in"]) for r in side2["fable"])} of 14 inside the practice range and {", ".join(str(r["out"]) for r in side2["fable"])} beyond it, on the three setups. <b>gpt-6.2-astra</b>'s finished {", ".join(str(r["in"]) for r in side2["astra"])} and {", ".join(str(r["out"]) for r in side2["astra"])}. Across all fifteen sessions no controller lost more than {14 - worst_in} of the 14 rides inside the practice range, and every free pedaling controller turns the cranks forward only.</p>
 </section>
 
 <section class="sec" id="arm3">
   <h2>Arm 3 · A trained policy</h2>
-  <p>PPO trains on the same practice range for a fixed budget per setup. On the bolted e-bike all three seeds learned within 12M decisions. On the free e-bike two of three seeds never finished a single training ride in 50M decisions, and finished none of the 28 test rides; the third finished the plain ride in 7.6 s. On free pedaling every policy finishes the course, but none pedals.</p>
+  <p>PPO trains on the same practice range for a fixed budget per setup. On the bolted e-bike all three seeds learned within 12M decisions. On the free e-bike two of the three seeds learned to stay up and pass the first gate, then rode in circles around the second gate until they fell or ran out of time. Each finished {C3["solid-free-s1"]["training_rides_finished"]} of about {round(C3["solid-free-s1"]["training_rides"], -4):,} training rides in 50M decisions, and none of the 28 test rides. The third seed found the way through and finished the plain ride in 7.6 s. On free pedaling every policy finishes the course, but none pedals.</p>
+  {arm3_table(COST, TRAIN, rows, table, SETS)}
   <figure class="panel">
     {training_figure(g)}
     <figcaption><b>Figure {next(F)}.</b> Share of the last 5,000 training rides that reached the finish, against decisions trained.</figcaption>
@@ -305,9 +414,9 @@ def render(g):
   </figure>
   <figure class="panel">
     <div class="vgrid three">
-      {vid(V + "arm2-solid-free-pedal-1.mp4", V + "arm2-solid-free-pedal-1.jpg", "Claude's controller", "Pedals", "9.8 turns forward, 0 back", True, "Session 1. Finished the plain ride in 14.3 s.")}
-      {vid(V + "arm3-solid-free-pedal-s1.mp4", V + "arm3-solid-free-pedal-s1.jpg", "PPO seed 1", "Ratchets", "4.0 forward, 4.1 back", False, "Plain seed, 100M decisions. Finished in 11.9 s.")}
-      {vid(V + "arm3-solid-free-pedal-s1-reference.mp4", V + "arm3-solid-free-pedal-s1-reference.jpg", "PPO seed 1, hinted", "Ratchets", "2.6 forward, 2.6 back", False, "Trained with a pedal-stroke reward, 100M decisions. Finished in 9.65 s.")}
+      {vid(V + "arm2-solid-free-pedal-1.mp4", V + "arm2-solid-free-pedal-1.jpg", "Claude's controller", "Pedals", f"{CRANKS[0][1]:.1f} turns forward, 0 back", True, "Session 1. Finished the plain ride in 14.3 s.")}
+      {vid(V + "arm3-solid-free-pedal-s1.mp4", V + "arm3-solid-free-pedal-s1.jpg", "PPO seed 1", "Ratchets", f"{CRANKS[5][1]:.1f} forward, {CRANKS[5][2]:.1f} back", False, "Plain seed, 100M decisions. Finished in 11.9 s.")}
+      {vid(V + "arm3-solid-free-pedal-s1-reference.mp4", V + "arm3-solid-free-pedal-s1-reference.jpg", "PPO seed 1, hinted", "Ratchets", f"{CRANKS[7][1]:.1f} forward, {CRANKS[7][2]:.1f} back", False, "Trained with a pedal-stroke reward, 100M decisions. Finished in 9.65 s.")}
     </div>
     <figcaption><b>Figure {next(F)}.</b> Free pedaling, plain test ride. Claude's controller turns the cranks in circles; the plain and the hinted PPO policies ratchet.</figcaption>
   </figure>
@@ -328,7 +437,7 @@ def render(g):
     <div class="vgrid three">
       {vid(V + "arm2-solid-free-1.mp4", V + "arm2-solid-free-1.jpg", "Claude's controller", f"{c_in['free']} of 42", "Finished in 12.65 s", True, "Session 1 on the free e-bike, plain test ride.")}
       {vid(V + "arm3-solid-free-s2.mp4", V + "arm3-solid-free-s2.jpg", "PPO seed 2", f"{rows('free', 'ppo')[1]['in']} of 14", "Finished in 7.6 s", True, "The one free e-bike seed that learned. Fast, but it lost every grip ride.")}
-      {vid(V + "arm3-solid-free-s1.mp4", V + "arm3-solid-free-s1.jpg", "PPO seed 1", f"{rows('free', 'ppo')[0]['in']} of 14", "Fell at 29.35 s", False, "Never finished a training ride in 50M decisions, and no test ride.")}
+      {vid(V + "arm3-solid-free-s1.mp4", V + "arm3-solid-free-s1.jpg", "PPO seed 1", f"{rows('free', 'ppo')[0]['in']} of 14", "Fell at 29.35 s", False, "Circles the second gate. One finished training ride in 50M decisions, and no test ride.")}
     </div>
     <figcaption><b>Figure {next(F)}.</b> Free e-bike, plain test ride. The count is test rides finished inside the practice range.</figcaption>
   </figure>

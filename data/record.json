@@ -251,5 +251,58 @@
    "Arm 3 policies' test rides"
   ]
  ],
- "bibtex": "@misc{thinkingfaster2026,\n  title  = {Thinking Faster: the limits of frontier model dynamics controls},\n  author = {Padilla, Sam},\n  year   = {2026},\n  note   = {Draft. Results as of 28 November 2026}\n}"
+ "bibtex": "@misc{thinkingfaster2026,\n  title  = {Thinking Faster: the limits of frontier model dynamics controls},\n  author = {Padilla, Sam},\n  year   = {2026},\n  note   = {Draft. Results as of 28 November 2026}\n}",
+ "cranks": {
+  "source": "paper/scripts/crank_turns.py on the Mini over runs/arm2-eval/*free-pedal*/*/plain/states.jsonl, 28 Nov 2026",
+  "runs": {
+   "arm3-solid-free-pedal-s1": {
+    "fwd": 4.035,
+    "back": 4.082,
+    "share": -0.006,
+    "reached": true
+   },
+   "arm3-solid-free-pedal-s1-reference": {
+    "fwd": 2.579,
+    "back": 2.593,
+    "share": -0.003,
+    "reached": true
+   },
+   "arm3-solid-free-pedal-s2": {
+    "fwd": 1.755,
+    "back": 1.65,
+    "share": 0.031,
+    "reached": true
+   },
+   "solid-free-pedal-1": {
+    "fwd": 9.828,
+    "back": 0.0,
+    "share": 1.0,
+    "reached": true
+   },
+   "solid-free-pedal-2": {
+    "fwd": 10.35,
+    "back": 0.0,
+    "share": 1.0,
+    "reached": true
+   },
+   "solid-free-pedal-3": {
+    "fwd": 8.986,
+    "back": 0.0,
+    "share": 1.0,
+    "reached": true
+   },
+   "solid-free-pedal-astra": {
+    "fwd": 10.091,
+    "back": 0.0,
+    "share": 1.0,
+    "reached": true
+   },
+   "solid-free-pedal-fable": {
+    "fwd": 10.548,
+    "back": 0.0,
+    "share": 1.0,
+    "reached": true
+   }
+  }
+ }
 }

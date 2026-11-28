@@ -69,6 +69,19 @@ ul.plain li { margin: 4px 0; }
 .arm dt { font-weight: 600; color: var(--muted); }
 .arm dd { margin: 0; }
 
+/* result tables */
+.tabhead { font-size: 15px; font-weight: 600; margin: 22px 0 -6px; }
+.tabhead span { font-weight: 400; color: var(--muted); font-size: 14px; margin-left: 8px; }
+.res { font-size: 12px; font-weight: 500; padding: 2px 9px; border-radius: 999px; white-space: nowrap; }
+.res.ok { background: #e6f3ec; color: var(--good); }
+.res.bad { background: #fbeae7; color: var(--bad); }
+.tagx { font-size: 11.5px; color: var(--muted); font-weight: 400; margin-left: 4px; white-space: nowrap; }
+.subrow { color: var(--muted); padding-left: 16px; }
+.strip { display: inline-flex; flex-wrap: wrap; gap: 3px; max-width: 220px; vertical-align: middle; }
+.strip i { width: 8px; height: 8px; border-radius: 50%; background: #e2a59d; }
+.strip i.ok { background: var(--good); }
+td, th { white-space: normal; }
+
 /* figures */
 .panel { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 22px; margin: 22px 0; }
 .panel figcaption, .panel > figcaption { font-size: 14px; color: var(--muted); margin-top: 14px; line-height: 1.55; }

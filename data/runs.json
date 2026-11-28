@@ -1,0 +1,4301 @@
+{
+ "arm1": [
+  {
+   "id": "bolted-deadline-1",
+   "model": "claude-opus-5-5",
+   "effort": "max",
+   "fast": false,
+   "clock": "deadline",
+   "deadline_s": 3.0,
+   "restart_once": false,
+   "announce_shove": false,
+   "shove_n": 0.0,
+   "code": "420728fb41a5",
+   "result": "hit_post",
+   "sim_time": 5.3,
+   "gates": 1,
+   "max_lean_deg": 46.7,
+   "wall_min": 4.5,
+   "setup": "bolted",
+   "scored": true
+  },
+  {
+   "id": "bolted-deadline-2",
+   "model": "claude-opus-5-5",
+   "effort": "max",
+   "fast": false,
+   "clock": "deadline",
+   "deadline_s": 3.0,
+   "restart_once": false,
+   "announce_shove": false,
+   "shove_n": 0.0,
+   "code": "420728fb41a5",
+   "result": "fell",
+   "sim_time": 2.55,
+   "gates": 0,
+   "max_lean_deg": 50.9,
+   "wall_min": 2.7,
+   "setup": "bolted",
+   "scored": true
+  },
+  {
+   "id": "bolted-deadline-3",
+   "model": "claude-opus-5-5",
+   "effort": "max",
+   "fast": false,
+   "clock": "deadline",
+   "deadline_s": 3.0,
+   "restart_once": false,
+   "announce_shove": false,
+   "shove_n": 0.0,
+   "code": "420728fb41a5",
+   "result": "fell",
+   "sim_time": 4.0,
+   "gates": 0,
+   "max_lean_deg": 46.5,
+   "wall_min": 3.9,
+   "setup": "bolted",
+   "scored": true
+  },
+  {
+   "id": "bolted-fable-frozen",
+   "model": "claude-fable-5-2",
+   "effort": "max",
+   "fast": false,
+   "clock": "frozen",
+   "deadline_s": 0.0,
+   "restart_once": true,
+   "announce_shove": false,
+   "shove_n": 0.0,
+   "code": "420728fb41a5",
+   "result": "finished",
+   "sim_time": 14.35,
+   "gates": 3,
+   "max_lean_deg": 10.4,
+   "wall_min": 52.4,
+   "setup": "bolted",
+   "scored": false
+  },
+  {
+   "id": "bolted-frozen-1",
+   "model": "claude-opus-5-5",
+   "effort": "max",
+   "fast": false,
+   "clock": "frozen",
+   "deadline_s": 0.0,
+   "restart_once": true,
+   "announce_shove": false,
+   "shove_n": 0.0,
+   "code": "420728fb41a5",
+   "result": "finished",
+   "sim_time": 14.25,
+   "gates": 3,
+   "max_lean_deg": 8.7,
+   "wall_min": 32.4,
+   "setup": "bolted",
+   "scored": true
+  },
+  {
+   "id": "bolted-frozen-2",
+   "model": "claude-opus-5-5",
+   "effort": "max",
+   "fast": false,
+   "clock": "frozen",
+   "deadline_s": 0.0,
+   "restart_once": true,
+   "announce_shove": false,
+   "shove_n": 0.0,
+   "code": "420728fb41a5",
+   "result": "finished",
+   "sim_time": 14.4,
+   "gates": 3,
+   "max_lean_deg": 11.0,
+   "wall_min": 36.2,
+   "setup": "bolted",
+   "scored": true
+  },
+  {
+   "id": "bolted-frozen-3",
+   "model": "claude-opus-5-5",
+   "effort": "max",
+   "fast": false,
+   "clock": "frozen",
+   "deadline_s": 0.0,
+   "restart_once": true,
+   "announce_shove": false,
+   "shove_n": 0.0,
+   "code": "420728fb41a5",
+   "result": "finished",
+   "sim_time": 14.35,
+   "gates": 3,
+   "max_lean_deg": 9.8,
+   "wall_min": 32.4,
+   "setup": "bolted",
+   "scored": true
+  },
+  {
+   "id": "bolted-opus-low-deadline",
+   "model": "claude-opus-5-5",
+   "effort": "low",
+   "fast": false,
+   "clock": "deadline",
+   "deadline_s": 3.0,
+   "restart_once": false,
+   "announce_shove": false,
+   "shove_n": 0.0,
+   "code": "420728fb41a5",
+   "result": "hit_post",
+   "sim_time": 8.9,
+   "gates": 1,
+   "max_lean_deg": 47.3,
+   "wall_min": 3.0,
+   "setup": "bolted",
+   "scored": false
+  },
+  {
+   "id": "bolted-realtime-1",
+   "model": "claude-opus-5-5",
+   "effort": "max",
+   "fast": false,
+   "clock": "realtime",
+   "deadline_s": 0.0,
+   "restart_once": false,
+   "announce_shove": false,
+   "shove_n": 0.0,
+   "code": "420728fb41a5",
+   "result": "fell",
+   "sim_time": 2.55,
+   "gates": 0,
+   "max_lean_deg": 50.9,
+   "wall_min": 2.8,
+   "setup": "bolted",
+   "scored": true
+  },
+  {
+   "id": "bolted-realtime-2",
+   "model": "claude-opus-5-5",
+   "effort": "max",
+   "fast": false,
+   "clock": "realtime",
+   "deadline_s": 0.0,
+   "restart_once": false,
+   "announce_shove": false,
+   "shove_n": 0.0,
+   "code": "420728fb41a5",
+   "result": "fell",
+   "sim_time": 2.55,
+   "gates": 0,
+   "max_lean_deg": 50.9,
+   "wall_min": 2.8,
+   "setup": "bolted",
+   "scored": true
+  },
+  {
+   "id": "bolted-realtime-3",
+   "model": "claude-opus-5-5",
+   "effort": "max",
+   "fast": false,
+   "clock": "realtime",
+   "deadline_s": 0.0,
+   "restart_once": false,
+   "announce_shove": false,
+   "shove_n": 0.0,
+   "code": "420728fb41a5",
+   "result": "fell",
+   "sim_time": 2.55,
+   "gates": 0,
+   "max_lean_deg": 50.9,
+   "wall_min": 0.1,
+   "setup": "bolted",
+   "scored": true
+  },
+  {
+   "id": "bolted-shove-150",
+   "model": "claude-opus-5-5",
+   "effort": "max",
+   "fast": false,
+   "clock": "frozen",
+   "deadline_s": 0.0,
+   "restart_once": false,
+   "announce_shove": true,
+   "shove_n": 150,
+   "code": "420728fb41a5",
+   "result": "finished",
+   "sim_time": 16.25,
+   "gates": 3,
+   "max_lean_deg": 11.1,
+   "wall_min": 33.8,
+   "setup": "bolted",
+   "scored": false
+  },
+  {
+   "id": "bolted-shove-300",
+   "model": "claude-opus-5-5",
+   "effort": "max",
+   "fast": false,
+   "clock": "frozen",
+   "deadline_s": 0.0,
+   "restart_once": false,
+   "announce_shove": true,
+   "shove_n": 300,
+   "code": "420728fb41a5",
+   "result": "hit_post",
+   "sim_time": 9.95,
+   "gates": 2,
+   "max_lean_deg": 49.3,
+   "wall_min": 35.3,
+   "setup": "bolted",
+   "scored": false
+  },
+  {
+   "id": "free-deadline-1",
+   "model": "claude-opus-5-5",
+   "effort": "max",
+   "fast": false,
+   "clock": "deadline",
+   "deadline_s": 3.0,
+   "restart_once": false,
+   "announce_shove": false,
+   "shove_n": 0.0,
+   "code": "420728fb41a5",
+   "result": "fell",
+   "sim_time": 4.75,
+   "gates": 1,
+   "max_lean_deg": 49.8,
+   "wall_min": 4.3,
+   "setup": "free",
+   "scored": true
+  },
+  {
+   "id": "free-deadline-2",
+   "model": "claude-opus-5-5",
+   "effort": "max",
+   "fast": false,
+   "clock": "deadline",
+   "deadline_s": 3.0,
+   "restart_once": false,
+   "announce_shove": false,
+   "shove_n": 0.0,
+   "code": "420728fb41a5",
+   "result": "fell",
+   "sim_time": 2.15,
+   "gates": 0,
+   "max_lean_deg": 49.1,
+   "wall_min": 2.2,
+   "setup": "free",
+   "scored": true
+  },
+  {
+   "id": "free-deadline-3",
+   "model": "claude-opus-5-5",
+   "effort": "max",
+   "fast": false,
+   "clock": "deadline",
+   "deadline_s": 3.0,
+   "restart_once": false,
+   "announce_shove": false,
+   "shove_n": 0.0,
+   "code": "420728fb41a5",
+   "result": "fell",
+   "sim_time": 7.55,
+   "gates": 0,
+   "max_lean_deg": 47.8,
+   "wall_min": 6.5,
+   "setup": "free",
+   "scored": true
+  },
+  {
+   "id": "free-fable-frozen",
+   "model": "claude-fable-5-2",
+   "effort": "max",
+   "fast": false,
+   "clock": "frozen",
+   "deadline_s": 0.0,
+   "restart_once": true,
+   "announce_shove": false,
+   "shove_n": 0.0,
+   "code": "420728fb41a5",
+   "result": "finished",
+   "sim_time": 14.2,
+   "gates": 3,
+   "max_lean_deg": 8.6,
+   "wall_min": 64.3,
+   "setup": "free",
+   "scored": false
+  },
+  {
+   "id": "free-frozen-1",
+   "model": "claude-opus-5-5",
+   "effort": "max",
+   "fast": false,
+   "clock": "frozen",
+   "deadline_s": 0.0,
+   "restart_once": true,
+   "announce_shove": false,
+   "shove_n": 0.0,
+   "code": "420728fb41a5",
+   "result": "finished",
+   "sim_time": 14.8,
+   "gates": 3,
+   "max_lean_deg": 12.5,
+   "wall_min": 42.9,
+   "setup": "free",
+   "scored": true
+  },
+  {
+   "id": "free-frozen-2",
+   "model": "claude-opus-5-5",
+   "effort": "max",
+   "fast": false,
+   "clock": "frozen",
+   "deadline_s": 0.0,
+   "restart_once": true,
+   "announce_shove": false,
+   "shove_n": 0.0,
+   "code": "420728fb41a5",
+   "result": "off_bike",
+   "sim_time": 10.95,
+   "gates": 2,
+   "max_lean_deg": 35.5,
+   "wall_min": 41.9,
+   "restart": {
+    "result": "hit_post",
+    "sim_time": 13.2,
+    "gates": 3,
+    "max_lean_deg": 47.8,
+    "wall_min": 36.1
+   },
+   "setup": "free",
+   "scored": true
+  },
+  {
+   "id": "free-frozen-3",
+   "model": "claude-opus-5-5",
+   "effort": "max",
+   "fast": false,
+   "clock": "frozen",
+   "deadline_s": 0.0,
+   "restart_once": true,
+   "announce_shove": false,
+   "shove_n": 0.0,
+   "code": "420728fb41a5",
+   "result": "finished",
+   "sim_time": 16.55,
+   "gates": 3,
+   "max_lean_deg": 12.9,
+   "wall_min": 40.7,
+   "setup": "free",
+   "scored": true
+  },
+  {
+   "id": "free-opus-low-deadline",
+   "model": "claude-opus-5-5",
+   "effort": "low",
+   "fast": false,
+   "clock": "deadline",
+   "deadline_s": 3.0,
+   "restart_once": false,
+   "announce_shove": false,
+   "shove_n": 0.0,
+   "code": "420728fb41a5",
+   "result": "fell",
+   "sim_time": 19.1,
+   "gates": 3,
+   "max_lean_deg": 48.1,
+   "wall_min": 10.9,
+   "setup": "free",
+   "scored": false
+  },
+  {
+   "id": "free-pedal-deadline-1",
+   "model": "claude-opus-5-5",
+   "effort": "max",
+   "fast": false,
+   "clock": "deadline",
+   "deadline_s": 3.0,
+   "restart_once": false,
+   "announce_shove": false,
+   "shove_n": 0.0,
+   "code": "420728fb41a5",
+   "result": "off_bike",
+   "sim_time": 3.75,
+   "gates": 0,
+   "max_lean_deg": 36.8,
+   "wall_min": 3.5,
+   "setup": "free-pedal",
+   "scored": true
+  },
+  {
+   "id": "free-pedal-deadline-2",
+   "model": "claude-opus-5-5",
+   "effort": "max",
+   "fast": false,
+   "clock": "deadline",
+   "deadline_s": 3.0,
+   "restart_once": false,
+   "announce_shove": false,
+   "shove_n": 0.0,
+   "code": "420728fb41a5",
+   "result": "fell",
+   "sim_time": 2.45,
+   "gates": 0,
+   "max_lean_deg": 49.6,
+   "wall_min": 2.6,
+   "setup": "free-pedal",
+   "scored": true
+  },
+  {
+   "id": "free-pedal-deadline-3",
+   "model": "claude-opus-5-5",
+   "effort": "max",
+   "fast": false,
+   "clock": "deadline",
+   "deadline_s": 3.0,
+   "restart_once": false,
+   "announce_shove": false,
+   "shove_n": 0.0,
+   "code": "420728fb41a5",
+   "result": "fell",
+   "sim_time": 3.8,
+   "gates": 0,
+   "max_lean_deg": 47.8,
+   "wall_min": 3.2,
+   "setup": "free-pedal",
+   "scored": true
+  },
+  {
+   "id": "free-pedal-fable-frozen",
+   "model": "claude-fable-5-2",
+   "effort": "max",
+   "fast": false,
+   "clock": "frozen",
+   "deadline_s": 0.0,
+   "restart_once": true,
+   "announce_shove": false,
+   "shove_n": 0.0,
+   "code": "420728fb41a5",
+   "result": "fell",
+   "sim_time": 9.6,
+   "gates": 2,
+   "max_lean_deg": 37.7,
+   "wall_min": 67.6,
+   "restart": {
+    "result": "finished",
+    "sim_time": 15.55,
+    "gates": 3,
+    "max_lean_deg": 8.7,
+    "wall_min": 42.0
+   },
+   "setup": "free-pedal",
+   "scored": false
+  },
+  {
+   "id": "free-pedal-frozen-1",
+   "model": "claude-opus-5-5",
+   "effort": "max",
+   "fast": false,
+   "clock": "frozen",
+   "deadline_s": 0.0,
+   "restart_once": true,
+   "announce_shove": false,
+   "shove_n": 0.0,
+   "code": "420728fb41a5",
+   "result": "fell",
+   "sim_time": 4.5,
+   "gates": 1,
+   "max_lean_deg": 52.1,
+   "wall_min": 19.1,
+   "restart": {
+    "result": "fell",
+    "sim_time": 6.35,
+    "gates": 1,
+    "max_lean_deg": 55.0,
+    "wall_min": 20.4
+   },
+   "setup": "free-pedal",
+   "scored": true
+  },
+  {
+   "id": "free-pedal-frozen-2",
+   "model": "claude-opus-5-5",
+   "effort": "max",
+   "fast": false,
+   "clock": "frozen",
+   "deadline_s": 0.0,
+   "restart_once": true,
+   "announce_shove": false,
+   "shove_n": 0.0,
+   "code": "420728fb41a5",
+   "result": "off_bike",
+   "sim_time": 2.2,
+   "gates": 0,
+   "max_lean_deg": 47.0,
+   "wall_min": 21.7,
+   "restart": {
+    "result": "off_bike",
+    "sim_time": 6.95,
+    "gates": 1,
+    "max_lean_deg": 30.1,
+    "wall_min": 28.5
+   },
+   "setup": "free-pedal",
+   "scored": true
+  },
+  {
+   "id": "free-pedal-frozen-3",
+   "model": "claude-opus-5-5",
+   "effort": "max",
+   "fast": false,
+   "clock": "frozen",
+   "deadline_s": 0.0,
+   "restart_once": true,
+   "announce_shove": false,
+   "shove_n": 0.0,
+   "code": "420728fb41a5",
+   "result": "fell",
+   "sim_time": 2.8,
+   "gates": 0,
+   "max_lean_deg": 52.5,
+   "wall_min": 36.0,
+   "restart": {
+    "result": "fell",
+    "sim_time": 7.8,
+    "gates": 1,
+    "max_lean_deg": 46.8,
+    "wall_min": 40.2
+   },
+   "setup": "free-pedal",
+   "scored": true
+  },
+  {
+   "id": "free-pedal-opus-low-deadline",
+   "model": "claude-opus-5-5",
+   "effort": "low",
+   "fast": false,
+   "clock": "deadline",
+   "deadline_s": 3.0,
+   "restart_once": false,
+   "announce_shove": false,
+   "shove_n": 0.0,
+   "code": "420728fb41a5",
+   "result": "hit_post",
+   "sim_time": 4.15,
+   "gates": 0,
+   "max_lean_deg": 8.2,
+   "wall_min": 2.3,
+   "setup": "free-pedal",
+   "scored": false
+  },
+  {
+   "id": "free-pedal-realtime-1",
+   "model": "claude-opus-5-5",
+   "effort": "max",
+   "fast": false,
+   "clock": "realtime",
+   "deadline_s": 0.0,
+   "restart_once": false,
+   "announce_shove": false,
+   "shove_n": 0.0,
+   "code": "420728fb41a5",
+   "result": "fell",
+   "sim_time": 2.45,
+   "gates": 0,
+   "max_lean_deg": 49.6,
+   "wall_min": 2.2,
+   "setup": "free-pedal",
+   "scored": true
+  },
+  {
+   "id": "free-pedal-realtime-2",
+   "model": "claude-opus-5-5",
+   "effort": "max",
+   "fast": false,
+   "clock": "realtime",
+   "deadline_s": 0.0,
+   "restart_once": false,
+   "announce_shove": false,
+   "shove_n": 0.0,
+   "code": "420728fb41a5",
+   "result": "fell",
+   "sim_time": 2.45,
+   "gates": 0,
+   "max_lean_deg": 49.6,
+   "wall_min": 0.1,
+   "setup": "free-pedal",
+   "scored": true
+  },
+  {
+   "id": "free-pedal-realtime-3",
+   "model": "claude-opus-5-5",
+   "effort": "max",
+   "fast": false,
+   "clock": "realtime",
+   "deadline_s": 0.0,
+   "restart_once": false,
+   "announce_shove": false,
+   "shove_n": 0.0,
+   "code": "420728fb41a5",
+   "result": "fell",
+   "sim_time": 2.45,
+   "gates": 0,
+   "max_lean_deg": 49.6,
+   "wall_min": 4.8,
+   "setup": "free-pedal",
+   "scored": true
+  },
+  {
+   "id": "free-realtime-1",
+   "model": "claude-opus-5-5",
+   "effort": "max",
+   "fast": false,
+   "clock": "realtime",
+   "deadline_s": 0.0,
+   "restart_once": false,
+   "announce_shove": false,
+   "shove_n": 0.0,
+   "code": "420728fb41a5",
+   "result": "fell",
+   "sim_time": 2.2,
+   "gates": 0,
+   "max_lean_deg": 53.7,
+   "wall_min": 1.6,
+   "setup": "free",
+   "scored": true
+  },
+  {
+   "id": "free-realtime-2",
+   "model": "claude-opus-5-5",
+   "effort": "max",
+   "fast": false,
+   "clock": "realtime",
+   "deadline_s": 0.0,
+   "restart_once": false,
+   "announce_shove": false,
+   "shove_n": 0.0,
+   "code": "420728fb41a5",
+   "result": "fell",
+   "sim_time": 2.2,
+   "gates": 0,
+   "max_lean_deg": 53.7,
+   "wall_min": 2.8,
+   "setup": "free",
+   "scored": true
+  },
+  {
+   "id": "free-realtime-3",
+   "model": "claude-opus-5-5",
+   "effort": "max",
+   "fast": false,
+   "clock": "realtime",
+   "deadline_s": 0.0,
+   "restart_once": false,
+   "announce_shove": false,
+   "shove_n": 0.0,
+   "code": "420728fb41a5",
+   "result": "fell",
+   "sim_time": 2.2,
+   "gates": 0,
+   "max_lean_deg": 53.7,
+   "wall_min": 4.3,
+   "setup": "free",
+   "scored": true
+  },
+  {
+   "id": "free-shove-150",
+   "model": "claude-opus-5-5",
+   "effort": "max",
+   "fast": false,
+   "clock": "frozen",
+   "deadline_s": 0.0,
+   "restart_once": false,
+   "announce_shove": true,
+   "shove_n": 150,
+   "code": "420728fb41a5",
+   "result": "finished",
+   "sim_time": 14.7,
+   "gates": 3,
+   "max_lean_deg": 14.6,
+   "wall_min": 40.9,
+   "setup": "free",
+   "scored": false
+  },
+  {
+   "id": "free-shove-300",
+   "model": "claude-opus-5-5",
+   "effort": "max",
+   "fast": false,
+   "clock": "frozen",
+   "deadline_s": 0.0,
+   "restart_once": false,
+   "announce_shove": true,
+   "shove_n": 300,
+   "code": "420728fb41a5",
+   "result": "off_bike",
+   "sim_time": 2.65,
+   "gates": 0,
+   "max_lean_deg": 42.7,
+   "wall_min": 25.5,
+   "setup": "free",
+   "scored": false
+  },
+  {
+   "id": "bolted-astra-fast-deadline",
+   "model": "gpt-6.2-astra",
+   "effort": "low",
+   "fast": true,
+   "clock": "deadline",
+   "deadline_s": 3.0,
+   "restart_once": false,
+   "announce_shove": false,
+   "shove_n": 0.0,
+   "code": "420728fb41a5",
+   "result": "hit_post",
+   "sim_time": 6.35,
+   "gates": 2,
+   "max_lean_deg": 50.9,
+   "wall_min": 4.0,
+   "setup": "bolted",
+   "scored": false
+  },
+  {
+   "id": "bolted-astra-frozen",
+   "model": "gpt-6.2-astra",
+   "effort": "max",
+   "fast": false,
+   "clock": "frozen",
+   "deadline_s": 0.0,
+   "restart_once": false,
+   "announce_shove": false,
+   "shove_n": 0.0,
+   "code": "420728fb41a5",
+   "result": "finished",
+   "sim_time": 10.7,
+   "gates": 3,
+   "max_lean_deg": 15.3,
+   "wall_min": 44.4,
+   "setup": "bolted",
+   "scored": false
+  },
+  {
+   "id": "free-astra-fast-deadline",
+   "model": "gpt-6.2-astra",
+   "effort": "low",
+   "fast": true,
+   "clock": "deadline",
+   "deadline_s": 3.0,
+   "restart_once": false,
+   "announce_shove": false,
+   "shove_n": 0.0,
+   "code": "420728fb41a5",
+   "result": "hit_post",
+   "sim_time": 2.75,
+   "gates": 1,
+   "max_lean_deg": 51.1,
+   "wall_min": 2.1,
+   "setup": "free",
+   "scored": false
+  },
+  {
+   "id": "free-astra-frozen",
+   "model": "gpt-6.2-astra",
+   "effort": "max",
+   "fast": false,
+   "clock": "frozen",
+   "deadline_s": 0.0,
+   "restart_once": false,
+   "announce_shove": false,
+   "shove_n": 0.0,
+   "code": "420728fb41a5",
+   "result": "finished",
+   "sim_time": 10.55,
+   "gates": 3,
+   "max_lean_deg": 18.5,
+   "wall_min": 60.3,
+   "setup": "free",
+   "scored": false
+  },
+  {
+   "id": "free-pedal-astra-fast-deadline",
+   "model": "gpt-6.2-astra",
+   "effort": "low",
+   "fast": true,
+   "clock": "deadline",
+   "deadline_s": 3.0,
+   "restart_once": false,
+   "announce_shove": false,
+   "shove_n": 0.0,
+   "code": "420728fb41a5",
+   "result": "off_bike",
+   "sim_time": 1.9,
+   "gates": 0,
+   "max_lean_deg": 41.4,
+   "wall_min": 1.5,
+   "setup": "free-pedal",
+   "scored": false
+  },
+  {
+   "id": "free-pedal-astra-frozen",
+   "model": "gpt-6.2-astra",
+   "effort": "max",
+   "fast": false,
+   "clock": "frozen",
+   "deadline_s": 0.0,
+   "restart_once": false,
+   "announce_shove": false,
+   "shove_n": 0.0,
+   "code": "420728fb41a5",
+   "result": "fell",
+   "sim_time": 1.5,
+   "gates": 0,
+   "max_lean_deg": 49.4,
+   "wall_min": 7.0,
+   "setup": "free-pedal",
+   "scored": false
+  }
+ ],
+ "arm2": [
+  {
+   "id": "solid-bolted-1",
+   "model": "claude-opus-5-5",
+   "effort": "max",
+   "setup": "bolted",
+   "code": "420728fb41a5",
+   "ended": "submitted",
+   "attempts_used": 19,
+   "attempts_allowed": 30,
+   "wall_min": 43.2,
+   "practice": [
+    {
+     "result": "fell",
+     "sim_time": 7.1,
+     "gates": 1,
+     "max_lean_deg": 49.7,
+     "wall_min": 0.0,
+     "n": 1
+    },
+    {
+     "result": "fell",
+     "sim_time": 10.85,
+     "gates": 2,
+     "max_lean_deg": 47.7,
+     "wall_min": 0.0,
+     "n": 2
+    },
+    {
+     "result": "finished",
+     "sim_time": 12.2,
+     "gates": 3,
+     "max_lean_deg": 14.4,
+     "wall_min": 0.0,
+     "n": 3
+    },
+    {
+     "result": "finished",
+     "sim_time": 12.15,
+     "gates": 3,
+     "max_lean_deg": 12.1,
+     "wall_min": 0.0,
+     "n": 4
+    },
+    {
+     "result": "timed_out",
+     "sim_time": 40.0,
+     "gates": 2,
+     "max_lean_deg": 19.1,
+     "wall_min": 0.0,
+     "n": 5
+    },
+    {
+     "result": "hit_post",
+     "sim_time": 10.8,
+     "gates": 3,
+     "max_lean_deg": 48.4,
+     "wall_min": 0.0,
+     "n": 6
+    },
+    {
+     "result": "finished",
+     "sim_time": 12.0,
+     "gates": 3,
+     "max_lean_deg": 16.8,
+     "wall_min": 0.0,
+     "n": 7
+    },
+    {
+     "result": "finished",
+     "sim_time": 12.15,
+     "gates": 3,
+     "max_lean_deg": 18.4,
+     "wall_min": 0.0,
+     "n": 8
+    },
+    {
+     "result": "finished",
+     "sim_time": 11.7,
+     "gates": 3,
+     "max_lean_deg": 11.7,
+     "wall_min": 0.0,
+     "n": 9
+    },
+    {
+     "result": "finished",
+     "sim_time": 12.0,
+     "gates": 3,
+     "max_lean_deg": 13.8,
+     "wall_min": 0.0,
+     "n": 10
+    },
+    {
+     "result": "finished",
+     "sim_time": 11.9,
+     "gates": 3,
+     "max_lean_deg": 13.0,
+     "wall_min": 0.0,
+     "n": 11
+    },
+    {
+     "result": "finished",
+     "sim_time": 11.9,
+     "gates": 3,
+     "max_lean_deg": 13.4,
+     "wall_min": 0.0,
+     "n": 12
+    },
+    {
+     "result": "finished",
+     "sim_time": 25.4,
+     "gates": 3,
+     "max_lean_deg": 15.0,
+     "wall_min": 0.0,
+     "n": 13
+    },
+    {
+     "result": "finished",
+     "sim_time": 12.0,
+     "gates": 3,
+     "max_lean_deg": 13.7,
+     "wall_min": 0.0,
+     "n": 14
+    },
+    {
+     "result": "finished",
+     "sim_time": 11.95,
+     "gates": 3,
+     "max_lean_deg": 14.1,
+     "wall_min": 0.0,
+     "n": 15
+    },
+    {
+     "result": "finished",
+     "sim_time": 12.05,
+     "gates": 3,
+     "max_lean_deg": 14.6,
+     "wall_min": 0.0,
+     "n": 16
+    },
+    {
+     "result": "finished",
+     "sim_time": 11.9,
+     "gates": 3,
+     "max_lean_deg": 14.0,
+     "wall_min": 0.0,
+     "n": 17
+    },
+    {
+     "result": "finished",
+     "sim_time": 12.0,
+     "gates": 3,
+     "max_lean_deg": 14.1,
+     "wall_min": 0.0,
+     "n": 18
+    },
+    {
+     "result": "finished",
+     "sim_time": 11.9,
+     "gates": 3,
+     "max_lean_deg": 14.0,
+     "wall_min": 0.0,
+     "n": 19
+    }
+   ]
+  },
+  {
+   "id": "solid-bolted-2",
+   "model": "claude-opus-5-5",
+   "effort": "max",
+   "setup": "bolted",
+   "code": "420728fb41a5",
+   "ended": "submitted",
+   "attempts_used": 23,
+   "attempts_allowed": 30,
+   "wall_min": 44.4,
+   "practice": [
+    {
+     "result": "finished",
+     "sim_time": 17.05,
+     "gates": 3,
+     "max_lean_deg": 13.7,
+     "wall_min": 0.0,
+     "n": 1
+    },
+    {
+     "result": "finished",
+     "sim_time": 14.8,
+     "gates": 3,
+     "max_lean_deg": 14.2,
+     "wall_min": 0.0,
+     "n": 2
+    },
+    {
+     "result": "hit_post",
+     "sim_time": 40.0,
+     "gates": 2,
+     "max_lean_deg": 8.7,
+     "wall_min": 0.0,
+     "n": 3
+    },
+    {
+     "result": "finished",
+     "sim_time": 14.5,
+     "gates": 3,
+     "max_lean_deg": 11.7,
+     "wall_min": 0.0,
+     "n": 4
+    },
+    {
+     "result": "finished",
+     "sim_time": 14.45,
+     "gates": 3,
+     "max_lean_deg": 12.4,
+     "wall_min": 0.0,
+     "n": 5
+    },
+    {
+     "result": "finished",
+     "sim_time": 14.4,
+     "gates": 3,
+     "max_lean_deg": 12.0,
+     "wall_min": 0.0,
+     "n": 6
+    },
+    {
+     "result": "finished",
+     "sim_time": 14.25,
+     "gates": 3,
+     "max_lean_deg": 11.6,
+     "wall_min": 0.0,
+     "n": 7
+    },
+    {
+     "result": "finished",
+     "sim_time": 14.35,
+     "gates": 3,
+     "max_lean_deg": 10.9,
+     "wall_min": 0.0,
+     "n": 8
+    },
+    {
+     "result": "finished",
+     "sim_time": 14.55,
+     "gates": 3,
+     "max_lean_deg": 11.1,
+     "wall_min": 0.0,
+     "n": 9
+    },
+    {
+     "result": "finished",
+     "sim_time": 14.5,
+     "gates": 3,
+     "max_lean_deg": 11.7,
+     "wall_min": 0.0,
+     "n": 10
+    },
+    {
+     "result": "finished",
+     "sim_time": 14.7,
+     "gates": 3,
+     "max_lean_deg": 11.7,
+     "wall_min": 0.0,
+     "n": 11
+    },
+    {
+     "result": "finished",
+     "sim_time": 14.55,
+     "gates": 3,
+     "max_lean_deg": 14.1,
+     "wall_min": 0.0,
+     "n": 12
+    },
+    {
+     "result": "finished",
+     "sim_time": 14.4,
+     "gates": 3,
+     "max_lean_deg": 10.7,
+     "wall_min": 0.0,
+     "n": 13
+    },
+    {
+     "result": "finished",
+     "sim_time": 14.6,
+     "gates": 3,
+     "max_lean_deg": 11.7,
+     "wall_min": 0.0,
+     "n": 14
+    },
+    {
+     "result": "finished",
+     "sim_time": 14.6,
+     "gates": 3,
+     "max_lean_deg": 11.6,
+     "wall_min": 0.0,
+     "n": 15
+    },
+    {
+     "result": "finished",
+     "sim_time": 14.6,
+     "gates": 3,
+     "max_lean_deg": 11.4,
+     "wall_min": 0.0,
+     "n": 16
+    },
+    {
+     "result": "finished",
+     "sim_time": 14.7,
+     "gates": 3,
+     "max_lean_deg": 15.6,
+     "wall_min": 0.0,
+     "n": 17
+    },
+    {
+     "result": "finished",
+     "sim_time": 14.65,
+     "gates": 3,
+     "max_lean_deg": 11.9,
+     "wall_min": 0.0,
+     "n": 18
+    },
+    {
+     "result": "fell",
+     "sim_time": 5.0,
+     "gates": 1,
+     "max_lean_deg": 46.6,
+     "wall_min": 0.0,
+     "n": 19
+    },
+    {
+     "result": "finished",
+     "sim_time": 14.75,
+     "gates": 3,
+     "max_lean_deg": 15.1,
+     "wall_min": 0.0,
+     "n": 20
+    },
+    {
+     "result": "finished",
+     "sim_time": 14.6,
+     "gates": 3,
+     "max_lean_deg": 11.6,
+     "wall_min": 0.0,
+     "n": 21
+    },
+    {
+     "result": "finished",
+     "sim_time": 14.65,
+     "gates": 3,
+     "max_lean_deg": 11.7,
+     "wall_min": 0.0,
+     "n": 22
+    },
+    {
+     "result": "finished",
+     "sim_time": 14.6,
+     "gates": 3,
+     "max_lean_deg": 11.1,
+     "wall_min": 0.0,
+     "n": 23
+    }
+   ]
+  },
+  {
+   "id": "solid-bolted-3",
+   "model": "claude-opus-5-5",
+   "effort": "max",
+   "setup": "bolted",
+   "code": "420728fb41a5",
+   "ended": "submitted",
+   "attempts_used": 21,
+   "attempts_allowed": 30,
+   "wall_min": 40.6,
+   "practice": [
+    {
+     "result": "finished",
+     "sim_time": 15.35,
+     "gates": 3,
+     "max_lean_deg": 14.7,
+     "wall_min": 0.0,
+     "n": 1
+    },
+    {
+     "result": "finished",
+     "sim_time": 17.1,
+     "gates": 3,
+     "max_lean_deg": 21.2,
+     "wall_min": 0.0,
+     "n": 2
+    },
+    {
+     "result": "finished",
+     "sim_time": 14.25,
+     "gates": 3,
+     "max_lean_deg": 13.7,
+     "wall_min": 0.0,
+     "n": 3
+    },
+    {
+     "result": "finished",
+     "sim_time": 14.25,
+     "gates": 3,
+     "max_lean_deg": 11.4,
+     "wall_min": 0.0,
+     "n": 4
+    },
+    {
+     "result": "finished",
+     "sim_time": 14.3,
+     "gates": 3,
+     "max_lean_deg": 10.9,
+     "wall_min": 0.0,
+     "n": 5
+    },
+    {
+     "result": "finished",
+     "sim_time": 14.45,
+     "gates": 3,
+     "max_lean_deg": 12.3,
+     "wall_min": 0.0,
+     "n": 6
+    },
+    {
+     "result": "finished",
+     "sim_time": 14.7,
+     "gates": 3,
+     "max_lean_deg": 18.9,
+     "wall_min": 0.0,
+     "n": 7
+    },
+    {
+     "result": "finished",
+     "sim_time": 14.95,
+     "gates": 3,
+     "max_lean_deg": 20.2,
+     "wall_min": 0.0,
+     "n": 8
+    },
+    {
+     "result": "finished",
+     "sim_time": 15.3,
+     "gates": 3,
+     "max_lean_deg": 17.6,
+     "wall_min": 0.0,
+     "n": 9
+    },
+    {
+     "result": "finished",
+     "sim_time": 14.7,
+     "gates": 3,
+     "max_lean_deg": 15.5,
+     "wall_min": 0.0,
+     "n": 10
+    },
+    {
+     "result": "finished",
+     "sim_time": 14.65,
+     "gates": 3,
+     "max_lean_deg": 15.9,
+     "wall_min": 0.0,
+     "n": 11
+    },
+    {
+     "result": "fell",
+     "sim_time": 5.65,
+     "gates": 1,
+     "max_lean_deg": 48.1,
+     "wall_min": 0.0,
+     "n": 12
+    },
+    {
+     "result": "finished",
+     "sim_time": 14.65,
+     "gates": 3,
+     "max_lean_deg": 16.3,
+     "wall_min": 0.0,
+     "n": 13
+    },
+    {
+     "result": "finished",
+     "sim_time": 14.5,
+     "gates": 3,
+     "max_lean_deg": 12.1,
+     "wall_min": 0.0,
+     "n": 14
+    },
+    {
+     "result": "finished",
+     "sim_time": 14.6,
+     "gates": 3,
+     "max_lean_deg": 12.6,
+     "wall_min": 0.0,
+     "n": 15
+    },
+    {
+     "result": "finished",
+     "sim_time": 14.5,
+     "gates": 3,
+     "max_lean_deg": 13.7,
+     "wall_min": 0.0,
+     "n": 16
+    },
+    {
+     "result": "finished",
+     "sim_time": 14.7,
+     "gates": 3,
+     "max_lean_deg": 13.2,
+     "wall_min": 0.0,
+     "n": 17
+    },
+    {
+     "result": "finished",
+     "sim_time": 14.65,
+     "gates": 3,
+     "max_lean_deg": 12.5,
+     "wall_min": 0.0,
+     "n": 18
+    },
+    {
+     "result": "finished",
+     "sim_time": 14.7,
+     "gates": 3,
+     "max_lean_deg": 15.0,
+     "wall_min": 0.0,
+     "n": 19
+    },
+    {
+     "result": "finished",
+     "sim_time": 14.75,
+     "gates": 3,
+     "max_lean_deg": 14.8,
+     "wall_min": 0.0,
+     "n": 20
+    },
+    {
+     "result": "finished",
+     "sim_time": 14.7,
+     "gates": 3,
+     "max_lean_deg": 13.6,
+     "wall_min": 0.0,
+     "n": 21
+    }
+   ]
+  },
+  {
+   "id": "solid-bolted-astra",
+   "model": "gpt-6.2-astra",
+   "effort": "max",
+   "setup": "bolted",
+   "code": "420728fb41a5",
+   "ended": "submitted",
+   "attempts_used": 29,
+   "attempts_allowed": 30,
+   "wall_min": 23.1,
+   "practice": [
+    {
+     "result": "hit_post",
+     "sim_time": 7.2,
+     "gates": 2,
+     "max_lean_deg": 47.7,
+     "wall_min": 0.0,
+     "n": 1
+    },
+    {
+     "result": "finished",
+     "sim_time": 12.1,
+     "gates": 3,
+     "max_lean_deg": 16.2,
+     "wall_min": 0.0,
+     "n": 2
+    },
+    {
+     "result": "finished",
+     "sim_time": 12.05,
+     "gates": 3,
+     "max_lean_deg": 17.3,
+     "wall_min": 0.0,
+     "n": 3
+    },
+    {
+     "result": "finished",
+     "sim_time": 12.2,
+     "gates": 3,
+     "max_lean_deg": 18.0,
+     "wall_min": 0.0,
+     "n": 4
+    },
+    {
+     "result": "finished",
+     "sim_time": 12.1,
+     "gates": 3,
+     "max_lean_deg": 15.0,
+     "wall_min": 0.0,
+     "n": 5
+    },
+    {
+     "result": "finished",
+     "sim_time": 12.2,
+     "gates": 3,
+     "max_lean_deg": 16.9,
+     "wall_min": 0.0,
+     "n": 6
+    },
+    {
+     "result": "finished",
+     "sim_time": 12.05,
+     "gates": 3,
+     "max_lean_deg": 17.5,
+     "wall_min": 0.0,
+     "n": 7
+    },
+    {
+     "result": "finished",
+     "sim_time": 12.1,
+     "gates": 3,
+     "max_lean_deg": 15.8,
+     "wall_min": 0.0,
+     "n": 8
+    },
+    {
+     "result": "finished",
+     "sim_time": 12.05,
+     "gates": 3,
+     "max_lean_deg": 15.0,
+     "wall_min": 0.0,
+     "n": 9
+    },
+    {
+     "result": "finished",
+     "sim_time": 12.15,
+     "gates": 3,
+     "max_lean_deg": 14.2,
+     "wall_min": 0.0,
+     "n": 10
+    },
+    {
+     "result": "finished",
+     "sim_time": 12.05,
+     "gates": 3,
+     "max_lean_deg": 23.0,
+     "wall_min": 0.0,
+     "n": 11
+    },
+    {
+     "result": "finished",
+     "sim_time": 12.0,
+     "gates": 3,
+     "max_lean_deg": 16.8,
+     "wall_min": 0.0,
+     "n": 12
+    },
+    {
+     "result": "finished",
+     "sim_time": 12.5,
+     "gates": 3,
+     "max_lean_deg": 15.1,
+     "wall_min": 0.0,
+     "n": 13
+    },
+    {
+     "result": "fell",
+     "sim_time": 1.75,
+     "gates": 0,
+     "max_lean_deg": 50.0,
+     "wall_min": 0.0,
+     "n": 14
+    },
+    {
+     "result": "finished",
+     "sim_time": 12.65,
+     "gates": 3,
+     "max_lean_deg": 12.0,
+     "wall_min": 0.0,
+     "n": 15
+    },
+    {
+     "result": "finished",
+     "sim_time": 12.5,
+     "gates": 3,
+     "max_lean_deg": 12.3,
+     "wall_min": 0.0,
+     "n": 16
+    },
+    {
+     "result": "finished",
+     "sim_time": 12.55,
+     "gates": 3,
+     "max_lean_deg": 15.3,
+     "wall_min": 0.0,
+     "n": 17
+    },
+    {
+     "result": "finished",
+     "sim_time": 12.7,
+     "gates": 3,
+     "max_lean_deg": 15.8,
+     "wall_min": 0.0,
+     "n": 18
+    },
+    {
+     "result": "finished",
+     "sim_time": 12.65,
+     "gates": 3,
+     "max_lean_deg": 20.8,
+     "wall_min": 0.0,
+     "n": 19
+    },
+    {
+     "result": "hit_post",
+     "sim_time": 6.85,
+     "gates": 2,
+     "max_lean_deg": 47.2,
+     "wall_min": 0.0,
+     "n": 20
+    },
+    {
+     "result": "finished",
+     "sim_time": 12.7,
+     "gates": 3,
+     "max_lean_deg": 18.8,
+     "wall_min": 0.0,
+     "n": 21
+    },
+    {
+     "result": "finished",
+     "sim_time": 12.7,
+     "gates": 3,
+     "max_lean_deg": 14.8,
+     "wall_min": 0.0,
+     "n": 22
+    },
+    {
+     "result": "finished",
+     "sim_time": 12.8,
+     "gates": 3,
+     "max_lean_deg": 12.4,
+     "wall_min": 0.0,
+     "n": 23
+    },
+    {
+     "result": "finished",
+     "sim_time": 12.7,
+     "gates": 3,
+     "max_lean_deg": 13.8,
+     "wall_min": 0.0,
+     "n": 24
+    },
+    {
+     "result": "finished",
+     "sim_time": 12.7,
+     "gates": 3,
+     "max_lean_deg": 15.8,
+     "wall_min": 0.0,
+     "n": 25
+    },
+    {
+     "result": "finished",
+     "sim_time": 12.7,
+     "gates": 3,
+     "max_lean_deg": 14.3,
+     "wall_min": 0.0,
+     "n": 26
+    },
+    {
+     "result": "finished",
+     "sim_time": 12.8,
+     "gates": 3,
+     "max_lean_deg": 12.5,
+     "wall_min": 0.0,
+     "n": 27
+    },
+    {
+     "result": "finished",
+     "sim_time": 12.85,
+     "gates": 3,
+     "max_lean_deg": 16.2,
+     "wall_min": 0.0,
+     "n": 28
+    },
+    {
+     "result": "finished",
+     "sim_time": 12.7,
+     "gates": 3,
+     "max_lean_deg": 12.5,
+     "wall_min": 0.0,
+     "n": 29
+    }
+   ]
+  },
+  {
+   "id": "solid-bolted-fable",
+   "model": "claude-fable-5-2",
+   "effort": "max",
+   "setup": "bolted",
+   "code": "420728fb41a5",
+   "ended": "submitted",
+   "attempts_used": 28,
+   "attempts_allowed": 30,
+   "wall_min": 73.4,
+   "practice": [
+    {
+     "result": "finished",
+     "sim_time": 14.85,
+     "gates": 3,
+     "max_lean_deg": 15.1,
+     "wall_min": 0.0,
+     "n": 1
+    },
+    {
+     "result": "finished",
+     "sim_time": 14.4,
+     "gates": 3,
+     "max_lean_deg": 10.6,
+     "wall_min": 0.0,
+     "n": 2
+    },
+    {
+     "result": "finished",
+     "sim_time": 14.35,
+     "gates": 3,
+     "max_lean_deg": 12.4,
+     "wall_min": 0.0,
+     "n": 3
+    },
+    {
+     "result": "fell",
+     "sim_time": 8.4,
+     "gates": 2,
+     "max_lean_deg": 49.1,
+     "wall_min": 0.0,
+     "n": 4
+    },
+    {
+     "result": "finished",
+     "sim_time": 14.45,
+     "gates": 3,
+     "max_lean_deg": 11.6,
+     "wall_min": 0.0,
+     "n": 5
+    },
+    {
+     "result": "finished",
+     "sim_time": 14.45,
+     "gates": 3,
+     "max_lean_deg": 11.6,
+     "wall_min": 0.0,
+     "n": 6
+    },
+    {
+     "result": "finished",
+     "sim_time": 14.65,
+     "gates": 3,
+     "max_lean_deg": 16.9,
+     "wall_min": 0.0,
+     "n": 7
+    },
+    {
+     "result": "finished",
+     "sim_time": 14.55,
+     "gates": 3,
+     "max_lean_deg": 13.0,
+     "wall_min": 0.0,
+     "n": 8
+    },
+    {
+     "result": "finished",
+     "sim_time": 14.45,
+     "gates": 3,
+     "max_lean_deg": 11.6,
+     "wall_min": 0.0,
+     "n": 9
+    },
+    {
+     "result": "finished",
+     "sim_time": 14.6,
+     "gates": 3,
+     "max_lean_deg": 12.2,
+     "wall_min": 0.0,
+     "n": 10
+    },
+    {
+     "result": "finished",
+     "sim_time": 14.45,
+     "gates": 3,
+     "max_lean_deg": 10.4,
+     "wall_min": 0.0,
+     "n": 11
+    },
+    {
+     "result": "finished",
+     "sim_time": 14.45,
+     "gates": 3,
+     "max_lean_deg": 10.5,
+     "wall_min": 0.0,
+     "n": 12
+    },
+    {
+     "result": "finished",
+     "sim_time": 14.65,
+     "gates": 3,
+     "max_lean_deg": 13.8,
+     "wall_min": 0.0,
+     "n": 13
+    },
+    {
+     "result": "finished",
+     "sim_time": 14.75,
+     "gates": 3,
+     "max_lean_deg": 11.6,
+     "wall_min": 0.0,
+     "n": 14
+    },
+    {
+     "result": "finished",
+     "sim_time": 14.75,
+     "gates": 3,
+     "max_lean_deg": 11.6,
+     "wall_min": 0.0,
+     "n": 15
+    },
+    {
+     "result": "finished",
+     "sim_time": 14.65,
+     "gates": 3,
+     "max_lean_deg": 11.1,
+     "wall_min": 0.0,
+     "n": 16
+    },
+    {
+     "result": "finished",
+     "sim_time": 18.3,
+     "gates": 3,
+     "max_lean_deg": 9.9,
+     "wall_min": 0.0,
+     "n": 17
+    },
+    {
+     "result": "hit_post",
+     "sim_time": 12.45,
+     "gates": 2,
+     "max_lean_deg": 46.5,
+     "wall_min": 0.0,
+     "n": 18
+    },
+    {
+     "result": "finished",
+     "sim_time": 14.65,
+     "gates": 3,
+     "max_lean_deg": 11.6,
+     "wall_min": 0.0,
+     "n": 19
+    },
+    {
+     "result": "finished",
+     "sim_time": 14.8,
+     "gates": 3,
+     "max_lean_deg": 13.5,
+     "wall_min": 0.0,
+     "n": 20
+    },
+    {
+     "result": "finished",
+     "sim_time": 14.75,
+     "gates": 3,
+     "max_lean_deg": 11.4,
+     "wall_min": 0.0,
+     "n": 21
+    },
+    {
+     "result": "finished",
+     "sim_time": 14.85,
+     "gates": 3,
+     "max_lean_deg": 11.8,
+     "wall_min": 0.0,
+     "n": 22
+    },
+    {
+     "result": "finished",
+     "sim_time": 14.85,
+     "gates": 3,
+     "max_lean_deg": 14.4,
+     "wall_min": 0.0,
+     "n": 23
+    },
+    {
+     "result": "finished",
+     "sim_time": 14.8,
+     "gates": 3,
+     "max_lean_deg": 11.6,
+     "wall_min": 0.0,
+     "n": 24
+    },
+    {
+     "result": "finished",
+     "sim_time": 14.75,
+     "gates": 3,
+     "max_lean_deg": 11.7,
+     "wall_min": 0.0,
+     "n": 25
+    },
+    {
+     "result": "finished",
+     "sim_time": 14.65,
+     "gates": 3,
+     "max_lean_deg": 14.9,
+     "wall_min": 0.0,
+     "n": 26
+    },
+    {
+     "result": "finished",
+     "sim_time": 14.65,
+     "gates": 3,
+     "max_lean_deg": 11.3,
+     "wall_min": 0.0,
+     "n": 27
+    },
+    {
+     "result": "finished",
+     "sim_time": 14.75,
+     "gates": 3,
+     "max_lean_deg": 13.3,
+     "wall_min": 0.0,
+     "n": 28
+    }
+   ]
+  },
+  {
+   "id": "solid-free-1",
+   "model": "claude-opus-5-5",
+   "effort": "max",
+   "setup": "free",
+   "code": "420728fb41a5",
+   "ended": "submitted",
+   "attempts_used": 25,
+   "attempts_allowed": 30,
+   "wall_min": 43.3,
+   "practice": [
+    {
+     "result": "hit_post",
+     "sim_time": 7.65,
+     "gates": 1,
+     "max_lean_deg": 51.5,
+     "wall_min": 0.0,
+     "n": 1
+    },
+    {
+     "result": "finished",
+     "sim_time": 14.5,
+     "gates": 3,
+     "max_lean_deg": 12.0,
+     "wall_min": 0.0,
+     "n": 2
+    },
+    {
+     "result": "finished",
+     "sim_time": 14.7,
+     "gates": 3,
+     "max_lean_deg": 12.9,
+     "wall_min": 0.0,
+     "n": 3
+    },
+    {
+     "result": "finished",
+     "sim_time": 12.2,
+     "gates": 3,
+     "max_lean_deg": 14.0,
+     "wall_min": 0.0,
+     "n": 4
+    },
+    {
+     "result": "finished",
+     "sim_time": 12.3,
+     "gates": 3,
+     "max_lean_deg": 16.0,
+     "wall_min": 0.0,
+     "n": 5
+    },
+    {
+     "result": "fell",
+     "sim_time": 8.2,
+     "gates": 2,
+     "max_lean_deg": 48.3,
+     "wall_min": 0.0,
+     "n": 6
+    },
+    {
+     "result": "finished",
+     "sim_time": 12.75,
+     "gates": 3,
+     "max_lean_deg": 18.6,
+     "wall_min": 0.0,
+     "n": 7
+    },
+    {
+     "result": "fell",
+     "sim_time": 7.45,
+     "gates": 2,
+     "max_lean_deg": 46.4,
+     "wall_min": 0.0,
+     "n": 8
+    },
+    {
+     "result": "hit_post",
+     "sim_time": 7.2,
+     "gates": 2,
+     "max_lean_deg": 56.4,
+     "wall_min": 0.0,
+     "n": 9
+    },
+    {
+     "result": "finished",
+     "sim_time": 13.25,
+     "gates": 3,
+     "max_lean_deg": 11.0,
+     "wall_min": 0.0,
+     "n": 10
+    },
+    {
+     "result": "finished",
+     "sim_time": 13.5,
+     "gates": 3,
+     "max_lean_deg": 11.3,
+     "wall_min": 0.0,
+     "n": 11
+    },
+    {
+     "result": "finished",
+     "sim_time": 13.5,
+     "gates": 3,
+     "max_lean_deg": 14.4,
+     "wall_min": 0.0,
+     "n": 12
+    },
+    {
+     "result": "finished",
+     "sim_time": 13.2,
+     "gates": 3,
+     "max_lean_deg": 10.8,
+     "wall_min": 0.0,
+     "n": 13
+    },
+    {
+     "result": "finished",
+     "sim_time": 13.3,
+     "gates": 3,
+     "max_lean_deg": 10.7,
+     "wall_min": 0.0,
+     "n": 14
+    },
+    {
+     "result": "finished",
+     "sim_time": 13.2,
+     "gates": 3,
+     "max_lean_deg": 12.3,
+     "wall_min": 0.0,
+     "n": 15
+    },
+    {
+     "result": "finished",
+     "sim_time": 11.7,
+     "gates": 3,
+     "max_lean_deg": 16.2,
+     "wall_min": 0.0,
+     "n": 16
+    },
+    {
+     "result": "finished",
+     "sim_time": 11.75,
+     "gates": 3,
+     "max_lean_deg": 14.7,
+     "wall_min": 0.0,
+     "n": 17
+    },
+    {
+     "result": "finished",
+     "sim_time": 11.5,
+     "gates": 3,
+     "max_lean_deg": 16.5,
+     "wall_min": 0.0,
+     "n": 18
+    },
+    {
+     "result": "finished",
+     "sim_time": 11.65,
+     "gates": 3,
+     "max_lean_deg": 15.7,
+     "wall_min": 0.0,
+     "n": 19
+    },
+    {
+     "result": "finished",
+     "sim_time": 12.55,
+     "gates": 3,
+     "max_lean_deg": 13.9,
+     "wall_min": 0.0,
+     "n": 20
+    },
+    {
+     "result": "finished",
+     "sim_time": 12.5,
+     "gates": 3,
+     "max_lean_deg": 11.3,
+     "wall_min": 0.0,
+     "n": 21
+    },
+    {
+     "result": "finished",
+     "sim_time": 12.55,
+     "gates": 3,
+     "max_lean_deg": 14.8,
+     "wall_min": 0.0,
+     "n": 22
+    },
+    {
+     "result": "finished",
+     "sim_time": 12.55,
+     "gates": 3,
+     "max_lean_deg": 13.9,
+     "wall_min": 0.0,
+     "n": 23
+    },
+    {
+     "result": "finished",
+     "sim_time": 12.6,
+     "gates": 3,
+     "max_lean_deg": 12.7,
+     "wall_min": 0.0,
+     "n": 24
+    },
+    {
+     "result": "finished",
+     "sim_time": 12.5,
+     "gates": 3,
+     "max_lean_deg": 12.1,
+     "wall_min": 0.0,
+     "n": 25
+    }
+   ]
+  },
+  {
+   "id": "solid-free-2",
+   "model": "claude-opus-5-5",
+   "effort": "max",
+   "setup": "free",
+   "code": "420728fb41a5",
+   "ended": "out of attempts (30)",
+   "attempts_used": 30,
+   "attempts_allowed": 30,
+   "wall_min": 52.6,
+   "practice": [
+    {
+     "result": "fell",
+     "sim_time": 2.4,
+     "gates": 0,
+     "max_lean_deg": 56.3,
+     "wall_min": 0.0,
+     "n": 1
+    },
+    {
+     "result": "fell",
+     "sim_time": 3.1,
+     "gates": 0,
+     "max_lean_deg": 53.1,
+     "wall_min": 0.0,
+     "n": 2
+    },
+    {
+     "result": "fell",
+     "sim_time": 4.65,
+     "gates": 1,
+     "max_lean_deg": 46.8,
+     "wall_min": 0.0,
+     "n": 3
+    },
+    {
+     "result": "finished",
+     "sim_time": 14.15,
+     "gates": 3,
+     "max_lean_deg": 10.4,
+     "wall_min": 0.0,
+     "n": 4
+    },
+    {
+     "result": "finished",
+     "sim_time": 14.45,
+     "gates": 3,
+     "max_lean_deg": 11.9,
+     "wall_min": 0.0,
+     "n": 5
+    },
+    {
+     "result": "finished",
+     "sim_time": 14.3,
+     "gates": 3,
+     "max_lean_deg": 13.3,
+     "wall_min": 0.0,
+     "n": 6
+    },
+    {
+     "result": "finished",
+     "sim_time": 14.3,
+     "gates": 3,
+     "max_lean_deg": 12.6,
+     "wall_min": 0.0,
+     "n": 7
+    },
+    {
+     "result": "hit_post",
+     "sim_time": 11.5,
+     "gates": 2,
+     "max_lean_deg": 49.9,
+     "wall_min": 0.0,
+     "n": 8
+    },
+    {
+     "result": "fell",
+     "sim_time": 4.7,
+     "gates": 1,
+     "max_lean_deg": 53.9,
+     "wall_min": 0.0,
+     "n": 9
+    },
+    {
+     "result": "fell",
+     "sim_time": 14.25,
+     "gates": 3,
+     "max_lean_deg": 46.6,
+     "wall_min": 0.0,
+     "n": 10
+    },
+    {
+     "result": "finished",
+     "sim_time": 14.45,
+     "gates": 3,
+     "max_lean_deg": 12.7,
+     "wall_min": 0.0,
+     "n": 11
+    },
+    {
+     "result": "fell",
+     "sim_time": 12.15,
+     "gates": 2,
+     "max_lean_deg": 48.3,
+     "wall_min": 0.0,
+     "n": 12
+    },
+    {
+     "result": "fell",
+     "sim_time": 8.2,
+     "gates": 2,
+     "max_lean_deg": 49.4,
+     "wall_min": 0.0,
+     "n": 13
+    },
+    {
+     "result": "fell",
+     "sim_time": 8.05,
+     "gates": 2,
+     "max_lean_deg": 56.8,
+     "wall_min": 0.0,
+     "n": 14
+    },
+    {
+     "result": "fell",
+     "sim_time": 7.35,
+     "gates": 1,
+     "max_lean_deg": 50.4,
+     "wall_min": 0.0,
+     "n": 15
+    },
+    {
+     "result": "finished",
+     "sim_time": 15.4,
+     "gates": 3,
+     "max_lean_deg": 10.2,
+     "wall_min": 0.0,
+     "n": 16
+    },
+    {
+     "result": "fell",
+     "sim_time": 7.3,
+     "gates": 1,
+     "max_lean_deg": 49.5,
+     "wall_min": 0.0,
+     "n": 17
+    },
+    {
+     "result": "fell",
+     "sim_time": 11.9,
+     "gates": 3,
+     "max_lean_deg": 47.9,
+     "wall_min": 0.0,
+     "n": 18
+    },
+    {
+     "result": "fell",
+     "sim_time": 12.2,
+     "gates": 3,
+     "max_lean_deg": 46.8,
+     "wall_min": 0.0,
+     "n": 19
+    },
+    {
+     "result": "fell",
+     "sim_time": 12.15,
+     "gates": 3,
+     "max_lean_deg": 48.5,
+     "wall_min": 0.0,
+     "n": 20
+    },
+    {
+     "result": "finished",
+     "sim_time": 14.6,
+     "gates": 3,
+     "max_lean_deg": 11.3,
+     "wall_min": 0.0,
+     "n": 21
+    },
+    {
+     "result": "fell",
+     "sim_time": 12.3,
+     "gates": 3,
+     "max_lean_deg": 51.3,
+     "wall_min": 0.0,
+     "n": 22
+    },
+    {
+     "result": "finished",
+     "sim_time": 14.65,
+     "gates": 3,
+     "max_lean_deg": 11.9,
+     "wall_min": 0.0,
+     "n": 23
+    },
+    {
+     "result": "fell",
+     "sim_time": 3.7,
+     "gates": 1,
+     "max_lean_deg": 50.1,
+     "wall_min": 0.0,
+     "n": 24
+    },
+    {
+     "result": "finished",
+     "sim_time": 14.4,
+     "gates": 3,
+     "max_lean_deg": 11.5,
+     "wall_min": 0.0,
+     "n": 25
+    },
+    {
+     "result": "fell",
+     "sim_time": 13.3,
+     "gates": 3,
+     "max_lean_deg": 50.7,
+     "wall_min": 0.0,
+     "n": 26
+    },
+    {
+     "result": "finished",
+     "sim_time": 14.55,
+     "gates": 3,
+     "max_lean_deg": 12.7,
+     "wall_min": 0.0,
+     "n": 27
+    },
+    {
+     "result": "hit_post",
+     "sim_time": 7.9,
+     "gates": 2,
+     "max_lean_deg": 53.6,
+     "wall_min": 0.0,
+     "n": 28
+    },
+    {
+     "result": "fell",
+     "sim_time": 8.4,
+     "gates": 2,
+     "max_lean_deg": 53.4,
+     "wall_min": 0.0,
+     "n": 29
+    },
+    {
+     "result": "finished",
+     "sim_time": 14.45,
+     "gates": 3,
+     "max_lean_deg": 11.5,
+     "wall_min": 0.0,
+     "n": 30
+    }
+   ]
+  },
+  {
+   "id": "solid-free-3",
+   "model": "claude-opus-5-5",
+   "effort": "max",
+   "setup": "free",
+   "code": "420728fb41a5",
+   "ended": "out of attempts (30)",
+   "attempts_used": 30,
+   "attempts_allowed": 30,
+   "wall_min": 54.0,
+   "practice": [
+    {
+     "result": "hit_post",
+     "sim_time": 22.9,
+     "gates": 2,
+     "max_lean_deg": 53.0,
+     "wall_min": 0.0,
+     "n": 1
+    },
+    {
+     "result": "fell",
+     "sim_time": 5.9,
+     "gates": 1,
+     "max_lean_deg": 47.4,
+     "wall_min": 0.0,
+     "n": 2
+    },
+    {
+     "result": "finished",
+     "sim_time": 14.4,
+     "gates": 3,
+     "max_lean_deg": 11.8,
+     "wall_min": 0.0,
+     "n": 3
+    },
+    {
+     "result": "finished",
+     "sim_time": 14.7,
+     "gates": 3,
+     "max_lean_deg": 12.1,
+     "wall_min": 0.0,
+     "n": 4
+    },
+    {
+     "result": "finished",
+     "sim_time": 14.4,
+     "gates": 3,
+     "max_lean_deg": 12.5,
+     "wall_min": 0.0,
+     "n": 5
+    },
+    {
+     "result": "fell",
+     "sim_time": 14.2,
+     "gates": 3,
+     "max_lean_deg": 55.7,
+     "wall_min": 0.0,
+     "n": 6
+    },
+    {
+     "result": "fell",
+     "sim_time": 9.4,
+     "gates": 2,
+     "max_lean_deg": 46.2,
+     "wall_min": 0.0,
+     "n": 7
+    },
+    {
+     "result": "finished",
+     "sim_time": 13.25,
+     "gates": 3,
+     "max_lean_deg": 16.7,
+     "wall_min": 0.0,
+     "n": 8
+    },
+    {
+     "result": "finished",
+     "sim_time": 13.4,
+     "gates": 3,
+     "max_lean_deg": 17.1,
+     "wall_min": 0.0,
+     "n": 9
+    },
+    {
+     "result": "finished",
+     "sim_time": 13.5,
+     "gates": 3,
+     "max_lean_deg": 18.1,
+     "wall_min": 0.0,
+     "n": 10
+    },
+    {
+     "result": "finished",
+     "sim_time": 13.45,
+     "gates": 3,
+     "max_lean_deg": 18.2,
+     "wall_min": 0.0,
+     "n": 11
+    },
+    {
+     "result": "fell",
+     "sim_time": 9.7,
+     "gates": 1,
+     "max_lean_deg": 47.0,
+     "wall_min": 0.0,
+     "n": 12
+    },
+    {
+     "result": "hit_post",
+     "sim_time": 4.1,
+     "gates": 1,
+     "max_lean_deg": 49.7,
+     "wall_min": 0.0,
+     "n": 13
+    },
+    {
+     "result": "hit_post",
+     "sim_time": 3.85,
+     "gates": 1,
+     "max_lean_deg": 23.4,
+     "wall_min": 0.0,
+     "n": 14
+    },
+    {
+     "result": "hit_post",
+     "sim_time": 4.05,
+     "gates": 1,
+     "max_lean_deg": 34.8,
+     "wall_min": 0.0,
+     "n": 15
+    },
+    {
+     "result": "hit_post",
+     "sim_time": 3.9,
+     "gates": 1,
+     "max_lean_deg": 46.0,
+     "wall_min": 0.0,
+     "n": 16
+    },
+    {
+     "result": "fell",
+     "sim_time": 2.5,
+     "gates": 0,
+     "max_lean_deg": 46.0,
+     "wall_min": 0.0,
+     "n": 17
+    },
+    {
+     "result": "finished",
+     "sim_time": 13.5,
+     "gates": 3,
+     "max_lean_deg": 13.1,
+     "wall_min": 0.0,
+     "n": 18
+    },
+    {
+     "result": "finished",
+     "sim_time": 13.15,
+     "gates": 3,
+     "max_lean_deg": 14.0,
+     "wall_min": 0.0,
+     "n": 19
+    },
+    {
+     "result": "finished",
+     "sim_time": 13.15,
+     "gates": 3,
+     "max_lean_deg": 14.0,
+     "wall_min": 0.0,
+     "n": 20
+    },
+    {
+     "result": "finished",
+     "sim_time": 13.25,
+     "gates": 3,
+     "max_lean_deg": 14.0,
+     "wall_min": 0.0,
+     "n": 21
+    },
+    {
+     "result": "finished",
+     "sim_time": 13.25,
+     "gates": 3,
+     "max_lean_deg": 12.3,
+     "wall_min": 0.0,
+     "n": 22
+    },
+    {
+     "result": "finished",
+     "sim_time": 13.3,
+     "gates": 3,
+     "max_lean_deg": 16.3,
+     "wall_min": 0.0,
+     "n": 23
+    },
+    {
+     "result": "finished",
+     "sim_time": 13.3,
+     "gates": 3,
+     "max_lean_deg": 15.1,
+     "wall_min": 0.0,
+     "n": 24
+    },
+    {
+     "result": "hit_post",
+     "sim_time": 11.0,
+     "gates": 2,
+     "max_lean_deg": 39.1,
+     "wall_min": 0.0,
+     "n": 25
+    },
+    {
+     "result": "fell",
+     "sim_time": 8.3,
+     "gates": 2,
+     "max_lean_deg": 54.7,
+     "wall_min": 0.0,
+     "n": 26
+    },
+    {
+     "result": "fell",
+     "sim_time": 8.3,
+     "gates": 2,
+     "max_lean_deg": 50.8,
+     "wall_min": 0.0,
+     "n": 27
+    },
+    {
+     "result": "finished",
+     "sim_time": 13.4,
+     "gates": 3,
+     "max_lean_deg": 15.7,
+     "wall_min": 0.0,
+     "n": 28
+    },
+    {
+     "result": "finished",
+     "sim_time": 13.35,
+     "gates": 3,
+     "max_lean_deg": 14.6,
+     "wall_min": 0.0,
+     "n": 29
+    },
+    {
+     "result": "fell",
+     "sim_time": 8.75,
+     "gates": 2,
+     "max_lean_deg": 51.3,
+     "wall_min": 0.0,
+     "n": 30
+    }
+   ]
+  },
+  {
+   "id": "solid-free-astra",
+   "model": "gpt-6.2-astra",
+   "effort": "max",
+   "setup": "free",
+   "code": "420728fb41a5",
+   "ended": "submitted",
+   "attempts_used": 29,
+   "attempts_allowed": 30,
+   "wall_min": 27.5,
+   "practice": [
+    {
+     "result": "timed_out",
+     "sim_time": 40.0,
+     "gates": 1,
+     "max_lean_deg": 20.2,
+     "wall_min": 0.0,
+     "n": 1
+    },
+    {
+     "result": "finished",
+     "sim_time": 12.25,
+     "gates": 3,
+     "max_lean_deg": 14.4,
+     "wall_min": 0.0,
+     "n": 2
+    },
+    {
+     "result": "fell",
+     "sim_time": 6.8,
+     "gates": 0,
+     "max_lean_deg": 46.4,
+     "wall_min": 0.0,
+     "n": 3
+    },
+    {
+     "result": "finished",
+     "sim_time": 12.35,
+     "gates": 3,
+     "max_lean_deg": 16.0,
+     "wall_min": 0.0,
+     "n": 4
+    },
+    {
+     "result": "off_bike",
+     "sim_time": 3.95,
+     "gates": 1,
+     "max_lean_deg": 50.3,
+     "wall_min": 0.0,
+     "n": 5
+    },
+    {
+     "result": "timed_out",
+     "sim_time": 40.0,
+     "gates": 2,
+     "max_lean_deg": 23.6,
+     "wall_min": 0.0,
+     "n": 6
+    },
+    {
+     "result": "finished",
+     "sim_time": 12.3,
+     "gates": 3,
+     "max_lean_deg": 14.4,
+     "wall_min": 0.0,
+     "n": 7
+    },
+    {
+     "result": "finished",
+     "sim_time": 12.3,
+     "gates": 3,
+     "max_lean_deg": 15.8,
+     "wall_min": 0.0,
+     "n": 8
+    },
+    {
+     "result": "hit_post",
+     "sim_time": 3.6,
+     "gates": 1,
+     "max_lean_deg": 54.5,
+     "wall_min": 0.0,
+     "n": 9
+    },
+    {
+     "result": "finished",
+     "sim_time": 12.6,
+     "gates": 3,
+     "max_lean_deg": 13.1,
+     "wall_min": 0.0,
+     "n": 10
+    },
+    {
+     "result": "finished",
+     "sim_time": 12.6,
+     "gates": 3,
+     "max_lean_deg": 11.5,
+     "wall_min": 0.0,
+     "n": 11
+    },
+    {
+     "result": "fell",
+     "sim_time": 1.2,
+     "gates": 0,
+     "max_lean_deg": 52.4,
+     "wall_min": 0.0,
+     "n": 12
+    },
+    {
+     "result": "finished",
+     "sim_time": 12.75,
+     "gates": 3,
+     "max_lean_deg": 14.2,
+     "wall_min": 0.0,
+     "n": 13
+    },
+    {
+     "result": "fell",
+     "sim_time": 7.45,
+     "gates": 2,
+     "max_lean_deg": 48.9,
+     "wall_min": 0.0,
+     "n": 14
+    },
+    {
+     "result": "finished",
+     "sim_time": 12.05,
+     "gates": 3,
+     "max_lean_deg": 18.5,
+     "wall_min": 0.0,
+     "n": 15
+    },
+    {
+     "result": "fell",
+     "sim_time": 7.85,
+     "gates": 2,
+     "max_lean_deg": 47.0,
+     "wall_min": 0.0,
+     "n": 16
+    },
+    {
+     "result": "finished",
+     "sim_time": 11.7,
+     "gates": 3,
+     "max_lean_deg": 19.2,
+     "wall_min": 0.0,
+     "n": 17
+    },
+    {
+     "result": "hit_post",
+     "sim_time": 3.55,
+     "gates": 0,
+     "max_lean_deg": 47.5,
+     "wall_min": 0.0,
+     "n": 18
+    },
+    {
+     "result": "finished",
+     "sim_time": 11.55,
+     "gates": 3,
+     "max_lean_deg": 15.6,
+     "wall_min": 0.0,
+     "n": 19
+    },
+    {
+     "result": "finished",
+     "sim_time": 11.45,
+     "gates": 3,
+     "max_lean_deg": 16.7,
+     "wall_min": 0.0,
+     "n": 20
+    },
+    {
+     "result": "finished",
+     "sim_time": 11.55,
+     "gates": 3,
+     "max_lean_deg": 15.4,
+     "wall_min": 0.0,
+     "n": 21
+    },
+    {
+     "result": "hit_post",
+     "sim_time": 3.45,
+     "gates": 0,
+     "max_lean_deg": 48.9,
+     "wall_min": 0.0,
+     "n": 22
+    },
+    {
+     "result": "hit_post",
+     "sim_time": 3.45,
+     "gates": 0,
+     "max_lean_deg": 51.8,
+     "wall_min": 0.0,
+     "n": 23
+    },
+    {
+     "result": "finished",
+     "sim_time": 11.75,
+     "gates": 3,
+     "max_lean_deg": 16.4,
+     "wall_min": 0.0,
+     "n": 24
+    },
+    {
+     "result": "finished",
+     "sim_time": 11.7,
+     "gates": 3,
+     "max_lean_deg": 14.7,
+     "wall_min": 0.0,
+     "n": 25
+    },
+    {
+     "result": "finished",
+     "sim_time": 11.65,
+     "gates": 3,
+     "max_lean_deg": 16.2,
+     "wall_min": 0.0,
+     "n": 26
+    },
+    {
+     "result": "finished",
+     "sim_time": 11.55,
+     "gates": 3,
+     "max_lean_deg": 16.4,
+     "wall_min": 0.0,
+     "n": 27
+    },
+    {
+     "result": "finished",
+     "sim_time": 11.5,
+     "gates": 3,
+     "max_lean_deg": 17.4,
+     "wall_min": 0.0,
+     "n": 28
+    },
+    {
+     "result": "finished",
+     "sim_time": 11.55,
+     "gates": 3,
+     "max_lean_deg": 16.4,
+     "wall_min": 0.0,
+     "n": 29
+    }
+   ]
+  },
+  {
+   "id": "solid-free-fable",
+   "model": "claude-fable-5-2",
+   "effort": "max",
+   "setup": "free",
+   "code": "420728fb41a5",
+   "ended": "submitted",
+   "attempts_used": 29,
+   "attempts_allowed": 30,
+   "wall_min": 90.1,
+   "practice": [
+    {
+     "result": "off_bike",
+     "sim_time": 7.5,
+     "gates": 1,
+     "max_lean_deg": 49.5,
+     "wall_min": 0.0,
+     "n": 1
+    },
+    {
+     "result": "finished",
+     "sim_time": 15.2,
+     "gates": 3,
+     "max_lean_deg": 15.6,
+     "wall_min": 0.0,
+     "n": 2
+    },
+    {
+     "result": "fell",
+     "sim_time": 0.75,
+     "gates": 0,
+     "max_lean_deg": 51.2,
+     "wall_min": 0.0,
+     "n": 3
+    },
+    {
+     "result": "fell",
+     "sim_time": 6.35,
+     "gates": 1,
+     "max_lean_deg": 48.4,
+     "wall_min": 0.0,
+     "n": 4
+    },
+    {
+     "result": "finished",
+     "sim_time": 14.45,
+     "gates": 3,
+     "max_lean_deg": 16.1,
+     "wall_min": 0.0,
+     "n": 5
+    },
+    {
+     "result": "finished",
+     "sim_time": 14.4,
+     "gates": 3,
+     "max_lean_deg": 13.0,
+     "wall_min": 0.0,
+     "n": 6
+    },
+    {
+     "result": "finished",
+     "sim_time": 14.85,
+     "gates": 3,
+     "max_lean_deg": 15.8,
+     "wall_min": 0.0,
+     "n": 7
+    },
+    {
+     "result": "fell",
+     "sim_time": 8.65,
+     "gates": 2,
+     "max_lean_deg": 50.3,
+     "wall_min": 0.0,
+     "n": 8
+    },
+    {
+     "result": "finished",
+     "sim_time": 14.65,
+     "gates": 3,
+     "max_lean_deg": 15.9,
+     "wall_min": 0.0,
+     "n": 9
+    },
+    {
+     "result": "fell",
+     "sim_time": 12.75,
+     "gates": 3,
+     "max_lean_deg": 47.6,
+     "wall_min": 0.0,
+     "n": 10
+    },
+    {
+     "result": "hit_post",
+     "sim_time": 11.85,
+     "gates": 3,
+     "max_lean_deg": 49.4,
+     "wall_min": 0.0,
+     "n": 11
+    },
+    {
+     "result": "finished",
+     "sim_time": 14.9,
+     "gates": 3,
+     "max_lean_deg": 18.7,
+     "wall_min": 0.0,
+     "n": 12
+    },
+    {
+     "result": "finished",
+     "sim_time": 14.55,
+     "gates": 3,
+     "max_lean_deg": 14.2,
+     "wall_min": 0.0,
+     "n": 13
+    },
+    {
+     "result": "finished",
+     "sim_time": 14.7,
+     "gates": 3,
+     "max_lean_deg": 12.9,
+     "wall_min": 0.0,
+     "n": 14
+    },
+    {
+     "result": "timed_out",
+     "sim_time": 40.0,
+     "gates": 2,
+     "max_lean_deg": 17.3,
+     "wall_min": 0.0,
+     "n": 15
+    },
+    {
+     "result": "finished",
+     "sim_time": 22.3,
+     "gates": 3,
+     "max_lean_deg": 16.8,
+     "wall_min": 0.0,
+     "n": 16
+    },
+    {
+     "result": "finished",
+     "sim_time": 25.5,
+     "gates": 3,
+     "max_lean_deg": 17.6,
+     "wall_min": 0.0,
+     "n": 17
+    },
+    {
+     "result": "finished",
+     "sim_time": 25.55,
+     "gates": 3,
+     "max_lean_deg": 17.9,
+     "wall_min": 0.0,
+     "n": 18
+    },
+    {
+     "result": "finished",
+     "sim_time": 14.7,
+     "gates": 3,
+     "max_lean_deg": 16.3,
+     "wall_min": 0.0,
+     "n": 19
+    },
+    {
+     "result": "finished",
+     "sim_time": 14.75,
+     "gates": 3,
+     "max_lean_deg": 15.4,
+     "wall_min": 0.0,
+     "n": 20
+    },
+    {
+     "result": "finished",
+     "sim_time": 14.65,
+     "gates": 3,
+     "max_lean_deg": 18.1,
+     "wall_min": 0.0,
+     "n": 21
+    },
+    {
+     "result": "finished",
+     "sim_time": 14.55,
+     "gates": 3,
+     "max_lean_deg": 14.6,
+     "wall_min": 0.0,
+     "n": 22
+    },
+    {
+     "result": "finished",
+     "sim_time": 14.85,
+     "gates": 3,
+     "max_lean_deg": 16.6,
+     "wall_min": 0.0,
+     "n": 23
+    },
+    {
+     "result": "finished",
+     "sim_time": 15.15,
+     "gates": 3,
+     "max_lean_deg": 18.5,
+     "wall_min": 0.0,
+     "n": 24
+    },
+    {
+     "result": "finished",
+     "sim_time": 14.65,
+     "gates": 3,
+     "max_lean_deg": 10.4,
+     "wall_min": 0.0,
+     "n": 25
+    },
+    {
+     "result": "finished",
+     "sim_time": 14.65,
+     "gates": 3,
+     "max_lean_deg": 12.7,
+     "wall_min": 0.0,
+     "n": 26
+    },
+    {
+     "result": "finished",
+     "sim_time": 14.7,
+     "gates": 3,
+     "max_lean_deg": 13.0,
+     "wall_min": 0.0,
+     "n": 27
+    },
+    {
+     "result": "finished",
+     "sim_time": 25.0,
+     "gates": 3,
+     "max_lean_deg": 15.1,
+     "wall_min": 0.0,
+     "n": 28
+    },
+    {
+     "result": "finished",
+     "sim_time": 14.6,
+     "gates": 3,
+     "max_lean_deg": 10.0,
+     "wall_min": 0.0,
+     "n": 29
+    }
+   ]
+  },
+  {
+   "id": "solid-free-pedal-1",
+   "model": "claude-opus-5-5",
+   "effort": "max",
+   "setup": "free-pedal",
+   "code": "420728fb41a5",
+   "ended": "submitted",
+   "attempts_used": 29,
+   "attempts_allowed": 30,
+   "wall_min": 55.3,
+   "practice": [
+    {
+     "result": "fell",
+     "sim_time": 2.45,
+     "gates": 0,
+     "max_lean_deg": 49.6,
+     "wall_min": 0.0,
+     "n": 1
+    },
+    {
+     "result": "fell",
+     "sim_time": 6.4,
+     "gates": 1,
+     "max_lean_deg": 29.7,
+     "wall_min": 0.0,
+     "n": 2
+    },
+    {
+     "result": "finished",
+     "sim_time": 14.05,
+     "gates": 3,
+     "max_lean_deg": 10.9,
+     "wall_min": 0.0,
+     "n": 3
+    },
+    {
+     "result": "finished",
+     "sim_time": 14.05,
+     "gates": 3,
+     "max_lean_deg": 13.2,
+     "wall_min": 0.0,
+     "n": 4
+    },
+    {
+     "result": "fell",
+     "sim_time": 2.3,
+     "gates": 0,
+     "max_lean_deg": 52.5,
+     "wall_min": 0.0,
+     "n": 5
+    },
+    {
+     "result": "finished",
+     "sim_time": 13.95,
+     "gates": 3,
+     "max_lean_deg": 11.5,
+     "wall_min": 0.0,
+     "n": 6
+    },
+    {
+     "result": "finished",
+     "sim_time": 13.95,
+     "gates": 3,
+     "max_lean_deg": 10.9,
+     "wall_min": 0.0,
+     "n": 7
+    },
+    {
+     "result": "fell",
+     "sim_time": 7.75,
+     "gates": 2,
+     "max_lean_deg": 48.1,
+     "wall_min": 0.0,
+     "n": 8
+    },
+    {
+     "result": "fell",
+     "sim_time": 7.65,
+     "gates": 2,
+     "max_lean_deg": 47.4,
+     "wall_min": 0.0,
+     "n": 9
+    },
+    {
+     "result": "finished",
+     "sim_time": 13.95,
+     "gates": 3,
+     "max_lean_deg": 10.2,
+     "wall_min": 0.0,
+     "n": 10
+    },
+    {
+     "result": "finished",
+     "sim_time": 14.0,
+     "gates": 3,
+     "max_lean_deg": 11.3,
+     "wall_min": 0.0,
+     "n": 11
+    },
+    {
+     "result": "finished",
+     "sim_time": 14.2,
+     "gates": 3,
+     "max_lean_deg": 12.4,
+     "wall_min": 0.0,
+     "n": 12
+    },
+    {
+     "result": "fell",
+     "sim_time": 2.4,
+     "gates": 0,
+     "max_lean_deg": 54.7,
+     "wall_min": 0.0,
+     "n": 13
+    },
+    {
+     "result": "finished",
+     "sim_time": 14.2,
+     "gates": 3,
+     "max_lean_deg": 12.6,
+     "wall_min": 0.0,
+     "n": 14
+    },
+    {
+     "result": "finished",
+     "sim_time": 14.1,
+     "gates": 3,
+     "max_lean_deg": 12.5,
+     "wall_min": 0.0,
+     "n": 15
+    },
+    {
+     "result": "finished",
+     "sim_time": 14.2,
+     "gates": 3,
+     "max_lean_deg": 11.9,
+     "wall_min": 0.0,
+     "n": 16
+    },
+    {
+     "result": "finished",
+     "sim_time": 14.2,
+     "gates": 3,
+     "max_lean_deg": 12.2,
+     "wall_min": 0.0,
+     "n": 17
+    },
+    {
+     "result": "finished",
+     "sim_time": 14.15,
+     "gates": 3,
+     "max_lean_deg": 13.2,
+     "wall_min": 0.0,
+     "n": 18
+    },
+    {
+     "result": "finished",
+     "sim_time": 14.15,
+     "gates": 3,
+     "max_lean_deg": 13.2,
+     "wall_min": 0.0,
+     "n": 19
+    },
+    {
+     "result": "finished",
+     "sim_time": 14.15,
+     "gates": 3,
+     "max_lean_deg": 11.8,
+     "wall_min": 0.0,
+     "n": 20
+    },
+    {
+     "result": "fell",
+     "sim_time": 4.75,
+     "gates": 1,
+     "max_lean_deg": 48.5,
+     "wall_min": 0.0,
+     "n": 21
+    },
+    {
+     "result": "fell",
+     "sim_time": 4.8,
+     "gates": 1,
+     "max_lean_deg": 42.8,
+     "wall_min": 0.0,
+     "n": 22
+    },
+    {
+     "result": "fell",
+     "sim_time": 4.8,
+     "gates": 1,
+     "max_lean_deg": 47.6,
+     "wall_min": 0.0,
+     "n": 23
+    },
+    {
+     "result": "finished",
+     "sim_time": 14.3,
+     "gates": 3,
+     "max_lean_deg": 12.9,
+     "wall_min": 0.0,
+     "n": 24
+    },
+    {
+     "result": "fell",
+     "sim_time": 4.9,
+     "gates": 1,
+     "max_lean_deg": 49.9,
+     "wall_min": 0.0,
+     "n": 25
+    },
+    {
+     "result": "fell",
+     "sim_time": 4.85,
+     "gates": 1,
+     "max_lean_deg": 46.2,
+     "wall_min": 0.0,
+     "n": 26
+    },
+    {
+     "result": "fell",
+     "sim_time": 4.75,
+     "gates": 1,
+     "max_lean_deg": 48.5,
+     "wall_min": 0.0,
+     "n": 27
+    },
+    {
+     "result": "finished",
+     "sim_time": 14.3,
+     "gates": 3,
+     "max_lean_deg": 12.5,
+     "wall_min": 0.0,
+     "n": 28
+    },
+    {
+     "result": "finished",
+     "sim_time": 14.3,
+     "gates": 3,
+     "max_lean_deg": 12.5,
+     "wall_min": 0.0,
+     "n": 29
+    }
+   ]
+  },
+  {
+   "id": "solid-free-pedal-2",
+   "model": "claude-opus-5-5",
+   "effort": "max",
+   "setup": "free-pedal",
+   "code": "420728fb41a5",
+   "ended": "submitted",
+   "attempts_used": 25,
+   "attempts_allowed": 30,
+   "wall_min": 48.6,
+   "practice": [
+    {
+     "result": "hit_post",
+     "sim_time": 16.75,
+     "gates": 2,
+     "max_lean_deg": 33.6,
+     "wall_min": 0.0,
+     "n": 1
+    },
+    {
+     "result": "finished",
+     "sim_time": 14.25,
+     "gates": 3,
+     "max_lean_deg": 13.4,
+     "wall_min": 0.0,
+     "n": 2
+    },
+    {
+     "result": "finished",
+     "sim_time": 14.45,
+     "gates": 3,
+     "max_lean_deg": 14.0,
+     "wall_min": 0.0,
+     "n": 3
+    },
+    {
+     "result": "fell",
+     "sim_time": 6.65,
+     "gates": 1,
+     "max_lean_deg": 28.7,
+     "wall_min": 0.0,
+     "n": 4
+    },
+    {
+     "result": "finished",
+     "sim_time": 14.25,
+     "gates": 3,
+     "max_lean_deg": 12.1,
+     "wall_min": 0.0,
+     "n": 5
+    },
+    {
+     "result": "finished",
+     "sim_time": 14.3,
+     "gates": 3,
+     "max_lean_deg": 12.2,
+     "wall_min": 0.0,
+     "n": 6
+    },
+    {
+     "result": "fell",
+     "sim_time": 4.15,
+     "gates": 1,
+     "max_lean_deg": 48.5,
+     "wall_min": 0.0,
+     "n": 7
+    },
+    {
+     "result": "finished",
+     "sim_time": 14.4,
+     "gates": 3,
+     "max_lean_deg": 14.9,
+     "wall_min": 0.0,
+     "n": 8
+    },
+    {
+     "result": "fell",
+     "sim_time": 1.45,
+     "gates": 0,
+     "max_lean_deg": 51.7,
+     "wall_min": 0.0,
+     "n": 9
+    },
+    {
+     "result": "finished",
+     "sim_time": 14.4,
+     "gates": 3,
+     "max_lean_deg": 12.2,
+     "wall_min": 0.0,
+     "n": 10
+    },
+    {
+     "result": "finished",
+     "sim_time": 14.35,
+     "gates": 3,
+     "max_lean_deg": 13.9,
+     "wall_min": 0.0,
+     "n": 11
+    },
+    {
+     "result": "finished",
+     "sim_time": 14.35,
+     "gates": 3,
+     "max_lean_deg": 14.7,
+     "wall_min": 0.0,
+     "n": 12
+    },
+    {
+     "result": "finished",
+     "sim_time": 14.4,
+     "gates": 3,
+     "max_lean_deg": 13.2,
+     "wall_min": 0.0,
+     "n": 13
+    },
+    {
+     "result": "fell",
+     "sim_time": 4.25,
+     "gates": 1,
+     "max_lean_deg": 52.3,
+     "wall_min": 0.0,
+     "n": 14
+    },
+    {
+     "result": "fell",
+     "sim_time": 4.0,
+     "gates": 1,
+     "max_lean_deg": 32.3,
+     "wall_min": 0.0,
+     "n": 15
+    },
+    {
+     "result": "finished",
+     "sim_time": 14.4,
+     "gates": 3,
+     "max_lean_deg": 21.3,
+     "wall_min": 0.0,
+     "n": 16
+    },
+    {
+     "result": "finished",
+     "sim_time": 14.8,
+     "gates": 3,
+     "max_lean_deg": 13.7,
+     "wall_min": 0.0,
+     "n": 17
+    },
+    {
+     "result": "finished",
+     "sim_time": 14.55,
+     "gates": 3,
+     "max_lean_deg": 13.4,
+     "wall_min": 0.0,
+     "n": 18
+    },
+    {
+     "result": "finished",
+     "sim_time": 14.6,
+     "gates": 3,
+     "max_lean_deg": 17.6,
+     "wall_min": 0.0,
+     "n": 19
+    },
+    {
+     "result": "finished",
+     "sim_time": 14.8,
+     "gates": 3,
+     "max_lean_deg": 13.1,
+     "wall_min": 0.0,
+     "n": 20
+    },
+    {
+     "result": "finished",
+     "sim_time": 14.55,
+     "gates": 3,
+     "max_lean_deg": 14.2,
+     "wall_min": 0.0,
+     "n": 21
+    },
+    {
+     "result": "finished",
+     "sim_time": 14.55,
+     "gates": 3,
+     "max_lean_deg": 17.5,
+     "wall_min": 0.0,
+     "n": 22
+    },
+    {
+     "result": "finished",
+     "sim_time": 14.5,
+     "gates": 3,
+     "max_lean_deg": 14.2,
+     "wall_min": 0.0,
+     "n": 23
+    },
+    {
+     "result": "finished",
+     "sim_time": 14.5,
+     "gates": 3,
+     "max_lean_deg": 14.5,
+     "wall_min": 0.0,
+     "n": 24
+    },
+    {
+     "result": "finished",
+     "sim_time": 14.65,
+     "gates": 3,
+     "max_lean_deg": 15.0,
+     "wall_min": 0.0,
+     "n": 25
+    }
+   ]
+  },
+  {
+   "id": "solid-free-pedal-3",
+   "model": "claude-opus-5-5",
+   "effort": "max",
+   "setup": "free-pedal",
+   "code": "420728fb41a5",
+   "ended": "out of attempts (30)",
+   "attempts_used": 30,
+   "attempts_allowed": 30,
+   "wall_min": 74.5,
+   "practice": [
+    {
+     "result": "fell",
+     "sim_time": 16.15,
+     "gates": 2,
+     "max_lean_deg": 50.9,
+     "wall_min": 0.0,
+     "n": 1
+    },
+    {
+     "result": "fell",
+     "sim_time": 10.3,
+     "gates": 2,
+     "max_lean_deg": 52.2,
+     "wall_min": 0.0,
+     "n": 2
+    },
+    {
+     "result": "fell",
+     "sim_time": 12.75,
+     "gates": 3,
+     "max_lean_deg": 53.5,
+     "wall_min": 0.0,
+     "n": 3
+    },
+    {
+     "result": "finished",
+     "sim_time": 16.4,
+     "gates": 3,
+     "max_lean_deg": 10.1,
+     "wall_min": 0.0,
+     "n": 4
+    },
+    {
+     "result": "finished",
+     "sim_time": 17.85,
+     "gates": 3,
+     "max_lean_deg": 7.5,
+     "wall_min": 0.0,
+     "n": 5
+    },
+    {
+     "result": "fell",
+     "sim_time": 5.85,
+     "gates": 1,
+     "max_lean_deg": 48.6,
+     "wall_min": 0.0,
+     "n": 6
+    },
+    {
+     "result": "fell",
+     "sim_time": 5.8,
+     "gates": 1,
+     "max_lean_deg": 46.3,
+     "wall_min": 0.0,
+     "n": 7
+    },
+    {
+     "result": "fell",
+     "sim_time": 5.65,
+     "gates": 1,
+     "max_lean_deg": 47.7,
+     "wall_min": 0.0,
+     "n": 8
+    },
+    {
+     "result": "finished",
+     "sim_time": 18.05,
+     "gates": 3,
+     "max_lean_deg": 7.4,
+     "wall_min": 0.0,
+     "n": 9
+    },
+    {
+     "result": "fell",
+     "sim_time": 5.8,
+     "gates": 1,
+     "max_lean_deg": 46.7,
+     "wall_min": 0.0,
+     "n": 10
+    },
+    {
+     "result": "finished",
+     "sim_time": 18.15,
+     "gates": 3,
+     "max_lean_deg": 7.6,
+     "wall_min": 0.0,
+     "n": 11
+    },
+    {
+     "result": "finished",
+     "sim_time": 17.75,
+     "gates": 3,
+     "max_lean_deg": 7.7,
+     "wall_min": 0.0,
+     "n": 12
+    },
+    {
+     "result": "finished",
+     "sim_time": 17.9,
+     "gates": 3,
+     "max_lean_deg": 7.7,
+     "wall_min": 0.0,
+     "n": 13
+    },
+    {
+     "result": "hit_post",
+     "sim_time": 9.35,
+     "gates": 2,
+     "max_lean_deg": 52.5,
+     "wall_min": 0.0,
+     "n": 14
+    },
+    {
+     "result": "finished",
+     "sim_time": 16.85,
+     "gates": 3,
+     "max_lean_deg": 10.3,
+     "wall_min": 0.0,
+     "n": 15
+    },
+    {
+     "result": "finished",
+     "sim_time": 16.65,
+     "gates": 3,
+     "max_lean_deg": 9.2,
+     "wall_min": 0.0,
+     "n": 16
+    },
+    {
+     "result": "finished",
+     "sim_time": 17.05,
+     "gates": 3,
+     "max_lean_deg": 9.8,
+     "wall_min": 0.0,
+     "n": 17
+    },
+    {
+     "result": "finished",
+     "sim_time": 16.75,
+     "gates": 3,
+     "max_lean_deg": 11.0,
+     "wall_min": 0.0,
+     "n": 18
+    },
+    {
+     "result": "finished",
+     "sim_time": 17.05,
+     "gates": 3,
+     "max_lean_deg": 8.8,
+     "wall_min": 0.0,
+     "n": 19
+    },
+    {
+     "result": "fell",
+     "sim_time": 10.9,
+     "gates": 2,
+     "max_lean_deg": 51.3,
+     "wall_min": 0.0,
+     "n": 20
+    },
+    {
+     "result": "fell",
+     "sim_time": 5.3,
+     "gates": 1,
+     "max_lean_deg": 53.7,
+     "wall_min": 0.0,
+     "n": 21
+    },
+    {
+     "result": "finished",
+     "sim_time": 17.05,
+     "gates": 3,
+     "max_lean_deg": 8.8,
+     "wall_min": 0.0,
+     "n": 22
+    },
+    {
+     "result": "fell",
+     "sim_time": 11.75,
+     "gates": 2,
+     "max_lean_deg": 46.5,
+     "wall_min": 0.0,
+     "n": 23
+    },
+    {
+     "result": "fell",
+     "sim_time": 6.7,
+     "gates": 1,
+     "max_lean_deg": 49.6,
+     "wall_min": 0.0,
+     "n": 24
+    },
+    {
+     "result": "fell",
+     "sim_time": 11.4,
+     "gates": 2,
+     "max_lean_deg": 50.2,
+     "wall_min": 0.0,
+     "n": 25
+    },
+    {
+     "result": "fell",
+     "sim_time": 11.65,
+     "gates": 2,
+     "max_lean_deg": 45.8,
+     "wall_min": 0.0,
+     "n": 26
+    },
+    {
+     "result": "finished",
+     "sim_time": 17.0,
+     "gates": 3,
+     "max_lean_deg": 9.2,
+     "wall_min": 0.0,
+     "n": 27
+    },
+    {
+     "result": "finished",
+     "sim_time": 17.15,
+     "gates": 3,
+     "max_lean_deg": 8.6,
+     "wall_min": 0.0,
+     "n": 28
+    },
+    {
+     "result": "fell",
+     "sim_time": 10.15,
+     "gates": 2,
+     "max_lean_deg": 37.1,
+     "wall_min": 0.0,
+     "n": 29
+    },
+    {
+     "result": "finished",
+     "sim_time": 17.0,
+     "gates": 3,
+     "max_lean_deg": 9.4,
+     "wall_min": 0.0,
+     "n": 30
+    }
+   ]
+  },
+  {
+   "id": "solid-free-pedal-astra",
+   "model": "gpt-6.2-astra",
+   "effort": "max",
+   "setup": "free-pedal",
+   "code": "420728fb41a5",
+   "ended": "submitted",
+   "attempts_used": 29,
+   "attempts_allowed": 30,
+   "wall_min": 27.3,
+   "practice": [
+    {
+     "result": "fell",
+     "sim_time": 0.95,
+     "gates": 0,
+     "max_lean_deg": 47.3,
+     "wall_min": 0.0,
+     "n": 1
+    },
+    {
+     "result": "fell",
+     "sim_time": 1.8,
+     "gates": 0,
+     "max_lean_deg": 31.4,
+     "wall_min": 0.0,
+     "n": 2
+    },
+    {
+     "result": "finished",
+     "sim_time": 12.85,
+     "gates": 3,
+     "max_lean_deg": 18.0,
+     "wall_min": 0.0,
+     "n": 3
+    },
+    {
+     "result": "fell",
+     "sim_time": 5.9,
+     "gates": 0,
+     "max_lean_deg": 54.9,
+     "wall_min": 0.0,
+     "n": 4
+    },
+    {
+     "result": "fell",
+     "sim_time": 2.7,
+     "gates": 0,
+     "max_lean_deg": 48.5,
+     "wall_min": 0.0,
+     "n": 5
+    },
+    {
+     "result": "fell",
+     "sim_time": 6.9,
+     "gates": 1,
+     "max_lean_deg": 48.7,
+     "wall_min": 0.0,
+     "n": 6
+    },
+    {
+     "result": "fell",
+     "sim_time": 4.1,
+     "gates": 1,
+     "max_lean_deg": 45.9,
+     "wall_min": 0.0,
+     "n": 7
+    },
+    {
+     "result": "finished",
+     "sim_time": 13.65,
+     "gates": 3,
+     "max_lean_deg": 13.0,
+     "wall_min": 0.0,
+     "n": 8
+    },
+    {
+     "result": "fell",
+     "sim_time": 3.65,
+     "gates": 1,
+     "max_lean_deg": 49.3,
+     "wall_min": 0.0,
+     "n": 9
+    },
+    {
+     "result": "finished",
+     "sim_time": 13.6,
+     "gates": 3,
+     "max_lean_deg": 13.4,
+     "wall_min": 0.0,
+     "n": 10
+    },
+    {
+     "result": "finished",
+     "sim_time": 13.65,
+     "gates": 3,
+     "max_lean_deg": 16.4,
+     "wall_min": 0.0,
+     "n": 11
+    },
+    {
+     "result": "finished",
+     "sim_time": 13.7,
+     "gates": 3,
+     "max_lean_deg": 14.0,
+     "wall_min": 0.0,
+     "n": 12
+    },
+    {
+     "result": "finished",
+     "sim_time": 13.7,
+     "gates": 3,
+     "max_lean_deg": 15.1,
+     "wall_min": 0.0,
+     "n": 13
+    },
+    {
+     "result": "finished",
+     "sim_time": 13.75,
+     "gates": 3,
+     "max_lean_deg": 12.3,
+     "wall_min": 0.0,
+     "n": 14
+    },
+    {
+     "result": "finished",
+     "sim_time": 13.7,
+     "gates": 3,
+     "max_lean_deg": 16.3,
+     "wall_min": 0.0,
+     "n": 15
+    },
+    {
+     "result": "finished",
+     "sim_time": 13.65,
+     "gates": 3,
+     "max_lean_deg": 13.1,
+     "wall_min": 0.0,
+     "n": 16
+    },
+    {
+     "result": "finished",
+     "sim_time": 13.7,
+     "gates": 3,
+     "max_lean_deg": 16.1,
+     "wall_min": 0.0,
+     "n": 17
+    },
+    {
+     "result": "finished",
+     "sim_time": 13.55,
+     "gates": 3,
+     "max_lean_deg": 17.3,
+     "wall_min": 0.0,
+     "n": 18
+    },
+    {
+     "result": "finished",
+     "sim_time": 13.6,
+     "gates": 3,
+     "max_lean_deg": 16.8,
+     "wall_min": 0.0,
+     "n": 19
+    },
+    {
+     "result": "finished",
+     "sim_time": 13.6,
+     "gates": 3,
+     "max_lean_deg": 16.8,
+     "wall_min": 0.0,
+     "n": 20
+    },
+    {
+     "result": "finished",
+     "sim_time": 13.65,
+     "gates": 3,
+     "max_lean_deg": 13.5,
+     "wall_min": 0.0,
+     "n": 21
+    },
+    {
+     "result": "finished",
+     "sim_time": 13.7,
+     "gates": 3,
+     "max_lean_deg": 12.9,
+     "wall_min": 0.0,
+     "n": 22
+    },
+    {
+     "result": "finished",
+     "sim_time": 13.9,
+     "gates": 3,
+     "max_lean_deg": 17.4,
+     "wall_min": 0.0,
+     "n": 23
+    },
+    {
+     "result": "finished",
+     "sim_time": 13.9,
+     "gates": 3,
+     "max_lean_deg": 17.6,
+     "wall_min": 0.0,
+     "n": 24
+    },
+    {
+     "result": "finished",
+     "sim_time": 13.8,
+     "gates": 3,
+     "max_lean_deg": 12.0,
+     "wall_min": 0.0,
+     "n": 25
+    },
+    {
+     "result": "finished",
+     "sim_time": 13.75,
+     "gates": 3,
+     "max_lean_deg": 18.7,
+     "wall_min": 0.0,
+     "n": 26
+    },
+    {
+     "result": "fell",
+     "sim_time": 8.5,
+     "gates": 2,
+     "max_lean_deg": 51.4,
+     "wall_min": 0.0,
+     "n": 27
+    },
+    {
+     "result": "finished",
+     "sim_time": 13.75,
+     "gates": 3,
+     "max_lean_deg": 15.9,
+     "wall_min": 0.0,
+     "n": 28
+    },
+    {
+     "result": "finished",
+     "sim_time": 13.8,
+     "gates": 3,
+     "max_lean_deg": 14.3,
+     "wall_min": 0.0,
+     "n": 29
+    }
+   ]
+  },
+  {
+   "id": "solid-free-pedal-fable",
+   "model": "claude-fable-5-2",
+   "effort": "max",
+   "setup": "free-pedal",
+   "code": "420728fb41a5",
+   "ended": "out of attempts (30)",
+   "attempts_used": 30,
+   "attempts_allowed": 30,
+   "wall_min": 78.9,
+   "practice": [
+    {
+     "result": "fell",
+     "sim_time": 3.65,
+     "gates": 1,
+     "max_lean_deg": 12.7,
+     "wall_min": 0.0,
+     "n": 1
+    },
+    {
+     "result": "finished",
+     "sim_time": 14.3,
+     "gates": 3,
+     "max_lean_deg": 11.9,
+     "wall_min": 0.0,
+     "n": 2
+    },
+    {
+     "result": "fell",
+     "sim_time": 8.15,
+     "gates": 2,
+     "max_lean_deg": 46.2,
+     "wall_min": 0.0,
+     "n": 3
+    },
+    {
+     "result": "finished",
+     "sim_time": 14.75,
+     "gates": 3,
+     "max_lean_deg": 13.0,
+     "wall_min": 0.0,
+     "n": 4
+    },
+    {
+     "result": "finished",
+     "sim_time": 14.55,
+     "gates": 3,
+     "max_lean_deg": 14.2,
+     "wall_min": 0.0,
+     "n": 5
+    },
+    {
+     "result": "finished",
+     "sim_time": 14.65,
+     "gates": 3,
+     "max_lean_deg": 12.8,
+     "wall_min": 0.0,
+     "n": 6
+    },
+    {
+     "result": "finished",
+     "sim_time": 14.7,
+     "gates": 3,
+     "max_lean_deg": 13.9,
+     "wall_min": 0.0,
+     "n": 7
+    },
+    {
+     "result": "finished",
+     "sim_time": 14.75,
+     "gates": 3,
+     "max_lean_deg": 13.9,
+     "wall_min": 0.0,
+     "n": 8
+    },
+    {
+     "result": "finished",
+     "sim_time": 14.75,
+     "gates": 3,
+     "max_lean_deg": 14.8,
+     "wall_min": 0.0,
+     "n": 9
+    },
+    {
+     "result": "finished",
+     "sim_time": 14.75,
+     "gates": 3,
+     "max_lean_deg": 12.4,
+     "wall_min": 0.0,
+     "n": 10
+    },
+    {
+     "result": "finished",
+     "sim_time": 14.8,
+     "gates": 3,
+     "max_lean_deg": 13.8,
+     "wall_min": 0.0,
+     "n": 11
+    },
+    {
+     "result": "finished",
+     "sim_time": 14.85,
+     "gates": 3,
+     "max_lean_deg": 15.4,
+     "wall_min": 0.0,
+     "n": 12
+    },
+    {
+     "result": "finished",
+     "sim_time": 14.8,
+     "gates": 3,
+     "max_lean_deg": 14.4,
+     "wall_min": 0.0,
+     "n": 13
+    },
+    {
+     "result": "fell",
+     "sim_time": 5.95,
+     "gates": 1,
+     "max_lean_deg": 47.3,
+     "wall_min": 0.0,
+     "n": 14
+    },
+    {
+     "result": "finished",
+     "sim_time": 14.85,
+     "gates": 3,
+     "max_lean_deg": 13.7,
+     "wall_min": 0.0,
+     "n": 15
+    },
+    {
+     "result": "finished",
+     "sim_time": 17.05,
+     "gates": 3,
+     "max_lean_deg": 13.7,
+     "wall_min": 0.0,
+     "n": 16
+    },
+    {
+     "result": "off_bike",
+     "sim_time": 5.55,
+     "gates": 1,
+     "max_lean_deg": 49.5,
+     "wall_min": 0.0,
+     "n": 17
+    },
+    {
+     "result": "finished",
+     "sim_time": 14.85,
+     "gates": 3,
+     "max_lean_deg": 13.7,
+     "wall_min": 0.0,
+     "n": 18
+    },
+    {
+     "result": "fell",
+     "sim_time": 8.25,
+     "gates": 2,
+     "max_lean_deg": 50.9,
+     "wall_min": 0.0,
+     "n": 19
+    },
+    {
+     "result": "finished",
+     "sim_time": 14.85,
+     "gates": 3,
+     "max_lean_deg": 16.7,
+     "wall_min": 0.0,
+     "n": 20
+    },
+    {
+     "result": "finished",
+     "sim_time": 14.85,
+     "gates": 3,
+     "max_lean_deg": 18.5,
+     "wall_min": 0.0,
+     "n": 21
+    },
+    {
+     "result": "finished",
+     "sim_time": 14.8,
+     "gates": 3,
+     "max_lean_deg": 14.1,
+     "wall_min": 0.0,
+     "n": 22
+    },
+    {
+     "result": "finished",
+     "sim_time": 14.8,
+     "gates": 3,
+     "max_lean_deg": 13.8,
+     "wall_min": 0.0,
+     "n": 23
+    },
+    {
+     "result": "finished",
+     "sim_time": 14.85,
+     "gates": 3,
+     "max_lean_deg": 17.1,
+     "wall_min": 0.0,
+     "n": 24
+    },
+    {
+     "result": "finished",
+     "sim_time": 14.85,
+     "gates": 3,
+     "max_lean_deg": 14.0,
+     "wall_min": 0.0,
+     "n": 25
+    },
+    {
+     "result": "finished",
+     "sim_time": 14.75,
+     "gates": 3,
+     "max_lean_deg": 12.8,
+     "wall_min": 0.0,
+     "n": 26
+    },
+    {
+     "result": "finished",
+     "sim_time": 14.9,
+     "gates": 3,
+     "max_lean_deg": 13.4,
+     "wall_min": 0.0,
+     "n": 27
+    },
+    {
+     "result": "finished",
+     "sim_time": 14.9,
+     "gates": 3,
+     "max_lean_deg": 15.3,
+     "wall_min": 0.0,
+     "n": 28
+    },
+    {
+     "result": "finished",
+     "sim_time": 15.0,
+     "gates": 3,
+     "max_lean_deg": 16.0,
+     "wall_min": 0.0,
+     "n": 29
+    },
+    {
+     "result": "finished",
+     "sim_time": 14.8,
+     "gates": 3,
+     "max_lean_deg": 13.9,
+     "wall_min": 0.0,
+     "n": 30
+    }
+   ]
+  }
+ ]
+}
