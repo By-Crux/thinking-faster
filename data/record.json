@@ -253,55 +253,95 @@
  ],
  "bibtex": "@misc{thinkingfaster2026,\n  title  = {Thinking Faster: the limits of frontier model dynamics controls},\n  author = {Padilla, Sam},\n  year   = {2026},\n  note   = {Draft. Results as of 28 November 2026}\n}",
  "cranks": {
-  "source": "paper/scripts/crank_turns.py on the Mini over runs/arm2-eval/*free-pedal*/*/plain/states.jsonl, 28 Nov 2026",
+  "source": "paper/scripts/crank_turns.py on the Mini over runs/arm2-eval/*free-pedal*/*/<ride>/states.jsonl, 28 Nov 2026",
   "runs": {
    "arm3-solid-free-pedal-s1": {
-    "fwd": 4.035,
+    "fwd": 4.0345,
     "back": 4.082,
     "share": -0.006,
-    "reached": true
+    "reached": true,
+    "share_all_rides": [
+     -0.329,
+     0.076
+    ],
+    "rides": 28
    },
    "arm3-solid-free-pedal-s1-reference": {
-    "fwd": 2.579,
-    "back": 2.593,
+    "fwd": 2.5794,
+    "back": 2.5928,
     "share": -0.003,
-    "reached": true
+    "reached": true,
+    "share_all_rides": [
+     -0.222,
+     -0.001
+    ],
+    "rides": 28
    },
    "arm3-solid-free-pedal-s2": {
-    "fwd": 1.755,
-    "back": 1.65,
+    "fwd": 1.7549,
+    "back": 1.6498,
     "share": 0.031,
-    "reached": true
+    "reached": true,
+    "share_all_rides": [
+     -0.115,
+     0.336
+    ],
+    "rides": 28
    },
    "solid-free-pedal-1": {
-    "fwd": 9.828,
+    "fwd": 9.8283,
     "back": 0.0,
     "share": 1.0,
-    "reached": true
+    "reached": true,
+    "share_all_rides": [
+     1.0,
+     1.0
+    ],
+    "rides": 28
    },
    "solid-free-pedal-2": {
-    "fwd": 10.35,
+    "fwd": 10.3499,
     "back": 0.0,
     "share": 1.0,
-    "reached": true
+    "reached": true,
+    "share_all_rides": [
+     0.684,
+     1.0
+    ],
+    "rides": 28
    },
    "solid-free-pedal-3": {
-    "fwd": 8.986,
+    "fwd": 8.9861,
     "back": 0.0,
     "share": 1.0,
-    "reached": true
+    "reached": true,
+    "share_all_rides": [
+     0.986,
+     1.0
+    ],
+    "rides": 28
    },
    "solid-free-pedal-astra": {
-    "fwd": 10.091,
+    "fwd": 10.0906,
     "back": 0.0,
     "share": 1.0,
-    "reached": true
+    "reached": true,
+    "share_all_rides": [
+     0.76,
+     1.0
+    ],
+    "rides": 28
    },
    "solid-free-pedal-fable": {
-    "fwd": 10.548,
+    "fwd": 10.5481,
     "back": 0.0,
     "share": 1.0,
-    "reached": true
+    "reached": true,
+    "share_all_rides": [
+     0.555,
+     1.0
+    ],
+    "rides": 28
    }
   }
  },
@@ -336,6 +376,7 @@
     "line": 34917,
     "text": "Replaying the same step again, since the simulation is deterministic, so the run should come out identical."
    }
-  ]
+  ],
+  "waist_targets_after_replay": "constant: waist roll 0.00, pitch 0.25, yaw 0.00 rad from step 122 to the finish (paper/scripts/fable_waist.py); on the first ride waist roll ranged -0.30 to +0.05"
  }
 }
