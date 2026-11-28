@@ -520,6 +520,11 @@ def render(g):
     side2 = {w: [rows(st, w)[0] for st, _ in SETS] for w in ("fable", "astra")}
     worst_in = min(r["in"] for st, _ in SETS for w in ("opus", "fable", "astra") for r in rows(st, w))
     C3 = {r["run"]: r for r in COST["arm3"]["runs"]}
+    OP = [x for x in RUNS["arm2"] if x["model"] == "claude-opus-5-5"]
+    prac_rides = (min(len(x["practice"]) for x in OP), max(len(x["practice"]) for x in OP))
+    _dec = [sum(round(a["sim_time"] * 20) for a in x["practice"]) for x in OP]
+    prac_dec = (int(min(_dec) / 100) * 100, int(-(-max(_dec) // 100)) * 100)  # rounded outward to hundreds
+    BUDGETS = sorted({r["decisions_m"] for r in COST["arm3"]["runs"]})
     FP = REC["fable_pedal"]
     A2C = [x for x in COST["arm2"] if x["model"] == "claude-opus-5-5"]
     def cost_rng(xs, f):
@@ -783,6 +788,7 @@ def render(g):
   <p><b>Removing the clock is not enough on its own.</b> With unlimited time per step the model rode both e-bikes but fell on every free pedaling ride. Writing a controller and practicing it fixed that: every controller pedals.</p>
   <p><b>Code that practices holds up against a trained policy inside its range.</b> Claude's controllers finished {c_in['bolted']}, {c_in['free']} and {c_in['free-pedal']} of 42 test rides inside the practice range, against {p_in['bolted'][0]}, {p_in['free'][0]} and {p_in['free-pedal'][0]} for PPO, and no trained policy learned to pedal.</p>
   <p><b>Both break beyond the range, in different places.</b> Claude's controllers fall to the hardest shoves. The policies fall on low grip.</p>
+  <p><b>Reasoning makes each attempt count.</b> Code as policy matched or beat PPO inside the practice range after {prac_rides[0]} to {prac_rides[1]} practice rides, about {prac_dec[0]:,} to {prac_dec[1]:,} decisions, where PPO trained on {min(BUDGETS)} to {max(BUDGETS)} million. Between rides the model read each one's log, failures included, and reasoned about it before the next.</p>
   <p class="essay-note">Coming soon: an essay on what these results suggest about code as policy beyond this bicycle, as a path for controlling machines with fast dynamics wherever the conditions can be bounded and practiced on.</p>
   <h3 class="sub">Limitations</h3>
   <ul class="plain">{"".join(f"<li>{e(x)}</li>" for x in REC["limitations"])}</ul>
