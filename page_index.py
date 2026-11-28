@@ -401,6 +401,91 @@ def range_figure(scores):
     return "".join(o)
 
 
+def scoreboard(g, runs):
+    """Every rider on every setup: the plain ride (the one ride all of them rode), then the 28 test rides inside and
+    beyond the practice range (code as policy and PPO only). The best scored rider per column is outlined."""
+    rows_, SETN = g["rows"], g["SETUP_NAME"]
+    R = {r["id"]: r for r in runs["arm1"]}
+    SET = ("bolted", "free", "free-pedal")
+    plain_ok = lambda r: next(x for x in r["rides"] if x["ride"] == "plain")["finished"]
+
+    def a1(st, ids):
+        rs = [R[i] for i in ids]
+        restart = any(r["result"] != "finished" and (r.get("restart") or {}).get("result") == "finished" for r in rs)
+        return (sum(r["result"] == "finished" for r in rs), len(rs), restart)
+
+    def a23(st, w, key):
+        rs = rows_(st, w)
+        if key == "plain":
+            return (sum(plain_ok(r) for r in rs), len(rs), False)
+        return (sum(r[key] for r in rs), 14 * len(rs), False)
+    RW = [  # label, group, scored, function(setup, column) -> (got, of, finished on restart) or None
+        ("Opus 5.5, time frozen", "Direct control", True, lambda st, c: a1(st, [f"{st}-frozen-{n}" for n in (1, 2, 3)]) if c == "plain" else None),
+        ("Opus 5.5, 3 s per step", "Direct control", True, lambda st, c: a1(st, [f"{st}-deadline-{n}" for n in (1, 2, 3)]) if c == "plain" else None),
+        ("Opus 5.5, real time", "Direct control", True, lambda st, c: a1(st, [f"{st}-realtime-{n}" for n in (1, 2, 3)]) if c == "plain" else None),
+        ("Fable 5.2, time frozen", "Direct control", False, lambda st, c: a1(st, [f"{st}-fable-frozen"]) if c == "plain" else None),
+        ("gpt-6.2-astra, time frozen", "Direct control", False, lambda st, c: a1(st, [f"{st}-astra-frozen"]) if c == "plain" else None),
+        ("Opus 5.5", "Code as policy", True, lambda st, c: a23(st, "opus", c)),
+        ("Fable 5.2", "Code as policy", False, lambda st, c: a23(st, "fable", c)),
+        ("gpt-6.2-astra", "Code as policy", False, lambda st, c: a23(st, "astra", c)),
+        ("PPO, three seeds", "PPO", True, lambda st, c: a23(st, "ppo", c)),
+    ]
+    COLS = [("plain", "Plain ride"), ("in", "Inside"), ("out", "Beyond")]
+    W, lw, top, rh, gg = 760, 200, 58, 30, 18
+    cw = (W - lw) / 9
+    ngroups = len({grp for _, grp, _, _ in RW})
+    H = top + len(RW) * rh + ngroups * gg + 52
+    o = [f'<svg viewBox="0 0 {W} {H}" role="img" aria-label="Every rider on every setup">']
+    for j, st in enumerate(SET):
+        x0 = lw + j * 3 * cw
+        o.append(svg_text(x0 + 1.5 * cw, 16, SETN[st], 13, "middle", weight=600))
+        for k, (_, cl) in enumerate(COLS):
+            o.append(svg_text(x0 + (k + 0.5) * cw, 38, cl, 10.5, "middle", fill=MUTED))
+        o.append(f'<line x1="{x0 + cw:.1f}" x2="{x0 + 3 * cw:.1f}" y1="44" y2="44" stroke="{LINE}"/>')
+        o.append(svg_text(x0 + 2 * cw, 54, "28 test rides", 9.5, "middle", fill=MUTED))
+    best = {}
+    for j, st in enumerate(SET):
+        for k, (c, _) in enumerate(COLS):
+            vals = [(fn(st, c), i) for i, (_, _, scored, fn) in enumerate(RW) if scored and fn(st, c)]
+            top_share = max(v[0] / v[1] for v, _ in vals)
+            best[(j, k)] = {i for v, i in vals if v[0] / v[1] == top_share and top_share > 0}
+    prev, shift = None, 0
+    for i, (lab, grp, scored, fn) in enumerate(RW):
+        if grp != prev:
+            shift += gg
+            y = top + 10 + i * rh + shift
+            if prev:
+                o.append(f'<line x1="0" x2="{W}" y1="{y - gg + 2}" y2="{y - gg + 2}" stroke="{LINE}"/>')
+            o.append(svg_text(0, y - 3, grp.upper(), 9.5, fill=C_CLAUDE, mono=True, extra='letter-spacing="0.06em"'))
+            prev = grp
+        y = top + 10 + i * rh + shift
+        o.append(svg_text(lw - 8, y + 18, lab + ("" if scored else " ·"), 12, "end", fill=INK if scored else MUTED, weight=600 if scored else 400))
+        for j, st in enumerate(SET):
+            for k, (c, _) in enumerate(COLS):
+                x = lw + (j * 3 + k) * cw
+                v = fn(st, c)
+                if v is None:
+                    o.append(f'<rect x="{x + 2:.1f}" y="{y + 4}" width="{cw - 4:.1f}" height="{rh - 6}" rx="4" fill="none" stroke="{LINE}" stroke-dasharray="3 3"/>')
+                    continue
+                got, n, rst = v
+                share = got / n
+                a = 0.12 + 0.88 * share
+                fill = f"rgba(75,63,214,{a:.2f})" if scored else f"rgba(107,107,120,{0.10 + 0.55 * share:.2f})"
+                o.append(f'<rect x="{x + 2:.1f}" y="{y + 4}" width="{cw - 4:.1f}" height="{rh - 6}" rx="4" fill="{fill}"><title>{e(lab)} ({grp}), {SETN[st]}, {COLS[k][1].lower()}: {got} of {n}{"; finished on its restart" if rst else ""}</title></rect>')
+                if i in best[(j, k)]:
+                    o.append(f'<rect x="{x + 2:.1f}" y="{y + 4}" width="{cw - 4:.1f}" height="{rh - 6}" rx="4" fill="none" stroke="#2e2e38" stroke-width="2"/>')
+                txt = f"{got}/{n}" + ("*" if rst else "")
+                o.append(svg_text(x + cw / 2, y + 18, txt, 11, "middle", mono=True, fill="#fff" if (scored and share > 0.5) else INK, weight=600 if scored else 400))
+    ly = top + 10 + len(RW) * rh + shift + 24
+    o.append(f'<rect x="0" y="{ly - 11}" width="22" height="14" rx="3" fill="none" stroke="#2e2e38" stroke-width="2"/>')
+    o.append(svg_text(30, ly, "best scored rider in the column", 11.5, fill=MUTED))
+    o.append(f'<rect x="232" y="{ly - 11}" width="22" height="14" rx="3" fill="none" stroke="{LINE}" stroke-dasharray="3 3"/>')
+    o.append(svg_text(262, ly, "not tested on the 28 rides", 11.5, fill=MUTED))
+    o.append(svg_text(430, ly, "· side check, a single run    * finished on its restart", 11.5, fill=MUTED))
+    o.append("</svg>")
+    return "".join(o)
+
+
 def render(g):
     rows, p_in, p_out, c_in, c_out = g["rows"], g["p_in"], g["p_out"], g["c_in"], g["c_out"]
     REC, ride_grid, table, pill = g["REC"], g["ride_grid"], g["table"], g["pill"]
@@ -681,6 +766,7 @@ def render(g):
 
 <section class="sec" id="conclusions">
   <h2>Conclusions and limitations</h2>
+  <figure class="panel scroll">{scoreboard(g, RUNS)}<figcaption><b>Figure {next(F)}.</b> Every rider on every setup. The plain ride is the one ride every rider rode: for direct control, its first attempts; for code as policy and PPO, the plain test ride. The 28 test rides were ridden by code as policy and PPO only. Shading is the share finished; each cell gives the count.</figcaption></figure>
   <p><b>The clock is the first obstacle.</b> The same model, prompt and bike went from {frozen} of 9 rides finished to {dead} of 9 when the clock ran. In real time it never got an action in.</p>
   <p><b>Removing the clock is not enough on its own.</b> With unlimited time per step the model rode both e-bikes but fell on every free pedaling ride. Writing a controller and practicing it fixed that: every controller pedals.</p>
   <p><b>Code that practices holds up against a trained policy inside its range.</b> Claude's controllers finished {c_in['bolted']}, {c_in['free']} and {c_in['free-pedal']} of 42 test rides inside the practice range, against {p_in['bolted'][0]}, {p_in['free'][0]} and {p_in['free-pedal'][0]} for PPO, and no trained policy learned to pedal.</p>
