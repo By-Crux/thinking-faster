@@ -225,6 +225,62 @@ def arm3_table(cost, training, rows, table, setups):
                  "Training rides finished: all training rides, and the share of the last 5,000. Machine cost: the cloud machine's list price for the hours each run held, with two runs sharing it. Inside and beyond: the same 28 test rides as Arm 2.", num_cols=(2, 3, 4, 5, 6, 7, 8, 9))
 
 
+def setup_fig(mount, alt):
+    """The setup render with dotted callouts to where the robot is held (site/data/setup-marks.json)."""
+    M = json.loads((HERE / "data/setup-marks.json").read_text())[mount]
+    W, H = M["size"]
+    fs, lh, cw, pad = 37, 43, 18.4, 14
+    g = []
+    for c in M["callouts"]:
+        (ax, ay), (bx, by), lines = c["at"], c["box"], c["lines"]
+        w = max(len(t) for t in lines) * cw + 2 * pad
+        h = len(lines) * lh + 2 * pad - 8
+        ex = bx + w if ax > bx + w else bx  # the leader meets the side of the box facing the part
+        ey = by + h / 2
+        g.append(f'<line x1="{ex:.0f}" y1="{ey:.0f}" x2="{ax:.0f}" y2="{ay:.0f}" stroke="#2e2e38" stroke-width="3" stroke-dasharray="7 7"/>')
+        g.append(f'<circle cx="{ax:.0f}" cy="{ay:.0f}" r="9" fill="none" stroke="#2e2e38" stroke-width="3"/>')
+        g.append(f'<rect x="{bx}" y="{by}" width="{w:.0f}" height="{h:.0f}" rx="10" fill="#fff" fill-opacity="0.93" stroke="#e1defa" stroke-width="2"/>')
+        for i, t in enumerate(lines):
+            g.append(f'<text x="{bx + pad}" y="{by + pad + fs - 4 + i * lh}" font-size="{fs}" fill="#2e2e38" font-family="Archivo, Helvetica, Arial, sans-serif">{e(t)}</text>')
+    return (f'<div class="setup-fig"><img src="assets/img/setup-{mount}.jpg" alt="{e(alt)}">'
+            f'<svg viewBox="0 0 {W} {H}" aria-hidden="true">{"".join(g)}</svg></div>')
+
+
+def rider_diagram(arm):
+    """A small schematic of who closes the loop in each arm."""
+    A, P, INKc, MUT = "#4b3fd6", "#8a8a99", "#2e2e38", "#6b6b78"
+    box = lambda x, y, w, h, label, fill, stroke, col="#2e2e38", mono=False: (
+        f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="10" fill="{fill}" stroke="{stroke}" stroke-width="2"/>'
+        f'<text x="{x + w / 2}" y="{y + h / 2 + 6}" text-anchor="middle" font-size="17" font-weight="600" fill="{col}" '
+        f'font-family="{"JetBrains Mono, monospace" if mono else "Archivo, Helvetica, sans-serif"}">{label}</text>')
+    arrow = lambda x1, y1, x2, y2, col=INKc, dash="": (
+        f'<line x1="{x1}" y1="{y1}" x2="{x2}" y2="{y2}" stroke="{col}" stroke-width="2.2" marker-end="url(#ah{arm})" {dash}/>')
+    txt = lambda x, y, t, size=13, col=MUT, anchor="middle": (
+        f'<text x="{x}" y="{y}" text-anchor="{anchor}" font-size="{size}" fill="{col}" font-family="Archivo, Helvetica, sans-serif">{t}</text>')
+    s = [f'<svg viewBox="0 0 400 200" role="img" aria-label="Arm {arm} schematic">',
+         f'<defs><marker id="ah{arm}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">'
+         f'<path d="M0,0 L10,5 L0,10 z" fill="{INKc}"/></marker></defs>']
+    sim = box(270, 62, 112, 56, "Bike sim", "#f4f4f7", "#d6d6de")
+    if arm == 1:
+        s += [box(18, 62, 120, 56, "Claude", "#ebe9fc", A, A), sim,
+              arrow(140, 78, 266, 78), txt(204, 70, "step: joint targets"),
+              arrow(266, 104, 142, 104), txt(204, 124, "observe: state"),
+              txt(200, 165, "every 50 ms of sim time, under three clocks:", 12.5),
+              txt(200, 185, "frozen · 3 s per step · real time", 13, INKc)]
+    elif arm == 2:
+        s += [box(18, 14, 120, 44, "Claude", "#ebe9fc", A, A), box(18, 96, 150, 50, "control(state)", "#fff", A, INKc, True), sim,
+              arrow(78, 60, 78, 92, A), txt(86, 81, "writes and practices", 12.5, A, "start"),
+              arrow(170, 112, 266, 92), arrow(266, 106, 170, 128), txt(220, 150, "20 times a second", 12.5),
+              txt(200, 185, "up to 30 practice rides; scored with no model", 12.5, INKc)]
+    else:
+        s += [box(18, 14, 120, 44, "PPO", "#f4f4f7", P, INKc), box(18, 96, 150, 50, "MLP 2×256", "#fff", P, INKc, True), sim,
+              arrow(78, 60, 78, 92, P), txt(86, 81, "trains", 12.5, MUT, "start"),
+              arrow(170, 112, 266, 92), arrow(266, 106, 170, 128), txt(220, 150, "20 times a second", 12.5),
+              txt(200, 185, "12M–100M decisions on the practice range", 12.5, INKc)]
+    s.append("</svg>")
+    return f'<div class="rider-fig">{"".join(s)}</div>'
+
+
 def render(g):
     rows, p_in, p_out, c_in, c_out = g["rows"], g["p_in"], g["p_out"], g["c_in"], g["c_out"]
     REC, ride_grid, table, pill = g["REC"], g["ride_grid"], g["table"], g["pill"]
@@ -247,6 +303,7 @@ def render(g):
     side2 = {w: [rows(st, w)[0] for st, _ in SETS] for w in ("fable", "astra")}
     worst_in = min(r["in"] for st, _ in SETS for w in ("opus", "fable", "astra") for r in rows(st, w))
     C3 = {r["run"]: r for r in COST["arm3"]["runs"]}
+    FP = REC["fable_pedal"]
     A2C = [x for x in COST["arm2"] if x["model"] == "claude-opus-5-5"]
     def cost_rng(xs, f):
         lo, hi = f.format(int(min(xs) + 0.5)), f.format(int(max(xs) + 0.5))
@@ -298,7 +355,7 @@ def render(g):
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="paper.css?v=12">
+<link rel="stylesheet" href="paper.css?v=14">
 </head>
 <body>
 
@@ -325,7 +382,7 @@ def render(g):
   <div class="highlights">
     <h3>Highlights</h3>
     <ul>
-      <li><b>A frontier model learned to pedal after one fall.</b> Deciding every step with time frozen, Claude Fable 5.2 fell on free pedaling at {secs(fab("free-pedal")["sim_time"])}, then finished on its one restart in {secs(fab("free-pedal")["restart"]["sim_time"])}. No model finished free pedaling on its first attempt. A single side-check run.</li>
+      <li><b>One frontier model pedaled the course deciding every step.</b> With time frozen, Claude Fable 5.2 pedaled past two gates and fell at {secs(fab("free-pedal")["sim_time"])}. It worked out why from the state, and on its one restart it finished in {secs(fab("free-pedal")["restart"]["sim_time"])}. No other model finished free pedaling step by step. A single side-check run.</li>
       <li><b>Code as policy was the best method on every setup.</b> The controllers Claude wrote and practiced finished as many test rides as the trained policies or more on all three setups: {sum(c_in.values())} of 126 inside the practice range against {sum(p_in[x][0] for x in c_in)}, and {sum(c_out.values())} against {sum(p_out[x][0] for x in c_out)} beyond it.</li>
       <li><b>No trained policy learned to pedal.</b> All {WORDS[n_ppo]} PPO policies, including one given a pedaling hint, settled on ratcheting: rocking the cranks back and forth so the freewheel catches each forward push. All {WORDS[n_claude_pedal]} of Claude's controllers pedal in full circles.</li>
     </ul>
@@ -339,26 +396,26 @@ def render(g):
   <h3 class="sub">Three setups</h3>
   <p>The same course is ridden in three setups, in order of difficulty. They change what holds the robot on the bike and what drives it. Orange marks where the robot is held.</p>
   <div class="arms setups">
-    <div class="arm"><img src="assets/img/setup-bolted.jpg" alt="The robot on the e-bike, side view, with its pelvis, feet and hands marked as held"><span class="arm-n">Setup 1</span><h4>Bolted e-bike</h4>
+    <div class="arm">{setup_fig("bolted", "The robot on the e-bike, side view, with its pelvis, feet and hands marked as held")}<span class="arm-n">Setup 1</span><h4>Bolted e-bike</h4>
       <p>The robot's pelvis is fixed to the frame, its feet to the pedals and its hands to the grips. A rear hub motor drives the bike: the rider sets a throttle and steers. The robot cannot come off, but it can still fall over with the bike.</p>
       <dl><dt>Held</dt><dd>Pelvis, feet and hands, fixed.</dd><dt>Drive</dt><dd>Hub motor, up to 40 N m. Bike 12.3 kg.</dd></dl></div>
-    <div class="arm"><img src="assets/img/setup-free.jpg" alt="The robot sitting free on the e-bike, side view, with its hands marked as held"><span class="arm-n">Setup 2</span><h4>Free e-bike</h4>
+    <div class="arm">{setup_fig("free", "The robot sitting free on the e-bike, side view, with its hands marked as held")}<span class="arm-n">Setup 2</span><h4>Free e-bike</h4>
       <p>The robot sits on the saddle, held there only by its weight and friction, with its feet resting on the pedals. Each hand grips the bar and lets go if pulled harder than about 100 N. The motor still drives the bike, so the rider has to stay on it as well as keep it up.</p>
       <dl><dt>Held</dt><dd>Hands only, up to about 100 N each.</dd><dt>Drive</dt><dd>Hub motor, up to 40 N m. Bike 12.3 kg.</dd></dl></div>
-    <div class="arm"><img src="assets/img/setup-free-pedal.jpg" alt="The robot sitting free on the pedal bike, side view, with its hands and clipped-in feet marked"><span class="arm-n">Setup 3</span><h4>Free pedaling</h4>
+    <div class="arm">{setup_fig("free-pedal", "The robot sitting free on the pedal bike, side view, with its hands and clipped-in feet marked")}<span class="arm-n">Setup 3</span><h4>Free pedaling</h4>
       <p>No motor. The robot sits free as on the free e-bike, with its feet clipped to pedals on turning cranks. A chain and freewheel drive the rear wheel, and rolling resistance and drag slow the bike, so the rider has to pedal to keep moving while it balances.</p>
       <dl><dt>Held</dt><dd>Hands, and feet clipped in: a clip pops out above 1,000 N of pull.</dd><dt>Drive</dt><dd>Its own legs, 14 cm cranks. Bike 8.3 kg.</dd></dl></div>
   </div>
   <h3 class="sub">Three riders</h3>
   <p>We call each way of riding an arm. All three ride the same robot, bike and course and see the same state.</p>
   <div class="arms">
-    <div class="arm"><span class="arm-n">Arm 1</span><h4>The model decides every step</h4>
+    <div class="arm">{rider_diagram(1)}<span class="arm-n">Arm 1</span><h4>The model decides every step</h4>
       <p>Claude Opus 5.5, at its highest reasoning effort, is given two tools. <code>observe</code> returns the full state; <code>step</code> sets joint targets and advances the simulation 50 ms. It cannot run code, keep notes, reset or see a past ride. The only thing we change is the clock: <b>frozen</b> (the simulation waits for the model), <b>three seconds per step</b> (the step runs anyway with the last targets), or <b>real time</b>.</p>
       <dl><dt>Practice</dt><dd>None. Every ride is a first attempt.</dd><dt>Scored</dt><dd>Three rides per clock and setup.</dd></dl></div>
-    <div class="arm"><span class="arm-n">Arm 2</span><h4>The model writes a controller: code as policy</h4>
+    <div class="arm">{rider_diagram(2)}<span class="arm-n">Arm 2</span><h4>The model writes a controller: code as policy</h4>
       <p>In a fresh session the same model writes a Python function, <code>control(state)</code>, that the simulation calls 20 times a second. It practices by running full rides under conditions it picks from the practice range, reading their logs and frames, and running its own analysis. It has no access to the simulator or its model files.</p>
       <dl><dt>Practice</dt><dd>Up to 30 rides or 6 hours.</dd><dt>Scored</dt><dd>On the 28 test rides, in real time with 50 ms per call and no model present. Three sessions per setup.</dd></dl></div>
-    <div class="arm"><span class="arm-n">Arm 3</span><h4>A trained policy</h4>
+    <div class="arm">{rider_diagram(3)}<span class="arm-n">Arm 3</span><h4>A trained policy</h4>
       <p>A neural network with two hidden layers of 256 units is trained with PPO. It sees the same state plus the course, and every training ride draws a shove, a backpack and a tyre grip from the same practice range Arm 2 may use.</p>
       <dl><dt>Practice</dt><dd>12M decisions on the bolted e-bike, 50M on the free e-bike, 100M on free pedaling.</dd><dt>Scored</dt><dd>On the same 28 test rides. Three seeds per setup.</dd></dl></div>
   </div>
@@ -395,6 +452,19 @@ def render(g):
   <h3 class="sub">Restarts and side checks</h3>
   <p>In frozen time a ride that fell was restarted once in the same session, without warning, so the model's second ride could use what it saw in the first. The restart is a secondary measure and never replaces the first ride. Opus's three free pedaling restarts each lasted longer than the first try, but none passed a second gate, and all ended by {max(x["sim_time"] for x in ped_restarts):.1f} s.</p>
   <p>Alongside the scored rides we ran single side checks, never pooled with them. <b>Claude Fable 5.2</b>, with time frozen, finished both e-bikes, in {secs(fab("bolted")["sim_time"])} and {secs(fab("free")["sim_time"])}. On free pedaling it passed {fab("free-pedal")["gates"]} gates and fell at {secs(fab("free-pedal")["sim_time"])}, then finished on its one restart in {secs(fab("free-pedal")["restart"]["sim_time"])}: the only free pedaling finish by any model riding step by step. <b>gpt-6.2-astra</b>, with time frozen and no restart, finished both e-bikes in {secs(ast("bolted")["sim_time"])} and {secs(ast("free")["sim_time"])} and fell at {secs(ast("free-pedal")["sim_time"])} on free pedaling; on its fastest setting under the deadline it finished {astra_fast_fin} of 3. <b>Opus at low effort</b>, under the deadline, passed all {low_free["gates"]} gates on the free e-bike before falling at {secs(low_free["sim_time"])}, further than any deadline ride at its highest effort. Told that a shove was coming, Opus in frozen time finished after a 150 N shove on both e-bikes; at 300 N it hit a post on the bolted e-bike, and its free e-bike ride came off before the shove landed.</p>
+  <h3 class="sub">Fable 5.2 pedals the course</h3>
+  <p>Claude Fable 5.2 is the only model that finished free pedaling while deciding every step. On its first ride it was already pedaling, {FP["first"]["crank_fwd"]:.1f} crank turns forward and {FP["first"]["crank_back"]:.1f} back, and it passed two gates before falling at {secs(FP["first"]["end_s"])}. Between the fall and the restart it worked out the cause from the last state it saw. Because the simulation is deterministic, it replayed its first ride's commands exactly for {FP["replayed_steps"]} steps ({FP["replayed_s"]:.1f} s), then rode the rest without touching its waist, and finished in {secs(FP["restart"]["end_s"])}, pedaling {FP["restart"]["crank_fwd"]:.1f} turns forward and none back. It is a single side-check run. Opus's three restarts on the same setup each fell within {max(x["sim_time"] for x in ped_restarts):.0f} s.</p>
+  <figure class="panel">
+    <div class="vgrid two">
+      {vid(V + "arm1-free-pedal-fable.mp4", V + "arm1-free-pedal-fable.jpg", "First ride", None, f"Fell at {secs(FP['first']['end_s'])}", False, "Fable 5.2, free pedaling, time frozen. Two gates passed.")}
+      {vid(V + "arm1-free-pedal-fable-restart.mp4", V + "arm1-free-pedal-fable-restart.jpg", "Restart, same session", None, f"Finished in {secs(FP['restart']['end_s'])}", True, "The first 6.1 s replay the first ride exactly; after that it holds its waist still.")}
+    </div>
+    <div class="quotes">
+      <div class="quotes-head">From Fable's reasoning between the fall and the restart, as recorded in its transcript</div>
+      {"".join(f'<blockquote>{e(q["text"])}</blockquote>' for q in FP["quotes"])}
+    </div>
+    <figcaption><b>Figure {next(F)}.</b> The only step-by-step free pedaling finish in the study. Both clips are re-simulated from the ride logs.</figcaption>
+  </figure>
   {arm1_table(RUNS, "bolted", "Bolted e-bike", table)}
   {arm1_table(RUNS, "free", "Free e-bike", table)}
   {arm1_table(RUNS, "free-pedal", "Free pedaling", table)}

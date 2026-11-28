@@ -304,5 +304,38 @@
     "reached": true
    }
   }
+ },
+ "fable_pedal": {
+  "source": "runs/solid-arm1/free-pedal-fable-frozen on the Mini; numbers from paper/scripts/fable_restart.py, quotes from transcript.jsonl (thinking blocks, line numbers given)",
+  "first": {
+   "end_s": 9.6,
+   "gates": 2,
+   "crank_fwd": 4.44,
+   "crank_back": 0.22,
+   "mean_speed": 2.75
+  },
+  "restart": {
+   "end_s": 15.55,
+   "gates": 3,
+   "crank_fwd": 8.13,
+   "crank_back": 0.0,
+   "mean_speed": 2.76
+  },
+  "replayed_steps": 122,
+  "replayed_s": 6.1,
+  "quotes": [
+   {
+    "line": 34882,
+    "text": "I'm reasoning about what actually caused the fall: the waist roll target moved from -0.12 to -0.16 in a single step, which pushed the torso left against the left arm. That loaded the grip past its limit, and the sudden torso jolt then twisted the left foot. So I'm going to keep the waist fixed and avoid any conflict between torso and arm targets."
+   },
+   {
+    "line": 34901,
+    "text": "I fell at 9.6 s on the first try after leaning the torso with the waist, and the simulator has given one restart. I'm re-riding now, repeating the gate 1 and 2 commands and finishing without touching the waist."
+   },
+   {
+    "line": 34917,
+    "text": "Replaying the same step again, since the simulation is deterministic, so the run should come out identical."
+   }
+  ]
  }
 }

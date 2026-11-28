@@ -1,0 +1,272 @@
+{
+ "bolted": {
+  "size": [
+   1200,
+   900
+  ],
+  "anchors": {
+   "grip": [
+    643.4,
+    302.9
+   ],
+   "pelvis": [
+    488.0,
+    378.1
+   ],
+   "saddle": [
+    477.2,
+    434.5
+   ],
+   "foot": [
+    600.0,
+    677.7
+   ],
+   "pedal": [
+    629.8,
+    695.7
+   ],
+   "motor": [
+    594.7,
+    712.4
+   ]
+  },
+  "callouts": [
+   {
+    "at": [
+     643.4,
+     302.9
+    ],
+    "lines": [
+     "Hands pinned",
+     "to the grips"
+    ],
+    "box": [
+     800,
+     110
+    ]
+   },
+   {
+    "at": [
+     488.0,
+     378.1
+    ],
+    "lines": [
+     "Pelvis fixed",
+     "to the frame"
+    ],
+    "box": [
+     40,
+     250
+    ]
+   },
+   {
+    "at": [
+     600.0,
+     677.7
+    ],
+    "lines": [
+     "Feet welded",
+     "to the pedals"
+    ],
+    "box": [
+     800,
+     430
+    ]
+   },
+   {
+    "at": [
+     594.7,
+     712.4
+    ],
+    "lines": [
+     "Motor and",
+     "battery"
+    ],
+    "box": [
+     40,
+     480
+    ]
+   }
+  ]
+ },
+ "free": {
+  "size": [
+   1200,
+   900
+  ],
+  "anchors": {
+   "grip": [
+    643.4,
+    302.9
+   ],
+   "pelvis": [
+    488.1,
+    356.1
+   ],
+   "saddle": [
+    477.2,
+    434.5
+   ],
+   "foot": [
+    590.3,
+    657.8
+   ],
+   "pedal": [
+    629.8,
+    695.7
+   ],
+   "motor": [
+    594.7,
+    712.4
+   ]
+  },
+  "callouts": [
+   {
+    "at": [
+     643.4,
+     302.9
+    ],
+    "lines": [
+     "Hands on the grips:",
+     "let go above ~100 N"
+    ],
+    "box": [
+     790,
+     110
+    ]
+   },
+   {
+    "at": [
+     477.2,
+     434.5
+    ],
+    "lines": [
+     "Sits on the saddle:",
+     "weight and friction"
+    ],
+    "box": [
+     30,
+     250
+    ]
+   },
+   {
+    "at": [
+     590.3,
+     657.8
+    ],
+    "lines": [
+     "Feet resting on",
+     "the pedals"
+    ],
+    "box": [
+     800,
+     430
+    ]
+   },
+   {
+    "at": [
+     594.7,
+     712.4
+    ],
+    "lines": [
+     "Motor and",
+     "battery"
+    ],
+    "box": [
+     40,
+     480
+    ]
+   }
+  ]
+ },
+ "free-pedal": {
+  "size": [
+   1200,
+   900
+  ],
+  "anchors": {
+   "grip": [
+    643.4,
+    302.9
+   ],
+   "pelvis": [
+    502.9,
+    402.4
+   ],
+   "saddle": [
+    492.1,
+    481.3
+   ],
+   "foot": [
+    613.3,
+    671.6
+   ],
+   "pedal": [
+    631.6,
+    696.0
+   ],
+   "crank": [
+    557.9,
+    712.4
+   ]
+  },
+  "callouts": [
+   {
+    "at": [
+     643.4,
+     302.9
+    ],
+    "lines": [
+     "Hands on the grips:",
+     "let go above ~100 N"
+    ],
+    "box": [
+     790,
+     110
+    ]
+   },
+   {
+    "at": [
+     492.1,
+     481.3
+    ],
+    "lines": [
+     "Sits on the saddle:",
+     "weight and friction"
+    ],
+    "box": [
+     30,
+     250
+    ]
+   },
+   {
+    "at": [
+     631.6,
+     696.0
+    ],
+    "lines": [
+     "Feet clipped in: out",
+     "above 1,000 N of pull"
+    ],
+    "box": [
+     790,
+     430
+    ]
+   },
+   {
+    "at": [
+     557.9,
+     712.4
+    ],
+    "lines": [
+     "Legs turn the cranks;",
+     "chain and freewheel"
+    ],
+    "box": [
+     30,
+     480
+    ]
+   }
+  ]
+ }
+}
