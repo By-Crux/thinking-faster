@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="paper.css?v=11">
+<link rel="stylesheet" href="paper.css?v=12">
 </head>
 <body>
 
@@ -46,12 +46,19 @@
   <h2>Method</h2>
   <p>A simulated Unitree G1 humanoid (1.3 m, 33 kg, 29 actuated joints) rides a bicycle in MuJoCo through a 40 m slalom: three gates 10, 20 and 30 m ahead, offset 2.5 m to the left, right and left, then a finish. Each joint has a position servo with the real robot's torque limit, and a rider sets the joints' target angles every 50 ms. The handlebars turn freely, so the robot steers only with its arms and body. A ride starts upright at 3 m/s and ends at the finish, at a fall, or after 40 s. The robot collides with every part of the bike and with itself.</p>
   <p>The bicycle is modelled on a kid's 22-inch city bike, sized for the robot: 56 cm wheels, an 88 cm wheelbase, 7 cm of trail and a steering axis tilted 19° from vertical. The e-bike weighs 12.3 kg, including a 4 kg motor and battery, and its rear hub motor is capped at 40 N m. The pedal bike weighs 8.3 kg. Its 14 cm cranks drive the rear wheel through a chain, two wheel turns per crank turn, with a freewheel, and rolling resistance and air drag slow it down. Tyre grip is 1.5, dry, unless a ride lowers it.</p>
-  <p>The course is ridden in three setups, in order of difficulty.</p>
-  <ul class="plain">
-    <li><b>Bolted e-bike.</b> The robot's pelvis is fixed to the frame and a motor drives the rear wheel. The rider sets a throttle and steers.</li>
-    <li><b>Free e-bike.</b> The robot sits on the saddle, held there only by its weight and friction, and grips the handlebar. A hand lets go if pulled harder than about 100 N.</li>
-    <li><b>Free pedaling.</b> No motor. The feet are clipped to the pedals, and the cranks drive the rear wheel through a chain and a freewheel, so the rider has to pedal to keep moving.</li>
-  </ul>
+  <h3 class="sub">Three setups</h3>
+  <p>The same course is ridden in three setups, in order of difficulty. They change what holds the robot on the bike and what drives it. Orange marks where the robot is held.</p>
+  <div class="arms setups">
+    <div class="arm"><img src="assets/img/setup-bolted.jpg" alt="The robot on the e-bike, side view, with its pelvis, feet and hands marked as held"><span class="arm-n">Setup 1</span><h4>Bolted e-bike</h4>
+      <p>The robot's pelvis is fixed to the frame, its feet to the pedals and its hands to the grips. A rear hub motor drives the bike: the rider sets a throttle and steers. The robot cannot come off, but it can still fall over with the bike.</p>
+      <dl><dt>Held</dt><dd>Pelvis, feet and hands, fixed.</dd><dt>Drive</dt><dd>Hub motor, up to 40 N m. Bike 12.3 kg.</dd></dl></div>
+    <div class="arm"><img src="assets/img/setup-free.jpg" alt="The robot sitting free on the e-bike, side view, with its hands marked as held"><span class="arm-n">Setup 2</span><h4>Free e-bike</h4>
+      <p>The robot sits on the saddle, held there only by its weight and friction, with its feet resting on the pedals. Each hand grips the bar and lets go if pulled harder than about 100 N. The motor still drives the bike, so the rider has to stay on it as well as keep it up.</p>
+      <dl><dt>Held</dt><dd>Hands only, up to about 100 N each.</dd><dt>Drive</dt><dd>Hub motor, up to 40 N m. Bike 12.3 kg.</dd></dl></div>
+    <div class="arm"><img src="assets/img/setup-free-pedal.jpg" alt="The robot sitting free on the pedal bike, side view, with its hands and clipped-in feet marked"><span class="arm-n">Setup 3</span><h4>Free pedaling</h4>
+      <p>No motor. The robot sits free as on the free e-bike, with its feet clipped to pedals on turning cranks. A chain and freewheel drive the rear wheel, and rolling resistance and drag slow the bike, so the rider has to pedal to keep moving while it balances.</p>
+      <dl><dt>Held</dt><dd>Hands, and feet clipped in: a clip pops out above 1,000 N of pull.</dd><dt>Drive</dt><dd>Its own legs, 14 cm cranks. Bike 8.3 kg.</dd></dl></div>
+  </div>
   <h3 class="sub">Three riders</h3>
   <p>We call each way of riding an arm. All three ride the same robot, bike and course and see the same state.</p>
   <div class="arms">

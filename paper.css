@@ -65,6 +65,7 @@ ul.plain li { margin: 4px 0; }
 .arm-n { font: 600 11px/1 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--accent); }
 .arm h4 { font-size: 17px; font-weight: 600; margin: 8px 0 8px; }
 .arm p { font-size: 14.5px; margin: 0 0 12px; }
+.setups .arm img { width: calc(100% + 40px); max-width: none; margin: -18px -20px 14px; border-radius: 14px 14px 0 0; aspect-ratio: 4 / 3; object-fit: cover; object-position: 50% 60%; background: #c9d6e6; }
 .arm dl { margin: 0; padding-top: 10px; border-top: 1px solid var(--line); font-size: 13.5px; display: grid; grid-template-columns: auto 1fr; gap: 4px 12px; }
 .arm dt { font-weight: 600; color: var(--muted); }
 .arm dd { margin: 0; }
