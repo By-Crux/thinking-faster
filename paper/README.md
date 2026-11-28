@@ -1,6 +1,6 @@
 # Thinking Faster: paper
 
-*Thinking Faster: Direct Control vs Code as Policy vs PPO in Fast Dynamics*, by Sam Padilla, By Crux. This is a draft: [`thinking-faster.pdf`](thinking-faster.pdf).
+*Thinking Faster: Direct Control vs Code as Policy vs PPO in Fast Dynamics*, by Sam Padilla, By Crux: [`thinking-faster.pdf`](thinking-faster.pdf).
 
 Build it with `latexmk -pdf main.tex`.
 

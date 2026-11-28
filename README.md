@@ -11,9 +11,7 @@ Project page: https://by-crux.github.io/thinking-faster/
 - The project page: `index.html` and `full-record.html`, built by `build.py` and `page_index.py` from the data files in `data/`. `assets/` holds the videos and pictures.
 - `data/`: every scored test ride (`scores.json`, `results.csv`), every Arm 1 ride and Arm 2 session (`runs.json`), training and cost (`training.json`, `cost.json`), and the study record (`record.json`).
 - [`code/`](code): the study's code and prompts as frozen at `confirm-freeze-2`.
-- [`paper/`](paper): the paper's source and a draft PDF.
-
-The page and the paper are drafts as of 28 November 2026.
+- [`paper/`](paper): the paper's source and PDF.
 
 ## Licences
 

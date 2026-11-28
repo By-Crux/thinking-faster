@@ -193,7 +193,7 @@
   ],
   [
    "Paper",
-   "Full draft; not yet on arXiv",
+   "Written; not yet on arXiv",
    "Sam's decisions on title, release and the open appendix items, then submission"
   ],
   [
@@ -242,7 +242,7 @@
    "Arm 3 policies' test rides"
   ]
  ],
- "bibtex": "@misc{thinkingfaster2026,\n  title  = {Thinking Faster: Direct Control vs Code as Policy vs PPO in Fast Dynamics},\n  author = {Padilla, Sam},\n  year   = {2026},\n  note   = {Draft. Results as of 28 November 2026}\n}",
+ "bibtex": "@misc{thinkingfaster2026,\n  title  = {Thinking Faster: Direct Control vs Code as Policy vs PPO in Fast Dynamics},\n  author = {Padilla, Sam},\n  year   = {2026},\n  note   = {Results as of 28 November 2026}\n}",
  "cranks": {
   "source": "paper/scripts/crank_turns.py on the Mini over runs/arm2-eval/*free-pedal*/*/<ride>/states.jsonl, 28 Nov 2026",
   "runs": {

@@ -522,7 +522,7 @@ def full():
 <section class="chapter tint" id="cite"><div class="wrap">
 <span class="kicker">13 / Citation</span>
 <h2>Cite this work</h2>
-<p class="muted">The paper is in draft. This entry will change when it is on arXiv.</p>
+<p class="muted">The paper is not yet on arXiv. This entry will change when it is.</p>
 <pre class="cite">{e(REC["bibtex"])}</pre>
 </div></section>
 </main>
