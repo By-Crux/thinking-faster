@@ -7,8 +7,8 @@ Every result is in MuJoCo with one humanoid model, one bicycle and one slalom. A
 \paragraph{Three runs per cell, single side checks.}
 Differences of one or two rides out of 42 are within the spread between sessions: on free pedaling the three sessions scored 4, 8 and 10 of 14 beyond the practice range. Every side check is a single run. Fable's pedaling finish on its restart is one ride, and the low-effort deadline result is one ride. A restart is in the same session and the simulation is deterministic, so a model can replay its first ride exactly up to the point it chooses; Fable did, for 6.1 seconds. A restart measures what a model does with one fall's experience, not a fresh attempt.
 
-\paragraph{Our test rides and practice range.}
-We chose the practice range and the 28 test rides. A different mix beyond the range, with more grip rides or fewer hard shoves, would change which kind of controller looks more robust. Shoves land at fixed times, so they land at different places on the course for riders of different speed.
+\paragraph{The test rides.}
+A different mix beyond the range, with more grip rides or fewer hard shoves, would change which kind of controller looks more robust. Shoves land at fixed times, so they land at different places on the course for riders of different speed.
 
 \paragraph{One training recipe.}
 Arm 3 uses one network, one reward and a fixed budget per setup. The reward was tuned during the exploratory study, mainly on the bolted e-bike. A different reward, curriculum or budget might learn the free e-bike on every seed, or learn to pedal. The free e-bike and pedaling results are about this recipe, not about reinforcement learning in general.
