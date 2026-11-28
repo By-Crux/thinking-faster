@@ -772,14 +772,6 @@ def render(g):
   <figure class="panel scroll">{ride_grid("free")}<figcaption><b>Figure {next(F)}.</b> Free e-bike.</figcaption></figure>
   <figure class="panel scroll">{ride_grid("free-pedal")}<figcaption><b>Figure {next(F)}.</b> Free pedaling. None of the three PPO policies pedals.</figcaption></figure>
 </details>
-  <figure class="panel">
-    <div class="vgrid three">
-      {vid(V + "arm2-solid-free-1.mp4", V + "arm2-solid-free-1.jpg", "Claude's controller", f"{rows('free', 'opus')[0]['in']} of 14", "Finished in 12.65 s", True, "Session 1 on the free e-bike, plain test ride.")}
-      {vid(V + "arm3-solid-free-s2.mp4", V + "arm3-solid-free-s2.jpg", "PPO seed 2", f"{rows('free', 'ppo')[1]['in']} of 14", "Finished in 7.6 s", True, "The one free e-bike seed that learned. Fast, but it lost every grip ride.")}
-      {vid(V + "arm3-solid-free-s1.mp4", V + "arm3-solid-free-s1.jpg", "PPO seed 1", f"{rows('free', 'ppo')[0]['in']} of 14", "Fell at 29.35 s", False, "Circles the second gate. One finished training ride in 50M decisions, and no test ride.")}
-    </div>
-    <figcaption><b>Figure {next(F)}.</b> Free e-bike, plain test ride. The count is test rides finished inside the practice range.</figcaption>
-  </figure>
 </section>
 
 <section class="sec" id="conclusions">
