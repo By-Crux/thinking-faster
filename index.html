@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="paper.css?v=4">
+<link rel="stylesheet" href="paper.css?v=5">
 </head>
 <body>
 
@@ -17,7 +17,7 @@
   <div class="hero-shade"></div>
   <div class="hero-inner">
     <h1>Thinking Faster</h1>
-    <p class="hero-sub">A simulated humanoid rides a bicycle through a slalom, controlled three ways: by a language model step by step, by code the model wrote, and by a trained policy.</p>
+    <p class="hero-sub">The limits of frontier models in direct dynamics control, beyond latency.</p>
     <p class="hero-authors">Sam Padilla</p>
     <p class="hero-affil">By Crux</p>
     <nav class="ctas">
@@ -31,7 +31,7 @@
 <main>
 <section class="sec">
   <h2>Abstract</h2>
-  <p>Two reasons are usually given for why large language models do not control machines at the level of motor commands. One is speed: a bicycle needs a decision every 50 milliseconds, and a frontier model takes seconds to minutes. The other is grounding: the model may not know the dynamics well enough, however long it thinks. We test the two apart on one task. A simulated Unitree G1 humanoid rides a bicycle through a slalom in three setups. In the first arm, Claude Opus 5.5 chooses joint targets at every step, and the only thing we change is the clock. In the second, the same model writes a controller in code and practices it. In the third, a neural network is trained with reinforcement learning. The last two are scored on the same 28 held-out rides, half inside the conditions they practiced on and half beyond them. Predictions were fixed and the code frozen before any scored run.</p>
+  <p>Two reasons are usually given for why large language models do not control machines at the level of motor commands. One is speed: a bicycle needs a decision every 50 milliseconds, and a frontier model takes seconds to minutes. The other is grounding: the model may not know the dynamics well enough, however long it thinks. We test the two apart on one task. A simulated Unitree G1 humanoid rides a bicycle through a slalom in three setups. In the first arm, Claude Opus 5.5 chooses joint targets at every step, and the only thing we change is the clock. In the second, the same model writes a controller in code and practices it. In the third, a neural network is trained with reinforcement learning. The last two are scored on the same 28 held-out rides, half inside the conditions they practiced on and half beyond them.</p>
   <div class="highlights">
     <h3>Highlights</h3>
     <ul>

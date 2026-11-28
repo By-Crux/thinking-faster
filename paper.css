@@ -39,15 +39,15 @@ code { font-family: var(--mono); font-size: .88em; background: #efeff4; padding:
 /* sections */
 main { padding: 24px 0 40px; }
 .sec { max-width: 1080px; margin: 0 auto; padding: 40px 24px 8px; }
-.sec h2 { font-size: 34px; font-weight: 500; letter-spacing: -.01em; margin: 0 0 16px; line-height: 1.2; }
+.sec h2 { font-size: 34px; font-weight: 500; letter-spacing: -.01em; margin: 0 0 16px; line-height: 1.2; text-align: center; }
 .sec h3 { font-size: 18px; font-weight: 600; margin: 0 0 10px; }
-.sec > p { max-width: 860px; margin: 0 0 16px; }
+.sec > p { max-width: 860px; margin: 0 auto 16px; }
 .small { font-size: 14px; }
 .muted { color: var(--muted); }
-ul.plain { padding-left: 20px; margin: 0 0 16px; max-width: 860px; }
+ul.plain { padding-left: 20px; margin: 0 auto 16px; max-width: 860px; }
 ul.plain li { margin: 4px 0; }
 
-.highlights { margin: 26px 0 8px; padding: 18px 22px; background: var(--panel); border: 1px solid var(--line); border-radius: 14px; max-width: 860px; }
+.highlights { margin: 26px auto 8px; padding: 18px 22px; background: var(--panel); border: 1px solid var(--line); border-radius: 14px; max-width: 860px; }
 .highlights ul { list-style: none; padding: 0; margin: 0; }
 .highlights li { margin: 10px 0; }
 .highlights b { color: var(--accent); font-family: var(--mono); font-weight: 600; font-size: .95em; }
