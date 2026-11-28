@@ -21,15 +21,16 @@ img, video, svg { display: block; max-width: 100%; }
 code { font-family: var(--mono); font-size: .88em; background: #efeff4; padding: 1px 5px; border-radius: 4px; }
 
 /* hero */
-.hero { position: relative; min-height: min(92vh, 860px); display: flex; align-items: flex-end; overflow: hidden; background: #111; color: #fff; }
+.hero { position: relative; min-height: min(92vh, 860px); display: flex; align-items: center; justify-content: center; text-align: center; overflow: hidden; background: #111; color: #fff; }
 .hero video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-.hero-shade { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(10,10,14,.35) 0%, rgba(10,10,14,.6) 45%, rgba(10,10,14,.92) 100%); }
-.hero-inner { position: relative; width: 100%; max-width: 1080px; margin: 0 auto; padding: 0 24px 56px; }
+.hero-shade { position: absolute; inset: 0; background: radial-gradient(ellipse at center, rgba(10,10,14,.86) 0%, rgba(10,10,14,.7) 50%, rgba(10,10,14,.5) 100%); }
+.hero-inner { position: relative; width: 100%; max-width: 900px; margin: 0 auto; padding: 48px 24px; }
 .hero h1 { font-size: clamp(48px, 8vw, 88px); line-height: 1; font-weight: 700; letter-spacing: -.02em; margin: 0 0 16px; }
-.hero-sub { font-size: clamp(18px, 2.2vw, 22px); line-height: 1.4; max-width: 40em; margin: 0 0 22px; color: #ececf2; }
+.hero-sub { font-size: clamp(18px, 2.2vw, 22px); line-height: 1.4; max-width: 40em; margin: 0 auto 22px; color: #ececf2; }
 .hero-authors { margin: 0; font-size: 16px; font-weight: 500; }
 .hero-affil { margin: 2px 0 24px; font-size: 14px; color: #c9c9d4; }
-.ctas { display: flex; flex-wrap: wrap; gap: 10px; }
+.ctas { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
+.cta svg { width: 16px; height: 16px; flex: none; }
 .cta { display: inline-flex; align-items: center; gap: 6px; padding: 9px 18px; border-radius: 999px; border: 1px solid rgba(255,255,255,.35); background: rgba(255,255,255,.12); backdrop-filter: blur(6px); color: #fff; font-size: 15px; font-weight: 500; }
 .cta:hover { background: rgba(255,255,255,.22); text-decoration: none; }
 .cta.disabled { opacity: .6; cursor: default; }
@@ -105,7 +106,7 @@ td.n, th.n { text-align: right; font-family: var(--mono); white-space: nowrap; }
 
 @media (max-width: 600px) {
   .sec { padding: 32px 16px 4px; }
-  .hero-inner { padding: 0 16px 40px; }
+  .hero-inner { padding: 40px 16px; }
   .panel { padding: 14px; }
   .sec h2 { font-size: 28px; }
 }
