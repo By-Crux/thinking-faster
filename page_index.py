@@ -67,34 +67,49 @@ def score_figure(g):
 
 
 def training_figure(g):
+    """Practice against training on one log axis of decisions: each Claude session's practice rides (share of its
+    last five that finished) and each PPO seed's training (share of its last 5,000 rides that finished)."""
+    import math
     data = json.loads((HERE / "data/training.json").read_text())
-    panels = [("bolted", "Bolted e-bike", 12, ["solid-bolted-s1", "solid-bolted-s2", "solid-bolted-s3"]),
-              ("free", "Free e-bike", 50, ["solid-free-s1", "solid-free-s2", "solid-free-s3"]),
-              ("free-pedal", "Free pedaling", 100, ["solid-free-pedal-s1", "solid-free-pedal-s2", "solid-free-pedal-s1-reference"])]
-    W, H, pl, pb, pt = 300, 210, 38, 34, 26
-    cols = ["#2e2e38", "#8a8a99", "#c4c4cf"]
+    runs = json.loads((HERE / "data/runs.json").read_text())["arm2"]
+    panels = [("bolted", "Bolted e-bike", ["solid-bolted-s1", "solid-bolted-s2", "solid-bolted-s3"]),
+              ("free", "Free e-bike", ["solid-free-s1", "solid-free-s2", "solid-free-s3"]),
+              ("free-pedal", "Free pedaling", ["solid-free-pedal-s1", "solid-free-pedal-s2", "solid-free-pedal-s1-reference"])]
+    W, H, pl, pb, pt = 300, 220, 38, 34, 26
+    lo, hi = 2.0, 8.0  # log10 decisions
+    greys = ["#2e2e38", "#8a8a99", "#c4c4cf"]
     out = []
-    for key, name, xmax, runs in panels:
-        s = [f'<svg viewBox="0 0 {W} {H}" role="img" aria-label="{name}: training rides finished against decisions">']
+    for key, name, seeds in panels:
+        pw, ph = W - pl - 20, H - pt - pb
+        X = lambda d: pl + (math.log10(d) - lo) / (hi - lo) * pw
+        Y = lambda v: pt + ph - v / 100 * ph
+        s = [f'<svg viewBox="0 0 {W} {H}" role="img" aria-label="{name}: practice and training rides finished against decisions">']
         s.append(svg_text(pl, 14, name, 13, weight=600))
-        pw, ph = W - pl - 10, H - pt - pb
         for v in (0, 50, 100):
-            y = pt + ph - v / 100 * ph
-            s.append(f'<line x1="{pl}" x2="{pl + pw}" y1="{y}" y2="{y}" stroke="{LINE}"/>')
-            s.append(svg_text(pl - 6, y + 4, f"{v}%", 10, "end", fill=MUTED, mono=True))
-        for v in (0, xmax / 2, xmax):
-            x = pl + v / xmax * pw
-            s.append(svg_text(x, pt + ph + 16, f"{v:g}M", 10, "middle", fill=MUTED, mono=True))
-        for i, rn in enumerate(runs):
-            pts = data[rn]
-            scale = 100 / pts[-1][0] if pts[-1][0] > xmax * 1.005 else 1  # the resumed seed overlaps 94M-95.6M
-            d = " ".join(f"{pl + min(xmax, x * scale) / xmax * pw:.1f},{pt + ph - y / 100 * ph:.1f}" for x, y in pts)
+            s.append(f'<line x1="{pl}" x2="{pl + pw}" y1="{Y(v)}" y2="{Y(v)}" stroke="{LINE}"/>')
+            s.append(svg_text(pl - 6, Y(v) + 4, f"{v}%", 10, "end", fill=MUTED, mono=True))
+        for e10, lab in zip(range(2, 9), ("100", "1k", "10k", "100k", "1M", "10M", "100M")):
+            s.append(f'<line x1="{X(10 ** e10):.1f}" x2="{X(10 ** e10):.1f}" y1="{pt}" y2="{pt + ph}" stroke="{LINE}" stroke-dasharray="2 3"/>')
+            s.append(svg_text(X(10 ** e10), pt + ph + 16, lab, 10, "middle", fill=MUTED, mono=True))
+        for k, rn in enumerate(seeds):
+            pts = [(x * 1e6, y) for x, y in data[rn] if x > 0]
+            d = " ".join(f"{X(min(x, 10 ** hi)):.1f},{Y(y):.1f}" for x, y in pts)
             dash = ' stroke-dasharray="5 3"' if rn.endswith("reference") else ""
-            s.append(f'<polyline points="{d}" fill="none" stroke="{cols[i]}" stroke-width="2"{dash}/>')
+            s.append(f'<polyline points="{d}" fill="none" stroke="{greys[k]}" stroke-width="2"{dash}/>')
+        for sess in sorted((r for r in runs if r["setup"] == key and r["id"][-1].isdigit()), key=lambda r: r["id"]):
+            cum, pts, fin = 0, [], []
+            for a in sess["practice"]:
+                cum += round(a["sim_time"] * 20)
+                fin.append(a["result"] == "finished")
+                last = fin[-5:]
+                pts.append((cum, 100 * sum(last) / len(last)))
+            d = " ".join(f"{X(x):.1f},{Y(y):.1f}" for x, y in pts)
+            s.append(f'<polyline points="{d}" fill="none" stroke="{C_CLAUDE}" stroke-width="1.6" stroke-linejoin="round" opacity="0.75"><title>{e(sess["id"])}: {len(pts)} practice rides, {cum:,} decisions</title></polyline>')
         s.append("</svg>")
-        legend = {"bolted": "Seeds 1, 2, 3", "free": "Seeds 1 and 3 stay at 0%", "free-pedal": "Plain seeds 1, 2; hinted seed dashed"}[key]
-        out.append(f'<div class="fig-col">{"".join(s)}<div class="fig-note">{legend}</div></div>')
-    return '<div class="fig-cols three">' + "".join(out) + "</div>"
+        out.append(f'<div class="fig-col">{"".join(s)}</div>')
+    legend = (f'<div class="fig-note"><span style="color:{C_CLAUDE};font-weight:600">━ Claude\'s practice rides</span>, one line per session: share of its last 5 that finished. '
+              f'<span style="color:#2e2e38;font-weight:600">━ PPO training</span>, one line per seed: share of its last 5,000 that finished; the hinted seed dashed. Log scale.</div>')
+    return '<div class="fig-cols three">' + "".join(out) + "</div>" + legend
 
 
 def crank_figure():
@@ -328,6 +343,58 @@ def arm1_dots(runs):
     return "".join(s)
 
 
+def range_figure(scores):
+    """The practice range on each axis, with every test ride marked at its value (from the test-ride list)."""
+    from collections import Counter
+    rides = scores[0]["rides"]
+    cnt = {"shove": Counter(), "backpack": Counter(), "grip": Counter()}
+    for r in rides:
+        n, inside = r["ride"], r["inside"]
+        if n.startswith("shove-"):
+            cnt["shove"][(int(n.split("-")[2].rstrip("N")), inside)] += 1
+        elif n.startswith("backpack-"):
+            cnt["backpack"][(int(n.split("-")[1].rstrip("kg")), inside)] += 1
+        elif n.startswith("grip-"):
+            cnt["grip"][(float(n.split("-")[1]), inside)] += 1
+    n_comb = sum(r["ride"].startswith("all-") for r in rides)
+    W, left, right = 760, 150, 40
+    pw = W - left - right
+    axes = [("shove", "Sideways shove", 0, 300, (0, 150), "N", [0, 50, 100, 150, 200, 250, 300], False),
+            ("backpack", "Backpack", 0, 16, (0, 8), "kg", [0, 4, 8, 12, 16], False),
+            ("grip", "Tyre grip", 1.5, 0.5, (1.5, 0.8), "", [1.5, 1.2, 1.0, 0.8, 0.6, 0.5], True)]
+    rh = 74
+    top = 22
+    H = top + len(axes) * rh + 64
+    X = lambda v, lo, hi: left + (v - lo) / (hi - lo) * pw
+    o = [f'<svg viewBox="0 0 {W} {H}" role="img" aria-label="Practice range and test rides on each axis">']
+    for i, (key, name, lo, hi, (a, b), unit, ticks, rev) in enumerate(axes):
+        y = top + i * rh + 26
+        o.append(svg_text(0, y + 4, name, 13, weight=600))
+        o.append(f'<rect x="{min(X(a, lo, hi), X(b, lo, hi)):.1f}" y="{y - 13}" width="{abs(X(b, lo, hi) - X(a, lo, hi)):.1f}" height="26" rx="6" fill="#ebe9fc"/>')
+        o.append(f'<line x1="{left}" x2="{left + pw}" y1="{y}" y2="{y}" stroke="{LINE}" stroke-width="2"/>')
+        for t in ticks:
+            o.append(f'<line x1="{X(t, lo, hi):.1f}" x2="{X(t, lo, hi):.1f}" y1="{y + 13}" y2="{y + 18}" stroke="{MUTED}"/>')
+            o.append(svg_text(X(t, lo, hi), y + 32, f"{t:g}{(' ' + unit) if unit and t == ticks[-1] else ''}", 11, "middle", fill=MUTED, mono=True))
+        for (v, inside), c in sorted(cnt[key].items()):
+            col = C_CLAUDE if inside else "#b3402f"
+            cx = X(v, lo, hi)
+            o.append(f'<circle cx="{cx:.1f}" cy="{y}" r="8" fill="{col}"><title>{name} {v:g}{unit}: {c} test ride{"s" if c > 1 else ""}, {"inside" if inside else "beyond"} the practice range</title></circle>')
+            o.append(svg_text(cx, y - 14, f"×{c}", 11, "middle", fill=col, mono=True, weight=600))
+        if rev:
+            o.append(svg_text(0, y + 20, "1.5 is dry; lower is slipperier", 11, fill=MUTED))
+    ly = top + len(axes) * rh + 14
+    o.append(f'<rect x="0" y="{ly - 10}" width="22" height="14" rx="4" fill="#ebe9fc"/>')
+    o.append(svg_text(30, ly + 2, "practice range", 12, fill=MUTED))
+    o.append(f'<circle cx="150" cy="{ly - 3}" r="6" fill="{C_CLAUDE}"/>')
+    o.append(svg_text(162, ly + 2, "test ride inside it", 12, fill=MUTED))
+    o.append(f'<circle cx="300" cy="{ly - 3}" r="6" fill="#b3402f"/>')
+    o.append(svg_text(312, ly + 2, "test ride beyond it", 12, fill=MUTED))
+    o.append(svg_text(0, ly + 26, "×n: test rides at that value; every shove is tested from both sides, at 2 s or 5 s into the ride.", 12, fill=MUTED))
+    o.append(svg_text(0, ly + 44, f"Not shown: one plain ride inside the range, and {n_comb} combined rides beyond it (200 N, 12 kg and grip 0.6 at once).", 12, fill=MUTED))
+    o.append("</svg>")
+    return "".join(o)
+
+
 def render(g):
     rows, p_in, p_out, c_in, c_out = g["rows"], g["p_in"], g["p_out"], g["c_in"], g["c_out"]
     REC, ride_grid, table, pill = g["REC"], g["ride_grid"], g["table"], g["pill"]
@@ -480,6 +547,7 @@ def render(g):
   </div>
   <h3 class="sub">Practice range and test rides</h3>
   <p>A ride can be made harder with a 0.1 s sideways shove on the torso, a backpack, or lower tyre grip. Arms 2 and 3 practice only inside a fixed range of these. They are then scored on 28 held-out rides they never see: 14 inside the practice range and 14 beyond it. The rider is not told a ride's conditions.</p>
+  <figure class="panel">{range_figure(g["SCORES"])}<figcaption><b>Figure {next(F)}.</b> The practice range for Arms 2 and 3, and the 28 held-out test rides on each axis. Each controller rides all 28 with no model present.</figcaption></figure>
   {table(["", "Practice range", "Test rides inside it", "Test rides beyond it"], [[e(c) for c in r] for r in REC["tests"]], "Every shove is tested from both sides.")}
   <figure class="panel">
     <div class="vgrid three">
@@ -557,7 +625,7 @@ def render(g):
 </details>
   <figure class="panel">
     {training_figure(g)}
-    <figcaption><b>Figure {next(F)}.</b> Share of the last 5,000 training rides that reached the finish, against decisions trained.</figcaption>
+    <figcaption><b>Figure {next(F)}.</b> Code as policy against PPO, on one axis of decisions ridden, log scale. A Claude session practiced on 19 to 30 rides, a few thousand decisions; a PPO seed trained on 12 to 100 million. Claude picks each practice ride's conditions and PPO draws them at random from the same range, so neither share is a score: the scores are the test rides.</figcaption>
   </figure>
 
   <h3 class="sub">Learning to pedal</h3>
