@@ -47,7 +47,7 @@ main { padding: 24px 0 40px; }
 ul.plain { padding-left: 20px; margin: 0 0 16px; max-width: 860px; }
 ul.plain li { margin: 4px 0; }
 
-.highlights { margin: 26px 0 8px; padding: 4px 0 4px 18px; border-left: 3px solid var(--accent); max-width: 860px; }
+.highlights { margin: 26px 0 8px; padding: 18px 22px; background: var(--panel); border: 1px solid var(--line); border-radius: 14px; max-width: 860px; }
 .highlights ul { list-style: none; padding: 0; margin: 0; }
 .highlights li { margin: 10px 0; }
 .highlights b { color: var(--accent); font-family: var(--mono); font-weight: 600; font-size: .95em; }

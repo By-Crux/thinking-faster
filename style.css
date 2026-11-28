@@ -121,7 +121,7 @@ td.n, th.n { text-align: right; font-variant-numeric: tabular-nums; white-space:
 .box h3 { font-family: var(--sans); font-size: 15px; font-weight: 650; letter-spacing: .01em; }
 .box ul { margin: 0; padding-left: 18px; }
 .box li { margin: 4px 0; }
-.note { border-left: 3px solid var(--warn); padding: 4px 0 4px 14px; color: var(--muted); font-size: 15px; margin: 18px 0; }
+.note { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 14px 18px; color: var(--muted); font-size: 15px; margin: 18px 0; }
 .videos { display: grid; gap: 20px; }
 @media (min-width: 760px) { .videos { grid-template-columns: 1fr 1fr; } }
 .videos.three { }
