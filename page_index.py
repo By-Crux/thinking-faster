@@ -1,0 +1,313 @@
+"""The project page (index.html), in a paper-like layout. Called from build.py with its globals."""
+
+import html
+import json
+from pathlib import Path
+
+e = html.escape
+HERE = Path(__file__).resolve().parent
+REPO = "https://github.com/By-Crux/thinking-faster"
+
+C_CLAUDE = "#4b3fd6"   # Claude's controllers
+C_PPO = "#b9b9c6"      # trained policies
+C_SIDE = "#d9d6f5"     # side checks
+INK, MUTED, LINE = "#2e2e38", "#6b6b78", "#e6e6ec"
+
+CRANKS = [  # plain test ride, forward / backward crank turns (crank.py on the Mini)
+    ("Claude session 1", 9.8, 0.0, "claude"), ("Claude session 2", 10.3, 0.0, "claude"), ("Claude session 3", 9.0, 0.0, "claude"),
+    ("Fable (side check)", 10.5, 0.0, "side"), ("Astra (side check)", 10.1, 0.0, "side"),
+    ("PPO seed 1", 4.0, 4.1, "ppo"), ("PPO seed 2", 1.8, 1.6, "ppo"), ("PPO seed 1, hinted", 2.6, 2.6, "ppo"),
+]
+
+
+def svg_text(x, y, s, size=12, anchor="start", weight=400, fill=INK, mono=False, extra=""):
+    fam = "JetBrains Mono, ui-monospace, monospace" if mono else "Archivo, Helvetica, Arial, sans-serif"
+    return f'<text x="{x}" y="{y}" font-size="{size}" text-anchor="{anchor}" font-weight="{weight}" fill="{fill}" font-family="{fam}" {extra}>{e(str(s))}</text>'
+
+
+def hbar_chart(groups, maxv, W=760, label_w=210, unit="", title=None):
+    """groups: [(group_label or None, [(label, value, color, bold)])]; horizontal bars like a results figure."""
+    rowh, gap = 24, 14
+    h = 10 + sum((18 if g else 0) + len(items) * rowh + gap for g, items in groups)
+    bw = W - label_w - 60
+    s = [f'<svg viewBox="0 0 {W} {h}" role="img" aria-label="{e(title or "chart")}">']
+    y = 10
+    for g, items in groups:
+        if g:
+            s.append(svg_text(0, y + 11, g.upper(), 10, fill=MUTED, mono=True, extra='letter-spacing="0.08em"'))
+            y += 18
+        for label, v, col, bold in items:
+            s.append(svg_text(0, y + 15, label, 13, weight=600 if bold else 400, fill=col if bold else INK))
+            w = max(2, bw * v / maxv)
+            s.append(f'<rect x="{label_w}" y="{y + 4}" width="{w:.1f}" height="14" rx="2" fill="{col}"/>')
+            s.append(svg_text(label_w + w + 8, y + 15, f"{v:g}{unit}", 12, mono=True, weight=600 if bold else 400))
+            y += rowh
+        y += gap
+    s.append("</svg>")
+    return "".join(s)
+
+
+def score_figure(g):
+    rows, SETUP_NAME = g["rows"], g["SETUP_NAME"]
+    out = []
+    for key, lab in (("in", "Inside the practice range"), ("out", "Outside it")):
+        groups = []
+        for st in ("bolted", "free", "free-pedal"):
+            items = []
+            c = sum(r[key] for r in rows(st, "opus"))
+            p = sum(r[key] for r in rows(st, "ppo"))
+            items.append(("Claude's controller", c, C_CLAUDE, True))
+            items.append(("Trained policy (PPO)", p, C_PPO, False))
+            groups.append((SETUP_NAME[st], items))
+        out.append(f'<div class="fig-col"><div class="fig-sub">{lab}</div>{hbar_chart(groups, 42, W=440, label_w=150, unit="", title=lab)}</div>')
+    return '<div class="fig-cols">' + "".join(out) + "</div>"
+
+
+def training_figure(g):
+    data = json.loads((HERE / "data/training.json").read_text())
+    panels = [("bolted", "Bolted e-bike", 12, ["solid-bolted-s1", "solid-bolted-s2", "solid-bolted-s3"]),
+              ("free", "Free e-bike", 50, ["solid-free-s1", "solid-free-s2", "solid-free-s3"]),
+              ("free-pedal", "Free pedaling", 100, ["solid-free-pedal-s1", "solid-free-pedal-s2", "solid-free-pedal-s1-reference"])]
+    W, H, pl, pb, pt = 300, 210, 38, 34, 26
+    cols = ["#2e2e38", "#8a8a99", "#c4c4cf"]
+    out = []
+    for key, name, xmax, runs in panels:
+        s = [f'<svg viewBox="0 0 {W} {H}" role="img" aria-label="{name}: training rides finished against decisions">']
+        s.append(svg_text(pl, 14, name, 13, weight=600))
+        pw, ph = W - pl - 10, H - pt - pb
+        for v in (0, 50, 100):
+            y = pt + ph - v / 100 * ph
+            s.append(f'<line x1="{pl}" x2="{pl + pw}" y1="{y}" y2="{y}" stroke="{LINE}"/>')
+            s.append(svg_text(pl - 6, y + 4, f"{v}%", 10, "end", fill=MUTED, mono=True))
+        for v in (0, xmax / 2, xmax):
+            x = pl + v / xmax * pw
+            s.append(svg_text(x, pt + ph + 16, f"{v:g}M", 10, "middle", fill=MUTED, mono=True))
+        for i, rn in enumerate(runs):
+            pts = data[rn]
+            scale = 100 / pts[-1][0] if pts[-1][0] > xmax * 1.005 else 1  # the resumed seed overlaps 94M-95.6M
+            d = " ".join(f"{pl + min(xmax, x * scale) / xmax * pw:.1f},{pt + ph - y / 100 * ph:.1f}" for x, y in pts)
+            dash = ' stroke-dasharray="5 3"' if rn.endswith("reference") else ""
+            s.append(f'<polyline points="{d}" fill="none" stroke="{cols[i]}" stroke-width="2"{dash}/>')
+        s.append("</svg>")
+        legend = {"bolted": "Seeds 1, 2, 3", "free": "Seeds 1 and 3 stay at 0%", "free-pedal": "Plain seeds 1, 2; hinted seed dashed"}[key]
+        out.append(f'<div class="fig-col">{"".join(s)}<div class="fig-note">{legend}</div></div>')
+    return '<div class="fig-cols three">' + "".join(out) + "</div>"
+
+
+def crank_figure():
+    W, label_w, rowh = 760, 170, 26
+    maxv = 11
+    bw = (W - label_w - 40) / 2
+    h = 34 + len(CRANKS) * rowh + 10
+    s = [f'<svg viewBox="0 0 {W} {h}" role="img" aria-label="Crank turns on the plain ride, forward and backward">']
+    mid = label_w + bw
+    s.append(svg_text(mid - 8, 14, "← backward turns", 11, "end", fill=MUTED))
+    s.append(svg_text(mid + 8, 14, "forward turns →", 11, fill=MUTED))
+    s.append(f'<line x1="{mid}" x2="{mid}" y1="22" y2="{h - 6}" stroke="{INK}"/>')
+    y = 30
+    for lab, f, b, kind in CRANKS:
+        col = {"claude": C_CLAUDE, "side": "#a59ce9", "ppo": "#8a8a99"}[kind]
+        s.append(svg_text(0, y + 15, lab, 13, weight=600 if kind == "claude" else 400, fill=C_CLAUDE if kind == "claude" else INK))
+        wf, wb = bw * f / maxv, bw * b / maxv
+        s.append(f'<rect x="{mid}" y="{y + 4}" width="{wf:.1f}" height="14" rx="2" fill="{col}"/>')
+        if b:
+            s.append(f'<rect x="{mid - wb:.1f}" y="{y + 4}" width="{wb:.1f}" height="14" rx="2" fill="{col}" opacity="0.55"/>')
+            s.append(svg_text(mid - wb - 6, y + 15, f"{b:.1f}", 11, "end", mono=True))
+        s.append(svg_text(mid + wf + 6, y + 15, f"{f:.1f}", 11, mono=True))
+        y += rowh
+    s.append("</svg>")
+    return "".join(s)
+
+
+def clock_figure(g):
+    A1 = g["REC"]["arm1"]
+    SET = ("bolted", "free", "free-pedal")
+    groups = [(None, [(c["name"], sum(sum(c["rides"][s]) for s in SET), C_CLAUDE if i == 0 else C_PPO, i == 0)]) for i, c in enumerate(A1["clocks"])]
+    return hbar_chart(groups, 9, W=380, label_w=150, title="Arm 1 rides finished of 9 by clock")
+
+
+def vid(src, poster, title, pct=None, status=None, ok=True, desc=""):
+    p = f'<span class="vpct">{e(pct)}</span>' if pct else ""
+    st = f'<span class="vstatus {"ok" if ok else "bad"}">{e(status)}</span>' if status else ""
+    return (f'<figure class="vcard"><video controls playsinline muted loop preload="metadata" poster="{poster}"><source src="{src}" type="video/mp4"></video>'
+            f'<figcaption><div class="vhead"><span class="vtitle">{title}</span>{p}</div>{st}<p>{e(desc)}</p></figcaption></figure>')
+
+
+def render(g):
+    rows, p_in, p_out, c_in, c_out = g["rows"], g["p_in"], g["p_out"], g["c_in"], g["c_out"]
+    REC, ride_grid, table, pill = g["REC"], g["ride_grid"], g["table"], g["pill"]
+    A1 = REC["arm1"]
+    frozen = sum(sum(A1["clocks"][0]["rides"][s]) for s in ("bolted", "free", "free-pedal"))
+    pred_rows = [[str(i + 1), e(p["text"]), pill(p["status"]), e(p["detail"])] for i, p in enumerate(REC["predictions"])]
+    V = "assets/video/"
+
+    score_rows = []
+    for st, name in (("bolted", "Bolted e-bike"), ("free", "Free e-bike"), ("free-pedal", "Free pedaling")):
+        def cell(w, k):
+            rs = rows(st, w)
+            return f'<b>{sum(r[k] for r in rs)}</b> <span class="muted">({", ".join(str(r[k]) for r in rs)})</span>'
+        score_rows.append([name, cell("opus", "in"), cell("ppo", "in"), cell("opus", "out"), cell("ppo", "out")])
+
+    return f"""<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Thinking Faster</title>
+<meta name="description" content="A simulated humanoid rides a bicycle through a slalom, controlled by a language model step by step, by code the model wrote, and by a trained policy.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="paper.css?v=2">
+</head>
+<body>
+
+<header class="hero">
+  <video autoplay muted loop playsinline preload="auto" poster="{V}hero-tiles.jpg" aria-hidden="true"><source src="{V}hero-tiles.mp4" type="video/mp4"></video>
+  <div class="hero-shade"></div>
+  <div class="hero-inner">
+    <h1>Thinking Faster</h1>
+    <p class="hero-sub">A simulated humanoid rides a bicycle through a slalom, controlled three ways: by a language model step by step, by code the model wrote, and by a trained policy.</p>
+    <p class="hero-authors">Sam Padilla</p>
+    <p class="hero-affil">By Crux</p>
+    <nav class="ctas">
+      <span class="cta disabled" title="Coming soon">Paper <small>coming soon</small></span>
+      <a class="cta" href="#results">Results</a>
+      <a class="cta" href="{REPO}">Repo</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<section class="sec">
+  <h2>Abstract</h2>
+  <p>Two reasons are usually given for why large language models do not control machines at the level of motor commands. One is speed: a bicycle needs a decision every 50 milliseconds, and a frontier model takes seconds to minutes. The other is grounding: the model may not know the dynamics well enough, however long it thinks. We test the two apart on one task. A simulated Unitree G1 humanoid rides a bicycle through a slalom in three setups. In the first arm, Claude Opus 5.5 chooses joint targets at every step, and the only thing we change is the clock. In the second, the same model writes a controller in code and practices it. In the third, a neural network is trained with reinforcement learning. The last two are scored on the same 28 held-out rides, half inside the conditions they practiced on and half beyond them. Predictions were fixed and the code frozen before any scored run.</p>
+  <div class="highlights">
+    <h3>Highlights</h3>
+    <ul>
+      <li><b>{frozen} of 9 → 0 of 9.</b> First-attempt rides finished with time frozen, against three seconds per step or real time. Same model, prompt and bike.</li>
+      <li><b>0 of 3 → 41 of 42.</b> On free pedaling, the model riding step by step never finished; the controllers it wrote and practiced finished 41 of 42 test rides inside the practice range.</li>
+      <li><b>{c_in['free']} vs {p_in['free'][0]} of 42.</b> On the free e-bike, Claude's controllers against the trained policies inside the practice range. Two of three PPO seeds never learned the task in 50M decisions.</li>
+      <li><b>3 of 3 vs 0 of 3.</b> Claude's controllers that pedal in full circles, against trained policies, even with a pedaling hint. The policies move the bike by rocking the cranks.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="sec">
+  <figure class="panel">
+    <div class="vgrid three">
+      {vid(V + "arm1-bolted-frozen-1.mp4", V + "arm1-bolted-frozen-1.jpg", "Arm 1 · model decides every step", None, "Finished in 14.25 s", True, "Claude Opus 5.5 sets joint targets 20 times a simulated second, with time frozen between moves. Bolted e-bike.")}
+      {vid(V + "arm2-solid-free-pedal-1.mp4", V + "arm2-solid-free-pedal-1.jpg", "Arm 2 · controller the model wrote", None, "Finished in 14.3 s", True, "Python controller from session 1 on the plain test ride, running in real time with no model present. Free pedaling.")}
+      {vid(V + "arm3-solid-bolted-s1.mp4", V + "arm3-solid-bolted-s1.jpg", "Arm 3 · trained policy", None, "Finished in 7.65 s", True, "PPO policy, seed 1, after 12M decisions, on the same plain test ride. Bolted e-bike.")}
+    </div>
+    <figcaption><b>Figure 1.</b> One robot, one bicycle, one course, three riders. The handlebars turn freely, so the robot steers only with its arms and body. A ride ends at the finish, at a fall, or after 40 s. Every clip is a scored ride, re-simulated from its log.</figcaption>
+  </figure>
+</section>
+
+<section class="sec" id="results">
+  <h2>The clock decides</h2>
+  <p>With time frozen between steps, Opus finished {frozen} of 9 first-attempt rides. With three seconds per step it finished none, and in real time none: it made one observation and was still thinking when the bike fell on its own, about 2.5 s in. The first thought took {e(A1['first_thought'])} in the transcripts we opened.</p>
+  <figure class="panel">
+    <div class="fig-cols"><div class="fig-col"><div class="fig-sub">Rides finished, of 9</div>{clock_figure(g)}</div>
+    <div class="fig-col"><div class="fig-sub">By setup, three rides each</div>{ride_dots(g)}</div></div>
+    <figcaption><b>Figure 2.</b> Arm 1: first-attempt rides that reached the finish, Claude Opus 5.5 at its highest effort. Only the clock changes between rows.</figcaption>
+  </figure>
+  <figure class="panel">
+    <div class="vgrid three">
+      {vid(V + "arm1-free-frozen-1.mp4", V + "arm1-free-frozen-1.jpg", "Frozen", "5 of 9", "Finished in 14.8 s", True, "Free e-bike. The model takes as long as it likes before each step.")}
+      {vid(V + "arm1-free-deadline-3.mp4", V + "arm1-free-deadline-3.jpg", "Three seconds per step", "0 of 9", "Fell at 7.55 s", False, "Free e-bike. The longest deadline ride; it never passed a gate.")}
+      {vid(V + "arm1-bolted-realtime-1.mp4", V + "arm1-bolted-realtime-1.jpg", "Real time", "0 of 9", "Fell at 2.55 s", False, "Bolted e-bike. No action reached the bike before it fell.")}
+    </div>
+    <figcaption><b>Figure 3.</b> The same model under the three clocks. Percentages are rides finished across all three setups.</figcaption>
+  </figure>
+  <p>Free pedaling is where knowing the bike still matters: with unlimited time per step, Opus fell or came off within 4.5 s on all three rides.</p>
+</section>
+
+<section class="sec">
+  <h2>Code that practices, and a trained policy</h2>
+  <p>In a fresh session the model writes <code>control(state)</code>, practices it on up to 30 full rides inside a fixed range of shoves, backpacks and tyre grips, and submits. The controller then rides 28 held-out rides in real time, 50 ms per call, with no model present. A PPO policy trains on the same practice range for 12M to 100M decisions and rides the same 28.</p>
+  <figure class="panel">
+    {score_figure(g)}
+    <figcaption><b>Figure 4.</b> Test rides finished, of 42 per setup: three Claude Opus 5.5 sessions or three PPO seeds, 14 rides each. No control step ran late on any test ride.</figcaption>
+  </figure>
+  {table(["Setup", "Claude's controller · inside", "Trained policy · inside", "Claude's controller · outside", "Trained policy · outside"], score_rows, "Totals of 42, with per-session or per-seed counts of 14 in brackets.")}
+  <figure class="panel">
+    {training_figure(g)}
+    <figcaption><b>Figure 5.</b> Arm 3 training: share of the last 5,000 training rides that reached the finish, against decisions. Each setup has a fixed budget. On the free e-bike two of three seeds never finished a training ride.</figcaption>
+  </figure>
+  <figure class="panel">
+    <div class="vgrid three">
+      {vid(V + "arm2-solid-free-1.mp4", V + "arm2-solid-free-1.jpg", "Claude's controller", "39 of 42", "Finished in 12.65 s", True, "Session 1 on the free e-bike, plain test ride.")}
+      {vid(V + "arm3-solid-free-s2.mp4", V + "arm3-solid-free-s2.jpg", "PPO seed 2", "12 of 14", "Finished in 7.6 s", True, "The one free e-bike seed that learned. Fast, but it lost every low-grip ride.")}
+      {vid(V + "arm3-solid-free-s1.mp4", V + "arm3-solid-free-s1.jpg", "PPO seed 1", "0 of 14", "Fell at 29.35 s", False, "Never finished a training ride in 50M decisions, and no test ride.")}
+    </div>
+    <figcaption><b>Figure 6.</b> Free e-bike, plain test ride. Percentages are test rides finished inside the practice range.</figcaption>
+  </figure>
+</section>
+
+<section class="sec">
+  <h2>Learning to pedal</h2>
+  <p>On free pedaling the rider has to turn the cranks itself. We count a policy as pedaling if it finishes the plain ride and its net forward crank rotation is at least half of all crank travel. All of Claude's controllers pedal. No trained policy does, including one trained with a small reward for following a hand-solved pedal stroke: each finishes the course by rocking the cranks back and forth through the freewheel.</p>
+  <figure class="panel">
+    {crank_figure()}
+    <figcaption><b>Figure 7.</b> Crank turns on the plain test ride. Claude's three controllers and both side-check models turn the cranks forward only; all three PPO policies turn them about as far backward as forward.</figcaption>
+  </figure>
+  <figure class="panel">
+    <div class="vgrid three">
+      {vid(V + "arm2-solid-free-pedal-1.mp4", V + "arm2-solid-free-pedal-1.jpg", "Claude's controller", "Pedals", "9.8 turns forward, 0 back", True, "Session 1. Finished the plain ride in 14.3 s.")}
+      {vid(V + "arm3-solid-free-pedal-s1.mp4", V + "arm3-solid-free-pedal-s1.jpg", "PPO seed 1", "Rocks", "4.0 forward, 4.1 back", False, "Plain seed, 100M decisions. Finished in 11.9 s.")}
+      {vid(V + "arm3-solid-free-pedal-s1-reference.mp4", V + "arm3-solid-free-pedal-s1-reference.jpg", "PPO seed 1, hinted", "Rocks", "2.6 forward, 2.6 back", False, "Trained with a pedal-stroke reward, 100M decisions. Finished in 9.65 s.")}
+    </div>
+    <figcaption><b>Figure 8.</b> Free pedaling, plain test ride. The pedaling test was tightened after the freeze, after watching a checkpoint; under the test as frozen, which was only finishing the ride, every policy would pass.</figcaption>
+  </figure>
+</section>
+
+<section class="sec">
+  <h2>Where each one fails</h2>
+  <p>The two kinds of controller score alike on the bolted e-bike and fail on different rides. The trained policies ride out hard shoves that break Claude's controllers, and lose every low-grip ride, which Claude's controllers finish.</p>
+  <figure class="panel scroll">{ride_grid("bolted")}<figcaption><b>Figure 9.</b> Bolted e-bike: every test ride for every controller. Filled = finished.</figcaption></figure>
+  <figure class="panel scroll">{ride_grid("free")}<figcaption><b>Figure 10.</b> Free e-bike.</figcaption></figure>
+  <figure class="panel scroll">{ride_grid("free-pedal")}<figcaption><b>Figure 11.</b> Free pedaling. None of the three PPO policies pedals.</figcaption></figure>
+</section>
+
+<section class="sec">
+  <h2>Predictions</h2>
+  <p>Five predictions were written before any scored run, each judged per setup on three runs. A prediction that fails is reported as a result.</p>
+  {table(["#", "Prediction", "Status", "Detail"], pred_rows)}
+  <p class="small muted">Side checks with Claude Fable 5.2 and gpt-6.2-astra are single runs and are not pooled with the scored ones. Every change made after the freeze, and why, is listed in the <a href="full-record.html#predictions">full record</a>.</p>
+</section>
+
+<section class="sec">
+  <h2>Limitations</h2>
+  <ul class="plain">{"".join(f"<li>{e(x)}</li>" for x in REC["limitations"])}</ul>
+  <p><a href="full-record.html">Full record</a> · <a href="data/results.csv">results.csv</a> · <a href="data/results.json">results.json</a></p>
+</section>
+
+<section class="sec">
+  <h2>BibTeX</h2>
+  <div class="bib"><button class="copy" onclick="navigator.clipboard.writeText(this.nextElementSibling.innerText);this.textContent='Copied'">Copy</button><pre>{e(REC["bibtex"])}</pre></div>
+</section>
+</main>
+<footer class="foot">© 2026 Sam Padilla · By Crux</footer>
+</body>
+</html>
+"""
+
+
+def ride_dots(g):
+    A1 = g["REC"]["arm1"]
+    SET = (("bolted", "Bolted"), ("free", "Free e-bike"), ("free-pedal", "Pedaling"))
+    W, H, left, top, cw, rh = 360, 150, 92, 30, 90, 36
+    s = [f'<svg viewBox="0 0 {W} {H}" role="img" aria-label="Arm 1 rides by clock and setup">']
+    for j, (k, n) in enumerate(SET):
+        s.append(svg_text(left + j * cw + cw / 2, 16, n, 11, "middle", fill=MUTED))
+    names = ["Frozen", "3 s per step", "Real time"]
+    for i, c in enumerate(A1["clocks"]):
+        y = top + i * rh + rh / 2
+        s.append(svg_text(0, y + 4, names[i], 12))
+        for j, (k, n) in enumerate(SET):
+            for q, ok in enumerate(c["rides"][k]):
+                cx = left + j * cw + cw / 2 + (q - 1) * 20
+                s.append(f'<circle cx="{cx}" cy="{y}" r="7" fill="{C_CLAUDE if ok else LINE}"><title>{names[i]}, {n}, ride {q + 1}: {"finished" if ok else "did not finish"}</title></circle>')
+    s.append("</svg>")
+    return "".join(s)

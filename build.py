@@ -534,7 +534,8 @@ def downloads():
 
 
 if __name__ == "__main__":
-    (HERE / "index.html").write_text(index())
+    import page_index
+    (HERE / "index.html").write_text(page_index.render(globals()))
     (HERE / "full-record.html").write_text(full())
     downloads()
     print("built", HERE)
