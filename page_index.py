@@ -277,7 +277,8 @@ def render(g):
 
 <section class="sec">
   <h2>Learning to pedal</h2>
-  <p>On free pedaling the rider has to turn the cranks itself. We count a policy as pedaling if it finishes the plain ride and its net forward crank rotation is at least half of all crank travel. All of Claude's controllers pedal. No trained policy does, including one trained with a small reward for following a hand-solved pedal stroke: each finishes the course by rocking the cranks back and forth through the freewheel.</p>
+  <p>On free pedaling the rider has to turn the cranks itself. The freewheel leaves a way around that: rock the cranks back and forth, and each quick forward push drives the wheel while each backward swing slips, like a ratchet. A rider can finish the course that way without ever turning a full circle. So we count a policy as pedaling only if it finishes the plain ride and its net forward crank rotation is at least half of all crank travel. Ratcheting fails that test, because the backward swings cancel the forward ones.</p>
+  <p>The first two PPO seeds, trained plainly, both ratcheted. We set the test after watching the first of them do it at 44M decisions, while both were still training; under the test as first frozen, which was only finishing the ride, they would have counted as pedaling. Following the ladder fixed in advance, a third seed was trained with a small reward for following a hand-solved pedal stroke. It ratcheted too. All of Claude's controllers turn the cranks forward only.</p>
   <figure class="panel">
     {crank_figure()}
     <figcaption><b>Figure 7.</b> Crank turns on the plain test ride. Claude's three controllers and both side-check models turn the cranks forward only; all three PPO policies turn them about as far backward as forward.</figcaption>
@@ -288,7 +289,7 @@ def render(g):
       {vid(V + "arm3-solid-free-pedal-s1.mp4", V + "arm3-solid-free-pedal-s1.jpg", "PPO seed 1", "Rocks", "4.0 forward, 4.1 back", False, "Plain seed, 100M decisions. Finished in 11.9 s.")}
       {vid(V + "arm3-solid-free-pedal-s1-reference.mp4", V + "arm3-solid-free-pedal-s1-reference.jpg", "PPO seed 1, hinted", "Rocks", "2.6 forward, 2.6 back", False, "Trained with a pedal-stroke reward, 100M decisions. Finished in 9.65 s.")}
     </div>
-    <figcaption><b>Figure 8.</b> Free pedaling, plain test ride. The pedaling test was tightened after the freeze, after watching a checkpoint; under the test as frozen, which was only finishing the ride, every policy would pass.</figcaption>
+    <figcaption><b>Figure 8.</b> Free pedaling, plain test ride. Claude's controller turns the cranks in circles; the plain and the hinted PPO policies ratchet.</figcaption>
   </figure>
 </section>
 
