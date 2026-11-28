@@ -206,8 +206,7 @@
   "Simulation only, with one robot, one bicycle and one course.",
   "Each scored cell has three runs; side checks are single runs.",
   "At most one trained policy uses the pedaling hint, so that result has no seed-to-seed spread.",
-  "The pedaling test was tightened after watching a checkpoint; the result under the frozen test is reported alongside.",
-  "The models will be superseded. What should transfer is the design."
+  "The pedaling test was tightened after watching a checkpoint; the result under the frozen test is reported alongside."
  ],
  "identities": [
   [
