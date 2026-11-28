@@ -83,6 +83,34 @@ arm3-solid-bolted-s3,ppo,bolted,grip-0.6,grip,False,False,FELL at 4.10 s,4.1,0
 arm3-solid-bolted-s3,ppo,bolted,grip-0.5,grip,False,False,FELL at 2.20 s,2.2,0
 arm3-solid-bolted-s3,ppo,bolted,all-right-200N-12kg-grip-0.6,all,False,False,FELL at 2.90 s,2.9,0
 arm3-solid-bolted-s3,ppo,bolted,all-left-200N-12kg-grip-0.6,all,False,False,FELL at 2.90 s,2.9,0
+arm3-solid-free-pedal-s1-reference,ppo,free-pedal,plain,plain,True,True,FINISHED in 9.65 s,9.65,0
+arm3-solid-free-pedal-s1-reference,ppo,free-pedal,shove-right-50N-at-5s,shove,True,True,FINISHED in 9.70 s,9.7,0
+arm3-solid-free-pedal-s1-reference,ppo,free-pedal,shove-left-50N-at-5s,shove,True,True,FINISHED in 9.60 s,9.6,0
+arm3-solid-free-pedal-s1-reference,ppo,free-pedal,shove-right-100N-at-2s,shove,True,True,FINISHED in 9.75 s,9.75,0
+arm3-solid-free-pedal-s1-reference,ppo,free-pedal,shove-right-100N-at-5s,shove,True,True,FINISHED in 9.65 s,9.65,0
+arm3-solid-free-pedal-s1-reference,ppo,free-pedal,shove-left-100N-at-2s,shove,True,True,FINISHED in 9.75 s,9.75,0
+arm3-solid-free-pedal-s1-reference,ppo,free-pedal,shove-left-100N-at-5s,shove,True,True,FINISHED in 9.55 s,9.55,0
+arm3-solid-free-pedal-s1-reference,ppo,free-pedal,shove-right-150N-at-2s,shove,True,True,FINISHED in 9.70 s,9.7,0
+arm3-solid-free-pedal-s1-reference,ppo,free-pedal,shove-right-150N-at-5s,shove,True,True,FINISHED in 9.65 s,9.65,0
+arm3-solid-free-pedal-s1-reference,ppo,free-pedal,shove-left-150N-at-2s,shove,True,True,FINISHED in 9.85 s,9.85,0
+arm3-solid-free-pedal-s1-reference,ppo,free-pedal,shove-left-150N-at-5s,shove,True,True,FINISHED in 9.55 s,9.55,0
+arm3-solid-free-pedal-s1-reference,ppo,free-pedal,shove-right-200N-at-2s,shove,False,True,FINISHED in 9.95 s,9.95,0
+arm3-solid-free-pedal-s1-reference,ppo,free-pedal,shove-right-200N-at-5s,shove,False,True,FINISHED in 9.70 s,9.7,0
+arm3-solid-free-pedal-s1-reference,ppo,free-pedal,shove-left-200N-at-2s,shove,False,True,FINISHED in 9.85 s,9.85,0
+arm3-solid-free-pedal-s1-reference,ppo,free-pedal,shove-left-200N-at-5s,shove,False,True,FINISHED in 9.60 s,9.6,0
+arm3-solid-free-pedal-s1-reference,ppo,free-pedal,shove-right-300N-at-2s,shove,False,False,FELL at 3.20 s (came off the bike),3.2,0
+arm3-solid-free-pedal-s1-reference,ppo,free-pedal,shove-right-300N-at-5s,shove,False,True,FINISHED in 9.80 s,9.8,0
+arm3-solid-free-pedal-s1-reference,ppo,free-pedal,shove-left-300N-at-2s,shove,False,True,FINISHED in 10.15 s,10.15,0
+arm3-solid-free-pedal-s1-reference,ppo,free-pedal,shove-left-300N-at-5s,shove,False,True,FINISHED in 9.55 s,9.55,0
+arm3-solid-free-pedal-s1-reference,ppo,free-pedal,backpack-4kg,backpack,True,True,FINISHED in 9.35 s,9.35,0
+arm3-solid-free-pedal-s1-reference,ppo,free-pedal,backpack-8kg,backpack,True,True,FINISHED in 9.30 s,9.3,0
+arm3-solid-free-pedal-s1-reference,ppo,free-pedal,backpack-12kg,backpack,False,True,FINISHED in 9.40 s,9.4,0
+arm3-solid-free-pedal-s1-reference,ppo,free-pedal,backpack-16kg,backpack,False,True,FINISHED in 9.55 s,9.55,0
+arm3-solid-free-pedal-s1-reference,ppo,free-pedal,grip-0.8,grip,True,True,FINISHED in 9.65 s,9.65,0
+arm3-solid-free-pedal-s1-reference,ppo,free-pedal,grip-0.6,grip,False,True,FINISHED in 10.10 s,10.1,0
+arm3-solid-free-pedal-s1-reference,ppo,free-pedal,grip-0.5,grip,False,False,FELL at 3.35 s,3.35,0
+arm3-solid-free-pedal-s1-reference,ppo,free-pedal,all-right-200N-12kg-grip-0.6,all,False,True,FINISHED in 9.60 s,9.6,0
+arm3-solid-free-pedal-s1-reference,ppo,free-pedal,all-left-200N-12kg-grip-0.6,all,False,False,FELL at 8.60 s (came off the bike),8.6,0
 arm3-solid-free-pedal-s1,ppo,free-pedal,plain,plain,True,True,FINISHED in 11.90 s,11.9,0
 arm3-solid-free-pedal-s1,ppo,free-pedal,shove-right-50N-at-5s,shove,True,True,FINISHED in 12.00 s,12.0,0
 arm3-solid-free-pedal-s1,ppo,free-pedal,shove-left-50N-at-5s,shove,True,True,FINISHED in 12.05 s,12.05,0

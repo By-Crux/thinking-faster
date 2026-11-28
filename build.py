@@ -47,7 +47,7 @@ for row in SCORES:
 
 
 def rows(setup, w):
-    return [r for r in ROWS if r["setup"] == setup and r["who"] == w]
+    return sorted([r for r in ROWS if r["setup"] == setup and r["who"] == w], key=lambda r: (r["run"].endswith("reference"), r["run"]))
 
 
 def total(setup, w, key):
@@ -137,7 +137,7 @@ def ride_grid(setup):
     labels = []
     for r in rs:
         seen[r["who"]] = seen.get(r["who"], 0) + 1
-        labels.append(name[r["who"]] + (f" {seen[r['who']]}" if r["who"] in ("opus", "ppo") else ""))
+        labels.append("PPO seed 1, hinted" if r["run"].endswith("reference") else name[r["who"]] + (f" {seen[r['who']]}" if r["who"] in ("opus", "ppo") else ""))
     cell, left, top = 17, 150, 130
     W = left + len(RIDE_ORDER) * cell + 110
     H = top + len(rs) * cell + 30
@@ -247,7 +247,7 @@ def index():
     o.append(bar([("#findings", "Findings"), ("#riders", "Three riders"), ("#video", "Video"), ("#status", "Status"), ("full-record.html", "Full record")]))
     o.append(f"""<main>
 <section class="hero wrap">
-<span class="status">Draft results · one trained policy still training · {e(REC["as_of"])}</span>
+<span class="status">Draft results · all runs scored · {e(REC["as_of"])}</span>
 <span class="kicker">Sam Padilla · By Crux · experiment</span>
 <h1>Thinking Faster</h1>
 <p class="lede">Is a language model too slow to control a machine, or does it not know the machine well enough? We separate the two on one task. A simulated humanoid robot rides a bicycle through a slalom, and the only thing we change for the model is the clock.</p>
@@ -275,9 +275,9 @@ def index():
 {card("A trained policy scores alike and fails differently.", f"{p_in['bolted'][0]} and {p_out['bolted'][0]}", "of 42, inside and outside (bolted)",
       "On the bolted e-bike, PPO rode out 22 of the 24 hard shoves that break Claude's controllers, and lost every ride on low tyre grip, which all of Claude's controllers finished.",
       "Measured · bolted e-bike only · 3 seeds", "caveat")}
-{card("Plain PPO did not learn to pedal.", "0 of 2", "plain seeds pedal in full circles",
-      f"Both seeds finish the plain ride by rocking the cranks back and forth ({P['seeds'][0]['fwd']} forward and {P['seeds'][0]['back']} backward turns for seed 1). The pass test was tightened after the freeze; under the test as frozen, this prediction would have failed.",
-      "Measured · test tightened after the freeze · 2 seeds", "caveat")}
+{card("No trained policy learned to pedal.", "0 of 3", "policies pedal in full circles",
+      f"All three finish the plain ride by rocking the cranks back and forth, including the one trained with a pedaling hint ({P['seeds'][2]['fwd']} forward and {P['seeds'][2]['back']} backward turns). All three of Claude's controllers pedal. The pass test was tightened after the freeze; under the test as frozen, this prediction would have failed.",
+      "Measured · test tightened after the freeze · 3 seeds", "caveat")}
 </div>
 </div></section>
 
@@ -352,7 +352,7 @@ def full():
 
     o.append(f"""<main>
 <section class="hero wrap" id="question">
-<span class="status">Draft · {e(REC["as_of"])} · one Arm 3 policy still training</span>
+<span class="status">Draft · {e(REC["as_of"])} · all runs scored</span>
 <span class="kicker">Thinking Faster · full research record</span>
 <h1>Methods, results and the record behind them</h1>
 <p class="lede">Two reasons are usually given for why language models do not control machines at the level of motor commands. One is speed: a bicycle needs a decision every 50 ms, and a frontier model takes seconds to minutes. The other is grounding: the model may not know the dynamics well enough, however long it thinks. They call for different remedies and are rarely tested apart. This experiment tests them apart.</p>
@@ -442,9 +442,9 @@ def full():
 <span class="kicker">06 / Arm 3 results</span>
 <h2>The trained policy: solid on the bolted bike, no pedal stroke without help.</h2>
 <p><b>Bolted e-bike.</b> All three seeds trained in about three hours each; in each seed's last 5,000 training rides, 99.7% reached the finish. On the test rides the policies finished {p_in['bolted'][0]} of 42 inside and {p_out['bolted'][0]} of 42 outside.</p>
-<p><b>Free pedaling.</b> Neither plain seed learned to pedal. Both finish the plain ride ({fmt_t(rows('free-pedal','ppo')[0]['plain_time'])} and {fmt_t(rows('free-pedal','ppo')[1]['plain_time'])}), but by rocking the cranks back and forth through the freewheel: {P['seeds'][0]['fwd']} forward and {P['seeds'][0]['back']} backward turns for seed 1, {P['seeds'][1]['fwd']} and {P['seeds'][1]['back']} for seed 2, against a required net share of one half. In the last 5,000 training rides, {P['seeds'][0]['train_pct']}% and {P['seeds'][1]['train_pct']}% reached the finish. Seed 2 was interrupted at 95.6M decisions and resumed from its 94M save. Following the ladder, the third policy is one seed trained with a pedaling hint, a small reward for leg targets along a hand-solved pedal stroke: something Claude's controller had to work out for itself.</p>
+<p><b>Free pedaling.</b> No trained policy learned to pedal, with or without help. The two plain seeds finish the plain ride ({fmt_t(rows('free-pedal','ppo')[0]['plain_time'])} and {fmt_t(rows('free-pedal','ppo')[1]['plain_time'])}), but by rocking the cranks back and forth through the freewheel: {P['seeds'][0]['fwd']} forward and {P['seeds'][0]['back']} backward turns for seed 1, {P['seeds'][1]['fwd']} and {P['seeds'][1]['back']} for seed 2, against a required net share of one half. Seed 2 was interrupted at 95.6M decisions and resumed from its 94M save. Following the ladder, the third policy is seed 1 trained with a pedaling hint, a small reward for leg targets along a hand-solved pedal stroke: something Claude's controller had to work out for itself. It rides better than either plain seed, {rows('free-pedal','ppo')[2]['in']} of 14 inside and {rows('free-pedal','ppo')[2]['out']} of 14 outside with the plain ride in {fmt_t(rows('free-pedal','ppo')[2]['plain_time'])}, but it rocks the cranks too: {P['seeds'][2]['fwd']} turns forward and {P['seeds'][2]['back']} backward. In the last 5,000 training rides, {P['seeds'][0]['train_pct']}%, {P['seeds'][1]['train_pct']}% and {P['seeds'][2]['train_pct']}% reached the finish. Scored as they are, the three policies finished {p_in['free-pedal'][0]} of 42 inside and {p_out['free-pedal'][0]} of 42 outside, against Claude's controllers' {c_in['free-pedal']} and {c_out['free-pedal']}, all three of which pedal.</p>
 <p><b>Free e-bike.</b> All three seeds are scored. Two never learned: seeds 1 and 3 did not finish a single training ride in 50M decisions and finished none of the 28 test rides. Seed 3 often stayed upright to the 40 s limit without completing the course. Seed 2 finished {rows('free','ppo')[1]['in']} of 14 inside and {rows('free','ppo')[1]['out']} of 14 outside, with the plain ride in {fmt_t(rows('free','ppo')[1]['plain_time'])}, but lost every low-grip ride, including grip 0.8 inside the practice range. In total the trained policies finished {p_in['free'][0]} of 42 inside and {p_out['free'][0]} of 42 outside, against Claude's controllers' {c_in['free']} and {c_out['free']}. Prediction 3 fails for the trained policy on this setup; prediction 4 holds.</p>
-{table(["Setup", "Run", "Inside (of 14)", "Outside (of 14)", "Plain ride"], a3, "Final policy of each run. Rows without scores are still training.", num_cols=(2, 3))}
+{table(["Setup", "Run", "Inside (of 14)", "Outside (of 14)", "Plain ride"], a3, "Final policy of each run.", num_cols=(2, 3))}
 </div></section>
 
 <section class="chapter tint" id="compare"><div class="wrap">
@@ -452,12 +452,12 @@ def full():
 <h2>Alike in score, different in what breaks them.</h2>
 {table(["Setup", "Claude's controller · inside", "Trained policy · inside", "Claude's controller · outside", "Trained policy · outside"],
        [[SETUP_NAME[s], score_cell(s, "opus", "in"), score_cell(s, "ppo", "in"), score_cell(s, "opus", "out"), score_cell(s, "ppo", "out")] for s in SETUPS],
-       "Test rides finished: three sessions or three seeds, 14 rides each. The free pedaling policies listed are the two plain seeds; neither learned to pedal.")}
+       "Test rides finished: three sessions or three seeds, 14 rides each. On free pedaling the third policy is the hinted seed. None of the three learned to pedal.")}
 <figure class="chart wide" style="margin-top:24px">{score_chart()}<figcaption>One mark per Claude session (blue) and per PPO seed (amber), of 14 test rides.</figcaption></figure>
 <p style="margin-top:24px">On the bolted e-bike the trained policies rode out 22 of the 24 shoves beyond the practice range, including 300 N, which is what breaks Claude's controllers. All three lost both low-grip rides (0.5 and 0.6), which all three of Claude's controllers finished. The policies are faster: about 7.6 s on the plain ride, against 12.0 to 14.7 s.</p>
 <figure class="chart wide" style="margin-top:20px">{ride_grid("bolted")}<figcaption>Bolted e-bike: every test ride for every scored controller and side check. Filled green = finished. Hover a cell for the outcome.</figcaption></figure>
 <figure class="chart wide" style="margin-top:20px">{ride_grid("free")}<figcaption>Free e-bike: the same grid. PPO seeds 1 and 3 finished no ride.</figcaption></figure>
-<figure class="chart wide" style="margin-top:20px">{ride_grid("free-pedal")}<figcaption>Free pedaling: the same grid. The two PPO seeds are the plain seeds that do not pedal in full circles.</figcaption></figure>
+<figure class="chart wide" style="margin-top:20px">{ride_grid("free-pedal")}<figcaption>Free pedaling: the same grid. None of the three PPO policies pedals in full circles.</figcaption></figure>
 </div></section>
 
 <section class="chapter" id="side"><div class="wrap">

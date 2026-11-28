@@ -92,6 +92,14 @@
    "plain_time_s": 7.6
   },
   {
+   "run": "arm3-solid-free-pedal-s1-reference",
+   "rider": "ppo",
+   "setup": "free-pedal",
+   "inside_finished": 14,
+   "outside_finished": 11,
+   "plain_time_s": 9.65
+  },
+  {
    "run": "arm3-solid-free-pedal-s1",
    "rider": "ppo",
    "setup": "free-pedal",
@@ -268,6 +276,14 @@
     "back": 1.6,
     "train_pct": 52.5,
     "learned_to_pedal": false
+   },
+   {
+    "run": "solid-free-pedal-s1-reference",
+    "fwd": 2.6,
+    "back": 2.6,
+    "train_pct": 83.2,
+    "learned_to_pedal": false,
+    "hint": true
    }
   ],
   "claude_controllers": "All three of Claude's controllers pass: 9.0 to 10.3 forward turns on the plain ride and none backward."

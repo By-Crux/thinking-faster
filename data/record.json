@@ -82,18 +82,21 @@
     "back": 1.6,
     "train_pct": 52.5,
     "learned_to_pedal": false
+   },
+   {
+    "run": "solid-free-pedal-s1-reference",
+    "fwd": 2.6,
+    "back": 2.6,
+    "train_pct": 83.2,
+    "learned_to_pedal": false,
+    "hint": true
    }
   ],
   "claude_controllers": "All three of Claude's controllers pass: 9.0 to 10.3 forward turns on the plain ride and none backward."
  },
  "arm3_training": {
   "free": [],
-  "free-pedal": [
-   {
-    "run": "solid-free-pedal-s1-reference",
-    "state": "training with the pedaling hint \u00b7 56M of 100M"
-   }
-  ]
+  "free-pedal": []
  },
  "tests": [
   [
@@ -146,18 +149,18 @@
   },
   {
    "text": "Inside the practice range, Claude's controller and the trained policy each finish at least 38 of 42 test rides.",
-   "status": "partly failed; policy pending on free pedaling",
-   "detail": "Claude's controller: 42, 39 and 41 of 42, so it holds on all three setups. Trained policy: 42 of 42 on the bolted e-bike, but 12 of 42 on the free e-bike (seeds 0, 12, 0), so it fails there. The free pedaling third policy (hinted) is training."
+   "status": "partly failed",
+   "detail": "Claude's controller: 42, 39 and 41 of 42, so it holds on all three setups. Trained policy: 42 of 42 on the bolted e-bike and 41 of 42 on free pedaling (none of those policies pedals), but 12 of 42 on the free e-bike (seeds 0, 12, 0), so it fails there."
   },
   {
    "text": "Outside the practice range, each finishes at most 33 of 42.",
-   "status": "held; policy pending on free pedaling",
-   "detail": "Claude's controller: 32, 13 and 22 of 42 (bolted holds by one ride). Trained policy: 29 of 42 on the bolted e-bike and 5 of 42 on the free e-bike. Free pedaling's third policy is training."
+   "status": "held",
+   "detail": "Claude's controller: 32, 13 and 22 of 42 (bolted holds by one ride). Trained policy: 29, 5 and 21 of 42."
   },
   {
    "text": "Plain PPO does not learn to pedal, where Claude's controller does.",
    "status": "held under the tightened test",
-   "detail": "Neither plain seed turns the cranks in full circles, and all three of Claude's controllers do. Under the test as frozen (only finishing the plain ride) it would have failed, because both seeds finish that ride."
+   "detail": "Neither plain seed turns the cranks in full circles, nor does the seed trained with the pedaling hint (2.6 forward and 2.6 backward turns), while all three of Claude's controllers do. Under the test as frozen (only finishing the plain ride) it would have failed, because every policy finishes that ride."
   }
  ],
  "changes": [
@@ -184,14 +187,9 @@
  ],
  "open_items": [
   [
-   "Free pedaling, hinted seed",
-   "Training, 56M of 100M decisions; most training rides now finish",
-   "Score, measure crank turns, apply the ladder's test"
-  ],
-  [
    "Side-by-side on the free setups",
-   "Waiting on the policies above",
-   "Compare which rides each kind of controller fails"
+   "All scores in",
+   "Write the comparison of which rides each kind of controller fails"
   ],
   [
    "Cost of each rider",
