@@ -50,7 +50,19 @@ ul.plain li { margin: 4px 0; }
 .highlights { margin: 26px auto 8px; padding: 18px 22px; background: var(--panel); border: 1px solid var(--line); border-radius: 14px; max-width: 860px; }
 .highlights ul { list-style: none; padding: 0; margin: 0; }
 .highlights li { margin: 10px 0; }
-.highlights b { color: var(--accent); font-family: var(--mono); font-weight: 600; font-size: .95em; }
+.highlights b { color: var(--ink); font-weight: 600; }
+
+/* method */
+.sec h3.sub { font-size: 20px; font-weight: 600; max-width: 860px; margin: 30px auto 10px; }
+.arms { display: grid; gap: 16px; margin: 18px 0 8px; }
+@media (min-width: 860px) { .arms { grid-template-columns: repeat(3, 1fr); } }
+.arm { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 18px 20px; }
+.arm-n { font: 600 11px/1 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--accent); }
+.arm h4 { font-size: 17px; font-weight: 600; margin: 8px 0 8px; }
+.arm p { font-size: 14.5px; margin: 0 0 12px; }
+.arm dl { margin: 0; padding-top: 10px; border-top: 1px solid var(--line); font-size: 13.5px; display: grid; grid-template-columns: auto 1fr; gap: 4px 12px; }
+.arm dt { font-weight: 600; color: var(--muted); }
+.arm dd { margin: 0; }
 
 /* figures */
 .panel { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 22px; margin: 22px 0; }

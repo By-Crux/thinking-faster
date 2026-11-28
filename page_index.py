@@ -8,6 +8,7 @@ e = html.escape
 HERE = Path(__file__).resolve().parent
 REPO = "https://github.com/By-Crux/thinking-faster"
 
+WORDS = ["no", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine"]
 C_CLAUDE = "#4b3fd6"   # Claude's controllers
 C_PPO = "#b9b9c6"      # trained policies
 C_SIDE = "#d9d6f5"     # side checks
@@ -138,6 +139,11 @@ def render(g):
     REC, ride_grid, table, pill = g["REC"], g["ride_grid"], g["table"], g["pill"]
     A1 = REC["arm1"]
     frozen = sum(sum(A1["clocks"][0]["rides"][s]) for s in ("bolted", "free", "free-pedal"))
+    dead = sum(sum(A1["clocks"][1]["rides"][s]) for s in ("bolted", "free", "free-pedal"))
+    real = sum(sum(A1["clocks"][2]["rides"][s]) for s in ("bolted", "free", "free-pedal"))
+    ped_frozen = sum(A1["clocks"][0]["rides"]["free-pedal"])
+    n_claude_pedal = sum(1 for _, f, b, k in CRANKS if k == "claude" and f > 0 and (f - b) >= 0.5 * (f + b))
+    n_ppo = len(REC["pedal_ladder"]["seeds"])
     pred_rows = [[str(i + 1), e(p["text"]), pill(p["status"]), e(p["detail"])] for i, p in enumerate(REC["predictions"])]
     V = "assets/video/"
 
@@ -158,7 +164,7 @@ def render(g):
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="paper.css?v=5">
+<link rel="stylesheet" href="paper.css?v=7">
 </head>
 <body>
 
@@ -185,22 +191,46 @@ def render(g):
   <div class="highlights">
     <h3>Highlights</h3>
     <ul>
-      <li><b>{frozen} of 9 → 0 of 9.</b> First-attempt rides finished with time frozen, against three seconds per step or real time. Same model, prompt and bike.</li>
-      <li><b>0 of 3 → 41 of 42.</b> On free pedaling, the model riding step by step never finished; the controllers it wrote and practiced finished 41 of 42 test rides inside the practice range.</li>
-      <li><b>{c_in['free']} vs {p_in['free'][0]} of 42.</b> On the free e-bike, Claude's controllers against the trained policies inside the practice range. Two of three PPO seeds never learned the task in 50M decisions.</li>
-      <li><b>3 of 3 vs 0 of 3.</b> Claude's controllers that pedal in full circles, against trained policies, even with a pedaling hint. The policies move the bike by rocking the cranks.</li>
+      <li><b>With time frozen the model rode. With the clock running it did not.</b> Opus finished {frozen} of 9 first-attempt rides when the simulation waited for it, {dead} of 9 with three seconds per step, and {real} of 9 in real time. Same model, prompt and bike.</li>
+      <li><b>Pedaling took practice, not time.</b> Riding step by step with unlimited time, the model finished {ped_frozen} of 3 free pedaling rides. The controllers it wrote and practiced finished {c_in['free-pedal']} of 42 test rides inside the practice range.</li>
+      <li><b>On the free e-bike, Claude's controllers beat the trained policies.</b> Inside the practice range they finished {c_in['free']} of 42 test rides, against {p_in['free'][0]} for the policies. Two of the three PPO seeds never learned the task in 50M decisions.</li>
+      <li><b>No trained policy learned to pedal.</b> All {WORDS[n_claude_pedal]} of Claude's controllers turn the cranks in full circles. The {WORDS[n_ppo]} policies, including one trained with a pedaling hint, move the bike by rocking the cranks back and forth.</li>
     </ul>
   </div>
 </section>
 
-<section class="sec">
+<section class="sec" id="method">
+  <h2>Method</h2>
+  <p>A simulated Unitree G1 humanoid (1.3 m, 33 kg, 29 actuated joints) rides a bicycle in MuJoCo through a 40 m slalom: three gates 10, 20 and 30 m ahead, offset 2.5 m to the left, right and left, then a finish. Each joint has a position servo with the real robot's torque limit, and a rider sets the joints' target angles every 50 ms. The handlebars turn freely, so the robot steers only with its arms and body. A ride starts upright at 3 m/s and ends at the finish, at a fall, or after 40 s. The robot collides with every part of the bike and with itself.</p>
+  <p>The course is ridden in three setups, in order of difficulty.</p>
+  <ul class="plain">
+    <li><b>Bolted e-bike.</b> The robot's pelvis is fixed to the frame and a motor drives the rear wheel. The rider sets a throttle and steers.</li>
+    <li><b>Free e-bike.</b> The robot sits on the saddle, held there only by its weight and friction, and grips the handlebar. A hand lets go if pulled harder than about 100 N.</li>
+    <li><b>Free pedaling.</b> No motor. The feet are clipped to the pedals, and the cranks drive the rear wheel through a chain and a freewheel, so the rider has to pedal to keep moving.</li>
+  </ul>
+  <h3 class="sub">Three riders</h3>
+  <p>We call each way of riding an arm. All three ride the same robot, bike and course and see the same state.</p>
+  <div class="arms">
+    <div class="arm"><span class="arm-n">Arm 1</span><h4>The model decides every step</h4>
+      <p>Claude Opus 5.5, at its highest reasoning effort, is given two tools. <code>observe</code> returns the full state; <code>step</code> sets joint targets and advances the simulation 50 ms. It cannot run code, keep notes, reset or see a past ride. The only thing we change is the clock: <b>frozen</b> (the simulation waits for the model), <b>three seconds per step</b> (the step runs anyway with the last targets), or <b>real time</b>.</p>
+      <dl><dt>Practice</dt><dd>None. Every ride is a first attempt.</dd><dt>Scored</dt><dd>Three rides per clock and setup.</dd></dl></div>
+    <div class="arm"><span class="arm-n">Arm 2</span><h4>The model writes a controller</h4>
+      <p>In a fresh session the same model writes a Python function, <code>control(state)</code>, that the simulation calls 20 times a second. It practices by running full rides under conditions it picks from the practice range, reading their logs and frames, and running its own analysis. It has no access to the simulator or its model files.</p>
+      <dl><dt>Practice</dt><dd>Up to 30 rides or 6 hours.</dd><dt>Scored</dt><dd>On the 28 test rides, in real time with 50 ms per call and no model present. Three sessions per setup.</dd></dl></div>
+    <div class="arm"><span class="arm-n">Arm 3</span><h4>A trained policy</h4>
+      <p>A neural network with two hidden layers of 256 units is trained with PPO. It sees the same state plus the course, and every training ride draws a shove, a backpack and a tyre grip from the same practice range Arm 2 may use.</p>
+      <dl><dt>Practice</dt><dd>12M decisions on the bolted e-bike, 50M on the free e-bike, 100M on free pedaling.</dd><dt>Scored</dt><dd>On the same 28 test rides. Three seeds per setup.</dd></dl></div>
+  </div>
+  <h3 class="sub">Practice range and test rides</h3>
+  <p>A ride can be made harder with a 0.1 s sideways shove on the torso, a backpack, or lower tyre grip. Arms 2 and 3 practice only inside a fixed range of these. They are then scored on 28 held-out rides they never see: 14 inside the practice range and 14 beyond it. The rider is not told a ride's conditions.</p>
+  {table(["", "Practice range", "Test rides inside it", "Test rides beyond it"], [[e(c) for c in r] for r in REC["tests"]], "Every shove is tested from both sides.")}
   <figure class="panel">
     <div class="vgrid three">
       {vid(V + "arm1-bolted-frozen-1.mp4", V + "arm1-bolted-frozen-1.jpg", "Arm 1 · model decides every step", None, "Finished in 14.25 s", True, "Claude Opus 5.5 sets joint targets 20 times a simulated second, with time frozen between moves. Bolted e-bike.")}
       {vid(V + "arm2-solid-free-pedal-1.mp4", V + "arm2-solid-free-pedal-1.jpg", "Arm 2 · controller the model wrote", None, "Finished in 14.3 s", True, "Python controller from session 1 on the plain test ride, running in real time with no model present. Free pedaling.")}
       {vid(V + "arm3-solid-bolted-s1.mp4", V + "arm3-solid-bolted-s1.jpg", "Arm 3 · trained policy", None, "Finished in 7.65 s", True, "PPO policy, seed 1, after 12M decisions, on the same plain test ride. Bolted e-bike.")}
     </div>
-    <figcaption><b>Figure 1.</b> One robot, one bicycle, one course, three riders. The handlebars turn freely, so the robot steers only with its arms and body. A ride ends at the finish, at a fall, or after 40 s. Every clip is a scored ride, re-simulated from its log.</figcaption>
+    <figcaption><b>Figure 1.</b> The three riders. Every clip is a scored ride, re-simulated from its log.</figcaption>
   </figure>
 </section>
 
@@ -225,7 +255,7 @@ def render(g):
 
 <section class="sec">
   <h2>Code that practices, and a trained policy</h2>
-  <p>In a fresh session the model writes <code>control(state)</code>, practices it on up to 30 full rides inside a fixed range of shoves, backpacks and tyre grips, and submits. The controller then rides 28 held-out rides in real time, 50 ms per call, with no model present. A PPO policy trains on the same practice range for 12M to 100M decisions and rides the same 28.</p>
+  <p>Claude's controllers and the trained policies ride the same 28 test rides. Inside the practice range the controllers finished {c_in['bolted']}, {c_in['free']} and {c_in['free-pedal']} of 42 on the three setups; beyond it, {c_out['bolted']}, {c_out['free']} and {c_out['free-pedal']}.</p>
   <figure class="panel">
     {score_figure(g)}
     <figcaption><b>Figure 4.</b> Test rides finished, of 42 per setup: three Claude Opus 5.5 sessions or three PPO seeds, 14 rides each. No control step ran late on any test ride.</figcaption>
