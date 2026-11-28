@@ -169,6 +169,9 @@ def head(title, desc):
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{e(title)}</title>
 <meta name="description" content="{e(desc)}">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
@@ -535,6 +538,7 @@ def downloads():
 if __name__ == "__main__":
     import page_index
     (HERE / "index.html").write_text(page_index.render(globals()))
+    import videos_page; (HERE / "videos.html").write_text(videos_page.render(globals()))
     (HERE / "full-record.html").write_text(full())
     downloads()
     print("built", HERE)

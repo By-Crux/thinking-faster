@@ -165,11 +165,6 @@
  ],
  "changes": [
   {
-   "date": "Before scored training",
-   "what": "The ladder's last rung was cut from three hinted seeds to one.",
-   "why": "A pilot of the hint failed its pass mark. Affects only the hinted free pedaling policy."
-  },
-  {
    "date": "After the freeze",
    "what": "gpt-6.2-astra sessions added to Arm 2 as a side check.",
    "why": "Launcher outside the frozen code; server, sandbox, limits and prompt frozen. One prompt line names the working folder, and file tools were provided under Claude's names and limits. Side check only, never pooled."

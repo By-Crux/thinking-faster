@@ -14,3 +14,7 @@ Project page: https://by-crux.github.io/thinking-faster/
 - [`paper/`](paper): the paper's source and a draft PDF.
 
 The page and the paper are drafts as of 28 November 2026.
+
+## Licences
+
+The code in `code/` is under the MIT License. The paper, data, pages and media are under CC BY 4.0. See [LICENSE.md](LICENSE.md).
