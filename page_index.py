@@ -592,7 +592,7 @@ def render(g):
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" crossorigin="anonymous">
-<link rel="stylesheet" href="paper.css?v=16">
+<link rel="stylesheet" href="paper.css?v=17">
 </head>
 <body>
 
@@ -782,11 +782,14 @@ def render(g):
   <figure class="panel scroll">{ride_grid("free")}<figcaption><b>Figure {next(F)}.</b> Free e-bike.</figcaption></figure>
   <figure class="panel scroll">{ride_grid("free-pedal")}<figcaption><b>Figure {next(F)}.</b> Free pedaling. None of the three PPO policies pedals.</figcaption></figure>
 </details>
-  <p><b>The clock is the first obstacle.</b> The same model, prompt and bike went from {frozen} of 9 rides finished to {dead} of 9 when the clock ran. In real time it never got an action in.</p>
-  <p><b>Removing the clock is not enough on its own.</b> With unlimited time per step the model rode both e-bikes but fell on every free pedaling ride. Writing a controller and practicing it fixed that: every controller pedals.</p>
-  <p><b>Code that practices holds up against a trained policy inside its range.</b> Claude's controllers finished {c_in['bolted']}, {c_in['free']} and {c_in['free-pedal']} of 42 test rides inside the practice range, against {p_in['bolted'][0]}, {p_in['free'][0]} and {p_in['free-pedal'][0]} for PPO, and no trained policy learned to pedal.</p>
-  <p><b>Both break beyond the range, in different places.</b> Claude's controllers fall to the hardest shoves. The policies fall on low grip.</p>
-  <p><b>Reasoning makes each attempt count.</b> Code as policy matched or beat PPO inside the practice range after {prac_rides[0]} to {prac_rides[1]} practice rides, about {prac_dec[0]:,} to {prac_dec[1]:,} decisions, where PPO trained on {min(BUDGETS)} to {max(BUDGETS)} million. Between rides the model read each one's log, failures included, and reasoned about it before the next.</p>
+  <h3 class="sub">Findings</h3>
+  <ul class="plain findings">
+    <li><b>The clock is the first obstacle.</b> The same model, prompt and bike went from {frozen} of 9 rides finished to {dead} of 9 when the clock ran. In real time it never got an action in.</li>
+    <li><b>Removing the clock is not enough on its own.</b> With unlimited time per step the model rode both e-bikes but fell on every free pedaling ride. Writing a controller and practicing it fixed that: every controller pedals.</li>
+    <li><b>Code that practices holds up against a trained policy inside its range.</b> Claude's controllers finished {c_in['bolted']}, {c_in['free']} and {c_in['free-pedal']} of 42 test rides inside the practice range, against {p_in['bolted'][0]}, {p_in['free'][0]} and {p_in['free-pedal'][0]} for PPO, and no trained policy learned to pedal.</li>
+    <li><b>Both break beyond the range, in different places.</b> Claude's controllers fall to the hardest shoves. The policies fall on low grip.</li>
+    <li><b>Reasoning makes each attempt count.</b> Code as policy matched or beat PPO inside the practice range after {prac_rides[0]} to {prac_rides[1]} practice rides, about {prac_dec[0]:,} to {prac_dec[1]:,} decisions, where PPO trained on {min(BUDGETS)} to {max(BUDGETS)} million. Between rides the model read each one's log, failures included, and reasoned about it before the next.</li>
+  </ul>
   <h3 class="sub">Limitations</h3>
   <ul class="plain">{"".join(f"<li>{e(x)}</li>" for x in REC["limitations"])}</ul>
   <p class="small muted">Five predictions were fixed, and the code frozen, before any scored run. How each one turned out, and every change made after the freeze, are in the <a href="full-record.html#predictions">full record</a>.</p>

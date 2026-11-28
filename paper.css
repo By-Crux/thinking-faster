@@ -102,6 +102,8 @@ details.more > :not(summary) { margin-left: 14px; margin-right: 14px; }
 
 .essay-note { margin: 18px 0 8px !important; padding: 14px 18px; background: #f4f3fe; border: 1px solid #e1defa; border-radius: 12px; font-size: 15px; }
 
+ul.findings li { margin: 10px 0; }
+
 /* figures */
 .panel { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 22px; margin: 22px 0; }
 .panel figcaption, .panel > figcaption { font-size: 14px; color: var(--muted); margin-top: 14px; line-height: 1.55; }
