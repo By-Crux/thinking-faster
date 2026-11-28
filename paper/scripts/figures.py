@@ -300,29 +300,29 @@ def fig_training():
             pts = [(x * 1e6, y) for x, y in TRAIN[rn] if x > 0]
             hint = rn.endswith("reference")
             ax.plot([x for x, _ in pts], [y for _, y in pts], color="#3a3a4a" if hint else cols[i], lw=1.2, ls=(0, (4, 2)) if hint else "-")
-        for sess in sorted((r for r in arm2 if r["setup"] == st and r["id"][-1].isdigit()), key=lambda r: r["id"]):
-            cum, xs, ys, fin = 0, [], [], []
-            for a in sess["practice"]:
-                cum += round(a["sim_time"] * 20)
-                fin.append(a["result"] == "finished")
-                xs.append(cum)
-                ys.append(100 * sum(fin[-5:]) / len(fin[-5:]))
-            ax.plot(xs, ys, color=CLAUDE, lw=1.0, alpha=0.8)
+        inside = lambda run: sum(x["finished"] for c in SCORES if c["run"] == run for x in c["rides"] if x["inside"])
+        for k, rn in enumerate(runs):  # each policy's test score at the end of its budget
+            ax.plot(min(TRAIN[rn][-1][0], 100) * 1e6, 100 * inside("arm3-" + rn) / 14, "o", ms=5, mfc=cols[k], mec="white", mew=0.8, zorder=4)
+        for sess in sorted((r for r in arm2 if r["setup"] == st), key=lambda r: r["id"]):
+            cum = sum(round(a["sim_time"] * 20) for a in sess["practice"])
+            col = {"fable": "#d9822b", "astra": "#2a9d8f"}.get(sess["id"].rsplit("-", 1)[1], CLAUDE)
+            ax.plot(cum, 100 * inside(sess["id"]) / 14, "o", ms=5, mfc=col, mec="white", mew=0.8, zorder=4)
         ax.set_xscale("log")
-        ax.set_xlim(1e2, 1.2e8)
+        ax.set_xlim(1e3, 1.2e8)
         ax.set_ylim(-4, 104)
         ax.set_yticks([0, 50, 100], ["0%", "50%", "100%"])
-        ax.set_xticks([1e2, 1e4, 1e6, 1e8], ["100", "10k", "1M", "100M"])
+        ax.set_xticks([1e3, 1e5, 1e7], ["1k", "100k", "10M"])
         ax.minorticks_off()
         ax.grid(axis="y", color=GRID, lw=0.5)
         ax.set_axisbelow(True)
         clean(ax)
         ax.tick_params(length=2.5)
         ax.set_title(SETUP_NAME[st], fontsize=8.5, fontweight="bold", pad=3)
-    h = [Line2D([], [], color=CLAUDE, lw=1.2, label="Code as policy: last 5 practice rides"),
-         Line2D([], [], color=cols[1], lw=1.2, label="PPO: last 5,000 training rides"),
-         Line2D([], [], color="#3a3a4a", lw=1.2, ls=(0, (4, 2)), label="PPO, hinted seed")]
-    fig.legend(handles=h, loc="upper center", ncol=3, frameon=False, bbox_to_anchor=(0.54, 1.0), handlelength=2.0, columnspacing=1.6)
+    h = [Line2D([], [], marker="o", ls="", ms=5, mfc=CLAUDE, mec="white", label="Code as policy: test score"),
+         Line2D([], [], marker="o", ls="", ms=5, mfc=cols[1], mec="white", label="PPO: test score"),
+         Line2D([], [], color=cols[1], lw=1.2, label="PPO training (last 5,000 rides)"),
+         Line2D([], [], color="#3a3a4a", lw=1.2, ls=(0, (4, 2)), label="hinted seed")]
+    fig.legend(handles=h, loc="upper center", ncol=4, frameon=False, bbox_to_anchor=(0.54, 1.0), handlelength=1.8, columnspacing=1.2, fontsize=7)
     axes[0].set_ylabel("Share of rides\nfinished")
     fig.text(0.54, 0.0, "Decisions ridden (log scale)", ha="center", va="bottom", fontsize=8)
     save(fig, "training.pdf")

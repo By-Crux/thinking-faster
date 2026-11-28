@@ -88,7 +88,7 @@ Figure~\ref{fig:training} shows how training went, and Table~\ref{tab:all-arm3} 
 \begin{figure}[t]
 \centering
 \includegraphics[width=\linewidth]{figures/training.pdf}
-\caption{Code as policy's practice against PPO's training, on one log axis of decisions ridden. Each Claude session (purple) is the share of its last five practice rides that finished; each PPO seed (grey) the share of its last 5{,}000 training rides. A session practiced on 19 to 30 rides, a few thousand decisions; a seed trained on 12 to 100 million. Claude picks each practice ride's conditions and PPO draws them at random from the same range, so neither share is a score. On the free e-bike two of three seeds stay near zero throughout.}
+\caption{How many decisions each method rode to get its controller, and how good the controller was, on a log scale. Each dot is a controller's score on the 14 test rides inside the practice range: a code-as-policy session (purple; Fable 5.2 orange, gpt-6.2-astra teal) placed at the decisions it practiced on, a few thousand over 19 to 30 rides; a PPO seed (grey) at the end of its budget of 12 to 100 million. The grey lines are PPO's training: the share of its last 5{,}000 training rides that finished, the hinted seed dashed. On the free e-bike two of three seeds stay near zero throughout.}
 \label{fig:training}
 \end{figure}
 
