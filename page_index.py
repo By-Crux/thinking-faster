@@ -395,7 +395,7 @@ def range_figure(scores):
     o.append(svg_text(162, ly + 2, "test ride inside it", 12, fill=MUTED))
     o.append(f'<circle cx="300" cy="{ly - 3}" r="6" fill="#b3402f"/>')
     o.append(svg_text(312, ly + 2, "test ride beyond it", 12, fill=MUTED))
-    o.append(svg_text(0, ly + 26, "×n: test rides at that value; every shove is tested from both sides, at 2 s or 5 s into the ride.", 12, fill=MUTED))
+    o.append(svg_text(0, ly + 26, "×n: test rides at that value. In practice a shove can come from either side at any time; every test shove is ridden from both sides, at 2 s or 5 s.", 12, fill=MUTED))
     o.append(svg_text(0, ly + 44, f"Not shown: one plain ride inside the range, and {n_comb} combined rides beyond it (200 N, 12 kg and grip 0.6 at once).", 12, fill=MUTED))
     o.append("</svg>")
     return "".join(o)
@@ -643,7 +643,6 @@ def render(g):
   <h3 class="sub">Practice range and test rides</h3>
   <p>A ride can be made harder with a 0.1 s sideways shove on the torso, a backpack, or lower tyre grip. Arms 2 and 3 practice only inside a fixed range of these. They are then scored on 28 held-out rides they never see: 14 inside the practice range and 14 beyond it. The rider is not told a ride's conditions.</p>
   <figure class="panel">{range_figure(g["SCORES"])}<figcaption><b>Figure {next(F)}.</b> The practice range for Arms 2 and 3, and the 28 held-out test rides on each axis. Each controller rides all 28 with no model present.</figcaption></figure>
-  {table(["", "Practice range", "Test rides inside it", "Test rides beyond it"], [[e(c) for c in r] for r in REC["tests"]], "Every shove is tested from both sides.")}
   <figure class="panel">
     <div class="vgrid three">
       {vid(V + "arm1-bolted-frozen-1.mp4", V + "arm1-bolted-frozen-1.jpg", "Arm 1 · model decides every step", None, "Finished in 14.25 s", True, "Claude Opus 5.5 sets joint targets 20 times a simulated second, with time frozen between moves. Bolted e-bike.")}
