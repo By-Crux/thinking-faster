@@ -164,7 +164,7 @@ def render(g):
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="paper.css?v=7">
+<link rel="stylesheet" href="paper.css?v=8">
 </head>
 <body>
 
@@ -175,7 +175,7 @@ def render(g):
     <h1>Thinking Faster</h1>
     <p class="hero-sub">The limits of frontier models in direct dynamics control, beyond latency.</p>
     <p class="hero-authors">Sam Padilla</p>
-    <p class="hero-affil">By Crux</p>
+    <p class="hero-affil"><a href="https://bycrux.com/research"><svg class="crux-mark" viewBox="0 0 160 160" aria-hidden="true"><path d="M57 0 439 574 80 1118H328L454 914Q506 830 546 753Q560 724 576 695Q590 724 604 753Q640 830 694 914L823 1118H1067L703 566L1084 0H837L687 238Q635 321 596 396Q582 423 568 449Q555 423 542 396Q506 321 454 238L302 0Z" transform="translate(28.9714 130) scale(0.089445 -0.089445)" fill="currentColor"/><circle cx="80" cy="80" r="17" fill="#e91e8c"/></svg>By Crux</a></p>
     <nav class="ctas">
       <span class="cta disabled" title="Coming soon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h6"/></svg>Paper <small>coming soon</small></span>
       <a class="cta" href="#results"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg>Results</a>

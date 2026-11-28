@@ -29,6 +29,10 @@ code { font-family: var(--mono); font-size: .88em; background: #efeff4; padding:
 .hero-sub { font-size: clamp(18px, 2.2vw, 22px); line-height: 1.4; max-width: 40em; margin: 0 auto 22px; color: #ececf2; }
 .hero-authors { margin: 0; font-size: 16px; font-weight: 500; }
 .hero-affil { margin: 2px 0 24px; font-size: 14px; color: #c9c9d4; }
+.hero-affil a { color: inherit; display: inline-flex; align-items: center; gap: 6px; }
+.hero-affil a:hover { color: #fff; text-decoration: none; }
+.crux-mark { width: 18px; height: 18px; opacity: .55; transition: opacity .15s; }
+.hero-affil a:hover .crux-mark { opacity: .9; }
 .ctas { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
 .cta svg { width: 16px; height: 16px; flex: none; }
 .cta { display: inline-flex; align-items: center; gap: 6px; padding: 9px 18px; border-radius: 999px; border: 1px solid rgba(255,255,255,.35); background: rgba(255,255,255,.12); backdrop-filter: blur(6px); color: #fff; font-size: 15px; font-weight: 500; }
