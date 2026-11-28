@@ -252,7 +252,6 @@ def index():
 <div class="tiles-text"><h1>Thinking Faster</h1><p>A simulated humanoid rides a bicycle through a slalom, controlled three ways: by a language model step by step, by code the model wrote, and by a trained policy.</p></div>
 </section>
 <section class="intro wrap">
-<span class="kicker">Sam Padilla · By Crux · experiment</span>
 <p class="lede">A language model may fail at motor control because it is too slow, or because it does not know the machine well enough. We test the two apart: in the first arm, the only thing we change for the model is the clock.</p>
 <div class="actions"><a class="btn primary" href="full-record.html">Read the full record</a><a class="btn" href="data/results.csv">Download results</a></div>
 </section>
