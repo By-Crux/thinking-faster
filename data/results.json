@@ -1,5 +1,5 @@
 {
- "as_of": "27 November 2026",
+ "as_of": "28 November 2026",
  "arm1": {
   "source": "runs/solid-arm1/<setup>-<clock>-<n>/summary.json on the Mini",
   "first_thought": "between 5.7 and 164 seconds",
@@ -122,6 +122,14 @@
    "inside_finished": 12,
    "outside_finished": 5,
    "plain_time_s": 7.6
+  },
+  {
+   "run": "arm3-solid-free-s3",
+   "rider": "ppo",
+   "setup": "free",
+   "inside_finished": 0,
+   "outside_finished": 0,
+   "plain_time_s": null
   },
   {
    "run": "solid-bolted-1",

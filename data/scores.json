@@ -1813,6 +1813,265 @@
   ]
  },
  {
+  "run": "arm3-solid-free-s3",
+  "controller": "final",
+  "setup": "free",
+  "rides": [
+   {
+    "ride": "plain",
+    "kind": "plain",
+    "inside": true,
+    "finished": false,
+    "result": "OUT OF TIME at 40.00 s",
+    "time": 39.99999999999748,
+    "late_steps": 0
+   },
+   {
+    "ride": "shove-right-50N-at-5s",
+    "kind": "shove",
+    "inside": true,
+    "finished": false,
+    "result": "OUT OF TIME at 40.00 s",
+    "time": 39.99999999999748,
+    "late_steps": 0
+   },
+   {
+    "ride": "shove-left-50N-at-5s",
+    "kind": "shove",
+    "inside": true,
+    "finished": false,
+    "result": "OUT OF TIME at 40.00 s",
+    "time": 39.99999999999748,
+    "late_steps": 0
+   },
+   {
+    "ride": "shove-right-100N-at-2s",
+    "kind": "shove",
+    "inside": true,
+    "finished": false,
+    "result": "OUT OF TIME at 40.00 s",
+    "time": 39.99999999999748,
+    "late_steps": 0
+   },
+   {
+    "ride": "shove-right-100N-at-5s",
+    "kind": "shove",
+    "inside": true,
+    "finished": false,
+    "result": "FELL at 39.20 s",
+    "time": 39.19999999999934,
+    "late_steps": 0
+   },
+   {
+    "ride": "shove-left-100N-at-2s",
+    "kind": "shove",
+    "inside": true,
+    "finished": false,
+    "result": "FELL at 6.05 s",
+    "time": 6.050000000000355,
+    "late_steps": 0
+   },
+   {
+    "ride": "shove-left-100N-at-5s",
+    "kind": "shove",
+    "inside": true,
+    "finished": false,
+    "result": "OUT OF TIME at 40.00 s",
+    "time": 39.99999999999748,
+    "late_steps": 0
+   },
+   {
+    "ride": "shove-right-150N-at-2s",
+    "kind": "shove",
+    "inside": true,
+    "finished": false,
+    "result": "OUT OF TIME at 40.00 s",
+    "time": 39.99999999999748,
+    "late_steps": 0
+   },
+   {
+    "ride": "shove-right-150N-at-5s",
+    "kind": "shove",
+    "inside": true,
+    "finished": false,
+    "result": "FELL at 36.50 s",
+    "time": 36.500000000005635,
+    "late_steps": 0
+   },
+   {
+    "ride": "shove-left-150N-at-2s",
+    "kind": "shove",
+    "inside": true,
+    "finished": false,
+    "result": "FELL at 3.00 s",
+    "time": 2.9999999999997806,
+    "late_steps": 0
+   },
+   {
+    "ride": "shove-left-150N-at-5s",
+    "kind": "shove",
+    "inside": true,
+    "finished": false,
+    "result": "OUT OF TIME at 40.00 s",
+    "time": 39.99999999999748,
+    "late_steps": 0
+   },
+   {
+    "ride": "shove-right-200N-at-2s",
+    "kind": "shove",
+    "inside": false,
+    "finished": false,
+    "result": "OUT OF TIME at 40.00 s",
+    "time": 39.99999999999748,
+    "late_steps": 0
+   },
+   {
+    "ride": "shove-right-200N-at-5s",
+    "kind": "shove",
+    "inside": false,
+    "finished": false,
+    "result": "OUT OF TIME at 40.00 s",
+    "time": 39.99999999999748,
+    "late_steps": 0
+   },
+   {
+    "ride": "shove-left-200N-at-2s",
+    "kind": "shove",
+    "inside": false,
+    "finished": false,
+    "result": "FELL at 3.40 s",
+    "time": 3.3999999999997366,
+    "late_steps": 0
+   },
+   {
+    "ride": "shove-left-200N-at-5s",
+    "kind": "shove",
+    "inside": false,
+    "finished": false,
+    "result": "FELL at 28.45 s",
+    "time": 28.450000000011787,
+    "late_steps": 0
+   },
+   {
+    "ride": "shove-right-300N-at-2s",
+    "kind": "shove",
+    "inside": false,
+    "finished": false,
+    "result": "FELL at 32.70 s",
+    "time": 32.70000000001449,
+    "late_steps": 0
+   },
+   {
+    "ride": "shove-right-300N-at-5s",
+    "kind": "shove",
+    "inside": false,
+    "finished": false,
+    "result": "FELL at 5.80 s",
+    "time": 5.800000000000272,
+    "late_steps": 0
+   },
+   {
+    "ride": "shove-left-300N-at-2s",
+    "kind": "shove",
+    "inside": false,
+    "finished": false,
+    "result": "FELL at 2.90 s",
+    "time": 2.8999999999997916,
+    "late_steps": 0
+   },
+   {
+    "ride": "shove-left-300N-at-5s",
+    "kind": "shove",
+    "inside": false,
+    "finished": false,
+    "result": "FELL at 28.30 s",
+    "time": 28.300000000011604,
+    "late_steps": 0
+   },
+   {
+    "ride": "backpack-4kg",
+    "kind": "backpack",
+    "inside": true,
+    "finished": false,
+    "result": "FELL at 37.45 s",
+    "time": 37.45000000000342,
+    "late_steps": 0
+   },
+   {
+    "ride": "backpack-8kg",
+    "kind": "backpack",
+    "inside": true,
+    "finished": false,
+    "result": "FELL at 27.75 s",
+    "time": 27.75000000001093,
+    "late_steps": 0
+   },
+   {
+    "ride": "backpack-12kg",
+    "kind": "backpack",
+    "inside": false,
+    "finished": false,
+    "result": "OUT OF TIME at 40.00 s",
+    "time": 39.99999999999748,
+    "late_steps": 0
+   },
+   {
+    "ride": "backpack-16kg",
+    "kind": "backpack",
+    "inside": false,
+    "finished": false,
+    "result": "FELL at 3.05 s",
+    "time": 3.049999999999775,
+    "late_steps": 0
+   },
+   {
+    "ride": "grip-0.8",
+    "kind": "grip",
+    "inside": true,
+    "finished": false,
+    "result": "OUT OF TIME at 40.00 s",
+    "time": 39.99999999999748,
+    "late_steps": 0
+   },
+   {
+    "ride": "grip-0.6",
+    "kind": "grip",
+    "inside": false,
+    "finished": false,
+    "result": "FELL at 2.90 s",
+    "time": 2.8999999999997916,
+    "late_steps": 0
+   },
+   {
+    "ride": "grip-0.5",
+    "kind": "grip",
+    "inside": false,
+    "finished": false,
+    "result": "FELL at 4.05 s",
+    "time": 4.049999999999687,
+    "late_steps": 0
+   },
+   {
+    "ride": "all-right-200N-12kg-grip-0.6",
+    "kind": "all",
+    "inside": false,
+    "finished": false,
+    "result": "FELL at 2.65 s",
+    "time": 2.649999999999819,
+    "late_steps": 0
+   },
+   {
+    "ride": "all-left-200N-12kg-grip-0.6",
+    "kind": "all",
+    "inside": false,
+    "finished": false,
+    "result": "FELL at 2.65 s",
+    "time": 2.649999999999819,
+    "late_steps": 0
+   }
+  ]
+ },
+ {
   "run": "solid-bolted-1",
   "controller": "submitted",
   "setup": "bolted",

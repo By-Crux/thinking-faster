@@ -1,5 +1,5 @@
 {
- "as_of": "27 November 2026",
+ "as_of": "28 November 2026",
  "arm1": {
   "source": "runs/solid-arm1/<setup>-<clock>-<n>/summary.json on the Mini",
   "first_thought": "between 5.7 and 164 seconds",
@@ -87,16 +87,11 @@
   "claude_controllers": "All three of Claude's controllers pass: 9.0 to 10.3 forward turns on the plain ride and none backward."
  },
  "arm3_training": {
-  "free": [
-   {
-    "run": "solid-free-s3",
-    "state": "training \u00b7 started 27 Nov"
-   }
-  ],
+  "free": [],
   "free-pedal": [
    {
     "run": "solid-free-pedal-s1-reference",
-    "state": "training with the pedaling hint \u00b7 8M of 100M"
+    "state": "training with the pedaling hint \u00b7 56M of 100M"
    }
   ]
  },
@@ -152,12 +147,12 @@
   {
    "text": "Inside the practice range, Claude's controller and the trained policy each finish at least 38 of 42 test rides.",
    "status": "partly failed; policy pending on free pedaling",
-   "detail": "Claude's controller: 42, 39 and 41 of 42, so it holds on all three setups. Trained policy: 42 of 42 on the bolted e-bike. On the free e-bike two of three policies have 0 and 12 of 14, so even 14 from the third leaves at most 26 of 42: it fails there. The free pedaling third policy (hinted) is training."
+   "detail": "Claude's controller: 42, 39 and 41 of 42, so it holds on all three setups. Trained policy: 42 of 42 on the bolted e-bike, but 12 of 42 on the free e-bike (seeds 0, 12, 0), so it fails there. The free pedaling third policy (hinted) is training."
   },
   {
    "text": "Outside the practice range, each finishes at most 33 of 42.",
-   "status": "held; policy pending on two setups",
-   "detail": "Claude's controller: 32, 13 and 22 of 42 (bolted holds by one ride). Trained policy: 29 of 42 on the bolted e-bike; 5 of 28 so far on the free e-bike; free pedaling's third policy is training."
+   "status": "held; policy pending on free pedaling",
+   "detail": "Claude's controller: 32, 13 and 22 of 42 (bolted holds by one ride). Trained policy: 29 of 42 on the bolted e-bike and 5 of 42 on the free e-bike. Free pedaling's third policy is training."
   },
   {
    "text": "Plain PPO does not learn to pedal, where Claude's controller does.",
@@ -189,13 +184,8 @@
  ],
  "open_items": [
   [
-   "Free e-bike, trained policy",
-   "Seeds 1 and 2 scored (0 and 12 of 14 inside); seed 3 training",
-   "Score seed 3 on the 28 test rides"
-  ],
-  [
    "Free pedaling, hinted seed",
-   "Training, 8M of 100M decisions",
+   "Training, 56M of 100M decisions; most training rides now finish",
    "Score, measure crank turns, apply the ladder's test"
   ],
   [
@@ -263,5 +253,5 @@
    "Arm 3 policies' test rides"
   ]
  ],
- "bibtex": "@misc{thinkingfaster2026,\n  title  = {Thinking Faster: the limits of frontier model dynamics controls},\n  author = {Padilla, Sam},\n  year   = {2026},\n  note   = {Draft. Results as of 27 November 2026}\n}"
+ "bibtex": "@misc{thinkingfaster2026,\n  title  = {Thinking Faster: the limits of frontier model dynamics controls},\n  author = {Padilla, Sam},\n  year   = {2026},\n  note   = {Draft. Results as of 28 November 2026}\n}"
 }
