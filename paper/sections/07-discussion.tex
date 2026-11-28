@@ -6,24 +6,55 @@ Figure~\ref{fig:scoreboard} puts every rider on every setup in one grid.
 \begin{figure}[t]
 \centering
 \includegraphics[width=\linewidth]{figures/scoreboard.pdf}
-\caption{Every rider on every setup. The plain ride is the one ride every rider rode: for direct control, its rides of the course, counted as finished on the first attempt or the one restart; for code as policy and PPO, the plain test ride. Direct control never rode the 28 test rides. Each cell gives the count; shading is the share finished. Side checks are single runs.}
+\caption{Every rider on every setup.
+  The plain ride is the one ride every rider rode: for direct control, its rides of the course, counted as finished on the first attempt or the one restart; for code as policy and PPO, the plain test ride.
+  Direct control never rode the 28 test rides.
+  Each cell gives the count; shading is the share finished.
+  Side checks are single runs.}
 \label{fig:scoreboard}
 \end{figure}
 
 \paragraph{The clock first, then the bike.}
-The clock is the first obstacle, and on two of three setups the only one. The same model, prompt and bike rode with time frozen and fell with the clock running. With time frozen it rode both e-bikes, five rides of six, more than we predicted. Free pedaling is where the second reason shows: with unlimited time per step and no practice, the model could not keep the bike up while driving it with its own legs through a freewheel. But the gap closed with very little experience. With practice through code, every pedaling controller the model wrote pedals the course. And Fable, in a single run, was pedaling on its first ride step by step; it fell from a balance mistake it then diagnosed itself, and finished on its restart. What the models lacked on free pedaling looks less like knowledge they cannot have and more like experience of this bike that a few rides supply.
+The clock is the first obstacle, and on two of three setups the only one.
+The same model, prompt and bike rode with time frozen and fell with the clock running.
+With time frozen it rode both e-bikes, five rides of six, more than we predicted.
+Free pedaling is where the second reason shows: with unlimited time per step and no practice, the model could not keep the bike up while driving it with its own legs through a freewheel.
+But the gap closed with very little experience.
+With practice through code, every pedaling controller the model wrote pedals the course.
+And Fable, in a single run, was pedaling on its first ride step by step; it fell from a balance mistake it then diagnosed itself, and finished on its restart.
+What the models lacked on free pedaling looks less like knowledge they cannot have and more like experience of this bike that a few rides supply.
 
 \paragraph{Why writing code works.}
-Writing a controller moves the model's thinking out of the control loop. In Arm 2 the model still does all the thinking, about an hour of it, but between rides; the loop itself runs the model's code 20 times a second, and no step ran late. Practice also becomes something the model can inspect: it reads each ride's log and frames and runs its own analysis before changing the code. RAX reports the same shift as more of an agent's decisions move into code \citep{huang2026rax}. Each attempt also counts for far more when a model reasons about it: code as policy matched or beat PPO inside the practice range after 19 to 30 practice rides, about 5{,}200 to 8{,}000 decisions, where PPO trained on 12 to 100 million. Because our first two arms hold the model fixed, the gain from the move is measured directly: on free pedaling, none of three rides step by step, against 41 of 42 test rides inside the practice range for the controllers.
+Writing a controller moves the model's thinking out of the control loop.
+In Arm 2 the model still does all the thinking, about an hour of it, but between rides; the loop itself runs the model's code 20 times a second, and no step ran late.
+Practice also becomes something the model can inspect: it reads each ride's log and frames and runs its own analysis before changing the code.
+RAX reports the same shift as more of an agent's decisions move into code \citep{huang2026rax}.
+Each attempt also counts for far more when a model reasons about it: code as policy matched or beat PPO inside the practice range after 19 to 30 practice rides, about 5{,}200 to 8{,}000 decisions, where PPO trained on 12 to 100 million.
+Because our first two arms hold the model fixed, the gain from the move is measured directly: on free pedaling, none of three rides step by step, against 41 of 42 test rides inside the practice range for the controllers.
 
 \paragraph{Code as policy against PPO.}
-Inside the practice range the model's controllers matched a trained policy on two setups and beat it on the third, from one session each of under an hour and a quarter. The policies' losses are of two kinds. On the free e-bike two of three seeds settled in a stable but useless behaviour, circling the second gate, and never left it; on free pedaling none found a pedal stroke, even with a reward pointing at one. Both are search problems for the learner, and a different reward, curriculum or budget might solve them; the model's sessions needed none of that tuning, which the policies got from the exploratory study. Beyond the practice range the two kinds of controller fail in different places, the model's on the hardest shoves and the policies' on low grip. A combination, such as a model-written controller with a learned correction, is an obvious next question that this study does not answer.
+Inside the practice range the model's controllers matched a trained policy on two setups and beat it on the third, from one session each of under an hour and a quarter.
+The policies' losses are of two kinds.
+On the free e-bike two of three seeds settled in a stable but useless behaviour, circling the second gate, and never left it; on free pedaling none found a pedal stroke, even with a reward pointing at one.
+Both are search problems for the learner, and a different reward, curriculum or budget might solve them; the model's sessions needed none of that tuning, which the policies got from the exploratory study.
+Beyond the practice range the two kinds of controller fail in different places, the model's on the hardest shoves and the policies' on low grip.
+A combination, such as a model-written controller with a learned correction, is an obvious next question that this study does not answer.
 
 \paragraph{Thinking less under the deadline.}
-One side check went the other way from what more thinking would suggest. Under the three-second deadline, Opus at low effort passed all three gates on the free e-bike before falling at 19.1 seconds, further than any of the nine deadline rides at its highest effort. It is a single ride, and we report it as a lead and not a finding: under a deadline, a model that thinks less per step may ride better than one that thinks more.
+One side check went the other way from what more thinking would suggest.
+Under the three-second deadline, Opus at low effort passed all three gates on the free e-bike before falling at 19.1 seconds, further than any of the nine deadline rides at its highest effort.
+It is a single ride, and we report it as a lead and not a finding: under a deadline, a model that thinks less per step may ride better than one that thinks more.
 
 \paragraph{What the miss on prediction 1 means.}
-We predicted that, with time frozen, the model would fall on both free setups. It finished two of three free e-bike rides, and its third came off after two gates and passed all three on its restart. We underestimated what the model could do once the clock was removed. The miss strengthens the main result rather than weakening it.
+We predicted that, with time frozen, the model would fall on both free setups.
+It finished two of three free e-bike rides, and its third came off after two gates and passed all three on its restart.
+We underestimated what the model could do once the clock was removed.
+The miss strengthens the main result rather than weakening it.
 
 \paragraph{The grounding view.}
-\citet{weng2026steerable} argues that faster inference does not supply dynamics grounding. Free pedaling agrees: unlimited time per step was not enough there. But under the essay's own restriction, unlimited reasoning and code and no simulator, practice on real rides was enough for the model to write controllers that match a trained policy inside their range. The essay names gpt-6.2-astra as lacking dynamics grounding. In single runs, Astra with time frozen rode both e-bikes, and its controllers finished 41 of 42 test rides inside the practice range. That does not settle the question for the essay's tasks, which are different from ours, but on this one the grounding a model lacks was supplied by a few dozen rides of its own.
+\citet{weng2026steerable} argues that faster inference does not supply dynamics grounding.
+Free pedaling agrees: unlimited time per step was not enough there.
+But under the essay's own restriction, unlimited reasoning and code and no simulator, practice on real rides was enough for the model to write controllers that match a trained policy inside their range.
+The essay names gpt-6.2-astra as lacking dynamics grounding.
+In single runs, Astra with time frozen rode both e-bikes, and its controllers finished 41 of 42 test rides inside the practice range.
+That does not settle the question for the essay's tasks, which are different from ours, but on this one the grounding a model lacks was supplied by a few dozen rides of its own.

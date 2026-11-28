@@ -1,7 +1,8 @@
 \section{Three riders}
 \label{sec:riders}
 
-We call each way of riding an arm. Table~\ref{tab:arms} summarises them.
+We call each way of riding an arm.
+Table~\ref{tab:arms} summarises them.
 
 \begin{table}[t]
 \centering
@@ -22,37 +23,66 @@ Arm & Who rides & Practice & Scored by \\
 \subsection{Arm 1, direct control: the model decides every step}
 \label{sec:arm1}
 
-The model is given a description of the robot, the bike, the course and the sign conventions, and two tools. \texttt{observe} returns the full state. \texttt{step} sets new targets for any joints the model names, advances the simulation by 50 milliseconds and returns the new state. The model has no other tool: it cannot run code, keep notes, reset the simulation or see a previous ride. Every ride is a first attempt.
+The model is given a description of the robot, the bike, the course and the sign conventions, and two tools.
+\texttt{observe} returns the full state.
+\texttt{step} sets new targets for any joints the model names, advances the simulation by 50 milliseconds and returns the new state.
+The model has no other tool: it cannot run code, keep notes, reset the simulation or see a previous ride.
+Every ride is a first attempt.
 
 The one thing we vary is the clock.
 \begin{itemize}
-  \item \textbf{Frozen.} The simulation is paused between calls. The model may think as long as it likes before each step.
+  \item \textbf{Frozen.} The simulation is paused between calls.
+    The model may think as long as it likes before each step.
   \item \textbf{Three seconds per step.} If the model has not called \texttt{step} within three seconds, the step runs anyway with the targets it last set.
   \item \textbf{Real time.} The simulation advances 50 milliseconds every 50 milliseconds, whether or not the model has acted.
 \end{itemize}
-The prompt, the model and the bike are otherwise the same. In frozen time, a ride that falls is restarted once in the same session, so the model's second ride can use what it saw in the first. The restart is a secondary measure and never replaces the first ride.
+The prompt, the model and the bike are otherwise the same.
+In frozen time, a ride that falls is restarted once in the same session, so the model's second ride can use what it saw in the first.
+The restart is a secondary measure and never replaces the first ride.
 
-The scored rider is Claude Opus 5.5 at its highest reasoning effort. Each cell of three setups by three clocks has three rides.
+The scored rider is Claude Opus 5.5 at its highest reasoning effort.
+Each cell of three setups by three clocks has three rides.
 
 \subsection{Arm 2, code as policy: the model writes a controller}
 \label{sec:arm2}
 
-In a fresh session, the model is asked to write a Python function, \texttt{control(state)}, that the simulation calls 20 times a second and that returns joint targets. The model can run its controller for a full ride under conditions it chooses from the practice range, read the ride's log and still frames from it, run its own analysis scripts, and edit its files. A session ends when the model submits its controller, after 30 practice rides, or after 6 hours. If the practice rides run out first, the code that the last ride ran is taken as the answer.
+In a fresh session, the model is asked to write a Python function, \texttt{control(state)}, that the simulation calls 20 times a second and that returns joint targets.
+The model can run its controller for a full ride under conditions it chooses from the practice range, read the ride's log and still frames from it, run its own analysis scripts, and edit its files.
+A session ends when the model submits its controller, after 30 practice rides, or after 6 hours.
+If the practice rides run out first, the code that the last ride ran is taken as the answer.
 
-The controller runs in real time. Each call has 50 milliseconds, and for every 50 milliseconds it runs over, a step passes with the previous targets. It runs in a sandbox with no network and no access to the simulator or its model files, and the prompt forbids simulators, model predictive control and hand-written rollouts of the bike's dynamics. Practice has to be real rides.
+The controller runs in real time.
+Each call has 50 milliseconds, and for every 50 milliseconds it runs over, a step passes with the previous targets.
+It runs in a sandbox with no network and no access to the simulator or its model files, and the prompt forbids simulators, model predictive control and hand-written rollouts of the bike's dynamics.
+Practice has to be real rides.
 
-After the session, the controller rides the 28 held-out rides with no model present. The scored writer is Claude Opus 5.5 at its highest effort, with three sessions per setup.
+After the session, the controller rides the 28 held-out rides with no model present.
+The scored writer is Claude Opus 5.5 at its highest effort, with three sessions per setup.
 
 \subsection{Arm 3, PPO: a trained policy}
 \label{sec:arm3}
 
-A feedforward network with two hidden layers of 256 units is trained with proximal policy optimisation (PPO) \citep{schulman2017proximal}, using Stable-Baselines3 \citep{raffin2021stable}. It sees the same state as the other riders, plus the course, and outputs an offset from the riding pose for each joint and a throttle. Training runs 64 rides at once and updates on 8{,}192 decisions at a time. Every training ride draws a shove, a backpack and a tyre grip uniformly from the practice range, with the shove landing between 0.5 and 13 seconds into the ride, so the policy practices on the same range Arm 2 may practice on. The reward pays for progress toward the next gate, for passing gates and the finish, and against falling, touching a post, letting go of the bike and jerky actions.
+A feedforward network with two hidden layers of 256 units is trained with proximal policy optimisation (PPO) \citep{schulman2017proximal}, using Stable-Baselines3 \citep{raffin2021stable}.
+It sees the same state as the other riders, plus the course, and outputs an offset from the riding pose for each joint and a throttle.
+Training runs 64 rides at once and updates on 8{,}192 decisions at a time.
+Every training ride draws a shove, a backpack and a tyre grip uniformly from the practice range, with the shove landing between 0.5 and 13 seconds into the ride, so the policy practices on the same range Arm 2 may practice on.
+The reward pays for progress toward the next gate, for passing gates and the finish, and against falling, touching a post, letting go of the bike and jerky actions.
 
-Training runs for 12 million decisions on the bolted e-bike, 50 million on the free e-bike and 100 million on free pedaling, with three seeds per setup. The final policy of each run is scored on the 28 held-out rides.
+Training runs for 12 million decisions on the bolted e-bike, 50 million on the free e-bike and 100 million on free pedaling, with three seeds per setup.
+The final policy of each run is scored on the 28 held-out rides.
 
 \paragraph{The pedaling ladder.}
-On free pedaling the policy has to move its own legs. In our first study, plain training never produced a pedal stroke, so we fixed a ladder in advance. Two seeds train plainly. A seed has learned to pedal if its final policy finishes the plain ride and turns the cranks in full circles on it: forward turns minus backward turns must be at least half of forward plus backward. If either seed has, a third plain seed follows. If both fail, that failure is reported, and one further seed is trained with a small extra reward for leg targets that follow a pedal stroke we solved by hand. A policy trained with that hint was given something the model in Arm 2 had to work out for itself, and we say so wherever its result appears.
+On free pedaling the policy has to move its own legs.
+In our first study, plain training never produced a pedal stroke, so we fixed a ladder in advance.
+Two seeds train plainly.
+A seed has learned to pedal if its final policy finishes the plain ride and turns the cranks in full circles on it: forward turns minus backward turns must be at least half of forward plus backward.
+If either seed has, a third plain seed follows.
+If both fail, that failure is reported, and one further seed is trained with a small extra reward for leg targets that follow a pedal stroke we solved by hand.
+A policy trained with that hint was given something the model in Arm 2 had to work out for itself, and we say so wherever its result appears.
 
 \subsection{Side checks}
 
-Alongside the scored runs we ran single runs with other riders and settings. In Arm 1: Claude Fable 5.2 with time frozen, with the same one restart after a fall; OpenAI's gpt-6.2-astra with time frozen, through its own command-line tool and without the restart, and at low effort in its fast mode under the deadline; Opus at low effort under the deadline; and Opus in frozen time told that a 150\N{} or 300\N{} shove was coming. In Arm 2: one Fable session and one Astra session per setup. They are reported separately and never pooled with the scored runs.
+Alongside the scored runs we ran single runs with other riders and settings.
+In Arm 1: Claude Fable 5.2 with time frozen, with the same one restart after a fall; OpenAI's gpt-6.2-astra with time frozen, through its own command-line tool and without the restart, and at low effort in its fast mode under the deadline; Opus at low effort under the deadline; and Opus in frozen time told that a 150\N{} or 300\N{} shove was coming.
+In Arm 2: one Fable session and one Astra session per setup.
+They are reported separately and never pooled with the scored runs.

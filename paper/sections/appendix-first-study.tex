@@ -11,13 +11,24 @@
 \section{The first, exploratory study}
 \label{app:first}
 
-The first study ran from 24 October to 5 November 2026. It used four setups: the bolted e-bike, the free e-bike, bolted pedaling and free pedaling. In bolted pedaling the robot's pelvis is fixed to the frame, its hands hold the grips and its feet are clipped to the pedals. It had the same three arms, with one to four rides per Arm 1 cell and one session or policy per setup for Arms 2 and 3. Arm 1 ran with time frozen, with a three-second deadline and in real time. Arm 2 had one session per setup, scored on 51 held-out rides. Arm 3 scored one final PPO policy per setup: bolted e-bike for 12 million decisions, free e-bike for 50 million and free pedaling for 100 million, and none for bolted pedaling. Its free pedaling policy was handed a pedal stroke to play ahead of the crank, which the confirmatory policies are not.
+The first study ran from 24 October to 5 November 2026.
+It used four setups: the bolted e-bike, the free e-bike, bolted pedaling and free pedaling.
+In bolted pedaling the robot's pelvis is fixed to the frame, its hands hold the grips and its feet are clipped to the pedals.
+It had the same three arms, with one to four rides per Arm 1 cell and one session or policy per setup for Arms 2 and 3.
+Arm 1 ran with time frozen, with a three-second deadline and in real time.
+Arm 2 had one session per setup, scored on 51 held-out rides.
+Arm 3 scored one final PPO policy per setup: bolted e-bike for 12 million decisions, free e-bike for 50 million and free pedaling for 100 million, and none for bolted pedaling.
+Its free pedaling policy was handed a pedal stroke to play ahead of the crank, which the confirmatory policies are not.
 
 \paragraph{The pass-through bike.}
-In this study the simulator had no contact between the robot and the bike's frame, fork, motor, cranks or wheels, and none between the robot's own parts, so a limb could pass through them. On the free setups, contact boxes for the saddle and the pedals held the robot up.
+In this study the simulator had no contact between the robot and the bike's frame, fork, motor, cranks or wheels, and none between the robot's own parts, so a limb could pass through them.
+On the free setups, contact boxes for the saddle and the pedals held the robot up.
 
 \paragraph{The check.}
-On 22 November 2026 a check of 74 rides of the first study measured how far the robot's parts sat inside the bike. Arm 3's trained policies finished rides with a knee 8\,cm into the motor, a hip 3\,cm into the frame and a wrist 3.5\,cm into the fork. Arms 1 and 2 mostly stayed clear. Table~\ref{tab:solid} gives the deepest new overlap in the plain ride of each final policy and of each Arm 2 final controller, ridden again, and the same ride on a solid bike.
+On 22 November 2026 a check of 74 rides of the first study measured how far the robot's parts sat inside the bike.
+Arm 3's trained policies finished rides with a knee 8\,cm into the motor, a hip 3\,cm into the frame and a wrist 3.5\,cm into the fork.
+Arms 1 and 2 mostly stayed clear.
+Table~\ref{tab:solid} gives the deepest new overlap in the plain ride of each final policy and of each Arm 2 final controller, ridden again, and the same ride on a solid bike.
 
 \begin{table}[t]
 \centering
@@ -34,11 +45,34 @@ Arm 2, free e-bike & 0.1\,cm & Finished, 12.60\s{} & Finished, 12.60\s{} \\
 Arm 2, free pedaling & 0.0\,cm & Finished, 14.70\s{} & Finished, 14.70\s{} \\
 \bottomrule
 \end{tabular}
-\caption{The first study's final controllers, ridden again on the plain test ride on the pass-through bike and on a solid bike. The overlap is the deepest new overlap in the pass-through ride.}
+\caption{The first study's final controllers, ridden again on the plain test ride on the pass-through bike and on a solid bike.
+  The overlap is the deepest new overlap in the pass-through ride.}
 \label{tab:solid}
 \end{table}
 
-The three Arm 2 controllers rode identically on both bikes. The free pedaling policy could not ride the solid bike. The other two policies finished it, in 7.65 and 7.85 seconds. So the check does not show that every policy depended on passing through the bike. It shows that the bike was not solid, that the trained policies went through it by centimetres where the other arms mostly did not, and that one policy could not ride when it was solid. That made the comparison between the arms uneven, and we made the bike solid. Later, we made the robot's own parts solid as well. The check itself ran on the night of 22 to 23 November 2026 with \path{scripts/overlap_check.py}. It replayed each ride from its logged trajectory and recorded the deepest point at which the robot's collision shapes went into the bike's frame, fork, motor or wheels, and where and when. It covered 74 rides: all 39 of the first study's Arm 1 rides, and five of the 28 test rides for each of its seven final Arm 2 and Arm 3 controllers. The rule, fixed before the check, was that more than 2\,cm in a finished Arm 2 or Arm 3 ride meant the bike had to be made solid. In finished rides, Claude's controllers went at most 0.1\,cm into the bike. The trained policies went 8.1\,cm on the bolted e-bike (a knee into the motor), 3.0\,cm on the free e-bike (a hip into the frame) and 3.5\,cm on free pedaling (a wrist into the fork), the same to the millimetre across test rides and at the same moment, so it was part of how they had learned to ride. Arm 1 went up to 3.4\,cm on the free e-bike, a wrist into the fork in 3 of its 10 finished rides, and not at all on the bolted e-bike. The trained policies met the rule on all three setups, and the bike was made solid. A follow-up check of the robot against itself found 6.5 and 4.1\,cm of one limb passing through another in finished rides of the first study's trained policies, against 0 to 1.8\,cm for Arms 1 and 2, and the robot was made solid against itself too. The collision shapes are slightly larger than the drawn robot, which accounts for about a centimetre of any of these figures but not for eight. The check's raw output was not kept; the figures here are from the record of the session that ran it, and rerunning the script on the first study's ride folders, which are kept, reproduces it. The wrist figure for free pedaling is 3.5\,cm in the check and 3.6\,cm in the later replay in Table~\ref{tab:solid}.
+The three Arm 2 controllers rode identically on both bikes.
+The free pedaling policy could not ride the solid bike.
+The other two policies finished it, in 7.65 and 7.85 seconds.
+So the check does not show that every policy depended on passing through the bike.
+It shows that the bike was not solid, that the trained policies went through it by centimetres where the other arms mostly did not, and that one policy could not ride when it was solid.
+That made the comparison between the arms uneven, and we made the bike solid.
+Later, we made the robot's own parts solid as well.
+The check itself ran on the night of 22 to 23 November 2026 with \path{scripts/overlap_check.py}.
+It replayed each ride from its logged trajectory and recorded the deepest point at which the robot's collision shapes went into the bike's frame, fork, motor or wheels, and where and when.
+It covered 74 rides: all 39 of the first study's Arm 1 rides, and five of the 28 test rides for each of its seven final Arm 2 and Arm 3 controllers.
+The rule, fixed before the check, was that more than 2\,cm in a finished Arm 2 or Arm 3 ride meant the bike had to be made solid.
+In finished rides, Claude's controllers went at most 0.1\,cm into the bike.
+The trained policies went 8.1\,cm on the bolted e-bike (a knee into the motor), 3.0\,cm on the free e-bike (a hip into the frame) and 3.5\,cm on free pedaling (a wrist into the fork), the same to the millimetre across test rides and at the same moment, so it was part of how they had learned to ride.
+Arm 1 went up to 3.4\,cm on the free e-bike, a wrist into the fork in 3 of its 10 finished rides, and not at all on the bolted e-bike.
+The trained policies met the rule on all three setups, and the bike was made solid.
+A follow-up check of the robot against itself found 6.5 and 4.1\,cm of one limb passing through another in finished rides of the first study's trained policies, against 0 to 1.8\,cm for Arms 1 and 2, and the robot was made solid against itself too.
+The collision shapes are slightly larger than the drawn robot, which accounts for about a centimetre of any of these figures but not for eight.
+The check's raw output was not kept; the figures here are from the record of the session that ran it, and rerunning the script on the first study's ride folders, which are kept, reproduces it.
+The wrist figure for free pedaling is 3.5\,cm in the check and 3.6\,cm in the later replay in Table~\ref{tab:solid}.
 
 \paragraph{What was rerun.}
-Arm 1 was rerun on the solid bike. Arms 2 and 3 were not rerun as such: their confirmatory sessions and trainings all started after the bike was solid and the code was frozen. All of these have three setups and three runs per cell, and the first study's results are not used. The rerun also changed Arm 3's pedaling (the policy moves its own legs and has its own seeds) and added a restart after a fall and a shove notice to Arm 1, and side checks with other models. The confirmatory study has three setups, and bolted pedaling is not one of them.
+Arm 1 was rerun on the solid bike.
+Arms 2 and 3 were not rerun as such: their confirmatory sessions and trainings all started after the bike was solid and the code was frozen.
+All of these have three setups and three runs per cell, and the first study's results are not used.
+The rerun also changed Arm 3's pedaling (the policy moves its own legs and has its own seeds) and added a restart after a fall and a shove notice to Arm 1, and side checks with other models.
+The confirmatory study has three setups, and bolted pedaling is not one of them.

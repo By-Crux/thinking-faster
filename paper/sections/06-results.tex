@@ -6,7 +6,10 @@ Every ride, session and policy is listed in Appendix~\ref{app:all}, generated fr
 \subsection{The clock decides}
 \label{sec:res-clock}
 
-Table~\ref{tab:arm1} gives the nine cells of Arm 1. With time frozen, Opus finished five of nine first-attempt rides. With three seconds per step it finished none of nine, and in real time none of nine. The prompt, the model and the bike are the same in all three rows.
+Table~\ref{tab:arm1} gives the nine cells of Arm 1.
+With time frozen, Opus finished five of nine first-attempt rides.
+With three seconds per step it finished none of nine, and in real time none of nine.
+The prompt, the model and the bike are the same in all three rows.
 
 \begin{table}[t]
 \centering
@@ -23,50 +26,81 @@ Real time & 0 of 3 & 0 of 3 & 0 of 3 & 0 of 9 \\
 \label{tab:arm1}
 \end{table}
 
-In real time the model never got an action in. In all nine rides it made one call, to observe, and no step. It thought for 5.7 to 283 seconds before that call; the call started the clock, and the bike fell on its own 2.2 to 2.55 seconds later, depending on the setup, while the model was still thinking. The three rides in each setup are identical for that reason.
+In real time the model never got an action in.
+In all nine rides it made one call, to observe, and no step.
+It thought for 5.7 to 283 seconds before that call; the call started the clock, and the bike fell on its own 2.2 to 2.55 seconds later, depending on the setup, while the model was still thinking.
+The three rides in each setup are identical for that reason.
 
 \begin{figure}[t]
 \centering
 \includegraphics[width=\linewidth]{figures/strip-clock.pdf}
-\caption{The same model, prompt and bike on the bolted e-bike, with time frozen (top) and in real time (bottom), at the ride times shown. In real time the bike falls at 2.55\s{} with no action taken; with time frozen the model rides on and finishes at 14.25\s{}. Frames from the re-simulated ride videos; the videos are on the project page.}
+\caption{The same model, prompt and bike on the bolted e-bike, with time frozen (top) and in real time (bottom), at the ride times shown.
+  In real time the bike falls at 2.55\s{} with no action taken; with time frozen the model rides on and finishes at 14.25\s{}.
+  Frames from the re-simulated ride videos; the videos are on the project page.}
 \label{fig:strip-clock}
 \end{figure}
 
-Figure~\ref{fig:strip-clock} shows one ride of each. Under the deadline the model rides a little and then falls. The best of the nine rides passed one gate, and the rides ended between 2.15 and 7.55 seconds.
+Figure~\ref{fig:strip-clock} shows one ride of each.
+Under the deadline the model rides a little and then falls.
+The best of the nine rides passed one gate, and the rides ended between 2.15 and 7.55 seconds.
 
-With time frozen, the five rides that finished took 14.25 to 16.55 seconds. The one free e-bike ride that did not finish came off the bike at 10.95 seconds after two gates; on its restart, the same session passed all three gates and then hit a post at 13.2 seconds.
+With time frozen, the five rides that finished took 14.25 to 16.55 seconds.
+The one free e-bike ride that did not finish came off the bike at 10.95 seconds after two gates; on its restart, the same session passed all three gates and then hit a post at 13.2 seconds.
 
-Prediction 2 held in all six cells. Prediction 1 failed in part: the bolted e-bike and free pedaling went as predicted, but on the free e-bike the model finished two of three rides where we predicted at most one. The miss runs in the direction of the thesis. With the clock removed, the model rode a setup we expected it to fall on.
+Prediction 2 held in all six cells.
+Prediction 1 failed in part: the bolted e-bike and free pedaling went as predicted, but on the free e-bike the model finished two of three rides where we predicted at most one.
+The miss runs in the direction of the thesis.
+With the clock removed, the model rode a setup we expected it to fall on.
 
 \subsection{Where grounding still bites}
 \label{sec:res-grounding}
 
-Free pedaling is the exception. With unlimited time per step, Opus fell or came off the bike within 4.5 seconds in all three rides and passed at most one gate. Each restart lasted longer than its first ride, 6.35 to 7.8 seconds, and passed one gate, and none finished. Removing the clock was not enough here. One side check went further, and it is the next section.
+Free pedaling is the exception.
+With unlimited time per step, Opus fell or came off the bike within 4.5 seconds in all three rides and passed at most one gate.
+Each restart lasted longer than its first ride, 6.35 to 7.8 seconds, and passed one gate, and none finished.
+Removing the clock was not enough here.
+One side check went further, and it is the next section.
 
 \subsection{One model pedals the course, step by step}
 \label{sec:res-fable}
 
-One side check went further. Claude Fable 5.2, with time frozen, is the only model that finished free pedaling while deciding every step. On its first ride it was already pedaling, 4.4 crank turns forward and 0.2 back, and it passed two gates before falling at 9.6 seconds. Between the fall and the restart it worked out the cause from the last state it saw. In its reasoning, as recorded in the transcript:
+One side check went further.
+Claude Fable 5.2, with time frozen, is the only model that finished free pedaling while deciding every step.
+On its first ride it was already pedaling, 4.4 crank turns forward and 0.2 back, and it passed two gates before falling at 9.6 seconds.
+Between the fall and the restart it worked out the cause from the last state it saw.
+In its reasoning, as recorded in the transcript:
 \begin{quote}\small
-I'm reasoning about what actually caused the fall: the waist roll target moved from -0.12 to -0.16 in a single step, which pushed the torso left against the left arm. That loaded the grip past its limit, and the sudden torso jolt then twisted the left foot. So I'm going to keep the waist fixed and avoid any conflict between torso and arm targets.
+I'm reasoning about what actually caused the fall: the waist roll target moved from -0.12 to -0.16 in a single step, which pushed the torso left against the left arm.
+That loaded the grip past its limit, and the sudden torso jolt then twisted the left foot.
+So I'm going to keep the waist fixed and avoid any conflict between torso and arm targets.
 \end{quote}
 and then, starting the restart:
 \begin{quote}\small
-I fell at 9.6 s on the first try after leaning the torso with the waist, and the simulator has given one restart. I'm re-riding now, repeating the gate 1 and 2 commands and finishing without touching the waist.
+I fell at 9.6 s on the first try after leaning the torso with the waist, and the simulator has given one restart.
+I'm re-riding now, repeating the gate 1 and 2 commands and finishing without touching the waist.
 \end{quote}
 \begin{figure}[t]
 \centering
 \includegraphics[width=\linewidth]{figures/strip-fable.pdf}
-\caption{Claude Fable 5.2 on free pedaling with time frozen: its first ride (top) and its restart in the same session (bottom), at the same ride times. The two match until the restart's replay of the first ride ends at 6.1\s{}. The first ride then starts to lean its torso with its waist (7.45\s{}), makes the one-step change it later blamed (8.35\s{}) and falls at 9.6\s{}; the restart holds its waist still and finishes at 15.55\s{}. The videos are on the project page.}
+\caption{Claude Fable 5.2 on free pedaling with time frozen: its first ride (top) and its restart in the same session (bottom), at the same ride times.
+  The two match until the restart's replay of the first ride ends at 6.1\s{}.
+  The first ride then starts to lean its torso with its waist (7.45\s{}), makes the one-step change it later blamed (8.35\s{}) and falls at 9.6\s{}; the restart holds its waist still and finishes at 15.55\s{}.
+  The videos are on the project page.}
 \label{fig:strip-fable}
 \end{figure}
 
-Because the simulation is deterministic, it replayed its first ride's commands exactly for 122 steps, 6.1 seconds, which is before its first ride had moved the waist at all (7.45 seconds). From there it held its waist targets constant to the finish, where on the first ride waist roll had ranged from $-0.30$ to $+0.05$. It finished in 15.55 seconds, pedaling 8.1 turns forward and none back. The restart was therefore not an independent second try: it began by reproducing the first ride, and changed what came after. It is a single run, and Opus's three restarts on the same setup each fell within 8 seconds.
+Because the simulation is deterministic, it replayed its first ride's commands exactly for 122 steps, 6.1 seconds, which is before its first ride had moved the waist at all (7.45 seconds).
+From there it held its waist targets constant to the finish, where on the first ride waist roll had ranged from $-0.30$ to $+0.05$.
+It finished in 15.55 seconds, pedaling 8.1 turns forward and none back.
+The restart was therefore not an independent second try: it began by reproducing the first ride, and changed what came after.
+It is a single run, and Opus's three restarts on the same setup each fell within 8 seconds.
 
 \subsection{Code as policy}
 \label{sec:res-arm2}
 
-All nine Opus sessions produced a controller. Six submitted one and three used all 30 practice rides without submitting, so the code their last ride ran was scored. Sessions took 41 to 75 minutes of the six hours allowed.
+All nine Opus sessions produced a controller.
+Six submitted one and three used all 30 practice rides without submitting, so the code their last ride ran was scored.
+Sessions took 41 to 75 minutes of the six hours allowed.
 
 \begin{table}[t]
 \centering
@@ -82,17 +116,25 @@ Free e-bike & 39 (12, 14, 13) & 12 (0, 12, 0) & 13 (5, 4, 4) & 5 (0, 5, 0) \\
 Free pedaling & 41 (13, 14, 14) & 41 (14, 13, 14)$^\ast$ & 22 (4, 8, 10) & 21 (8, 2, 11)$^\ast$ \\
 \bottomrule
 \end{tabular}
-\caption{Test rides finished, of 42 per setup: three sessions or three seeds, 14 rides each. Per-session and per-seed counts are in brackets. $^\ast$No free pedaling policy pedals in full circles; the third was trained with a pedaling hint.}
+\caption{Test rides finished, of 42 per setup: three sessions or three seeds, 14 rides each.
+  Per-session and per-seed counts are in brackets. $^\ast$No free pedaling policy pedals in full circles; the third was trained with a pedaling hint.}
 \label{tab:scores}
 \end{table}
 
-Table~\ref{tab:scores} gives the test scores. Inside the practice range the controllers finished 42, 39 and 41 of 42 rides on the three setups. Every controller finished the plain ride, and no control step ran late in any of the test rides. On free pedaling, where the same model riding step by step finished none of three rides, all three of its controllers pedal the course: on the plain ride they turned the cranks 9.8, 10.3 and 9.0 times forward and never backward, and across all 28 test rides their net forward share never fell below 0.68.
+Table~\ref{tab:scores} gives the test scores.
+Inside the practice range the controllers finished 42, 39 and 41 of 42 rides on the three setups.
+Every controller finished the plain ride, and no control step ran late in any of the test rides.
+On free pedaling, where the same model riding step by step finished none of three rides, all three of its controllers pedal the course: on the plain ride they turned the cranks 9.8, 10.3 and 9.0 times forward and never backward, and across all 28 test rides their net forward share never fell below 0.68.
 
-Beyond the practice range the controllers break, and the free setups break hardest: 32, 13 and 22 of 42. The hardest shoves do the most damage: the controllers lost 29 of the 36 rides with a 300\N{} shove, and on the free e-bike 8 of the 12 with a 200\N{} shove. Sessions differ: on free pedaling the three scored 4, 8 and 10 of 14.
+Beyond the practice range the controllers break, and the free setups break hardest: 32, 13 and 22 of 42.
+The hardest shoves do the most damage: the controllers lost 29 of the 36 rides with a 300\N{} shove, and on the free e-bike 8 of the 12 with a 200\N{} shove.
+Sessions differ: on free pedaling the three scored 4, 8 and 10 of 14.
 
-Running out of practice rides did not mean a worse controller. The three sessions that never submitted scored 14, 13 and 14 of 14 inside the range.
+Running out of practice rides did not mean a worse controller.
+The three sessions that never submitted scored 14, 13 and 14 of 14 inside the range.
 
-For Claude's controller, predictions 3 and 4 hold on every setup. On the bolted e-bike prediction 4 holds by one ride.
+For Claude's controller, predictions 3 and 4 hold on every setup.
+On the bolted e-bike prediction 4 holds by one ride.
 
 \subsection{PPO}
 \label{sec:res-arm3}
@@ -102,46 +144,82 @@ Figure~\ref{fig:training} shows how training went, and Table~\ref{tab:all-arm3} 
 \begin{figure}[t]
 \centering
 \includegraphics[width=\linewidth]{figures/training.pdf}
-\caption{How many decisions each method rode to get its controller, and how good the controller was, on a log scale. Each dot is a controller's score on the 14 test rides inside the practice range: a code-as-policy session (purple; Fable 5.2 orange, gpt-6.2-astra teal) placed at the decisions it practiced on, a few thousand over 19 to 30 rides; a PPO seed (grey) at the end of its budget of 12 to 100 million. The grey lines are PPO's training: the share of its last 5{,}000 training rides that finished, the hinted seed dashed. On the free e-bike two of three seeds stay near zero throughout.}
+\caption{How many decisions each method rode to get its controller, and how good the controller was, on a log scale.
+  Each dot is a controller's score on the 14 test rides inside the practice range: a code-as-policy session (purple; Fable 5.2 orange, gpt-6.2-astra teal) placed at the decisions it practiced on, a few thousand over 19 to 30 rides; a PPO seed (grey) at the end of its budget of 12 to 100 million.
+  The grey lines are PPO's training: the share of its last 5{,}000 training rides that finished, the hinted seed dashed.
+  On the free e-bike two of three seeds stay near zero throughout.}
 \label{fig:training}
 \end{figure}
 
 \paragraph{Bolted e-bike.}
-All three seeds trained in three to four hours each. In each seed's last 5{,}000 training rides, 99.7 to 99.8\% reached the finish. On the test rides the three policies finished 42 of 42 inside the practice range and 29 of 42 beyond it, so predictions 3 and 4 hold for the trained policy on this setup.
+All three seeds trained in three to four hours each.
+In each seed's last 5{,}000 training rides, 99.7 to 99.8\% reached the finish.
+On the test rides the three policies finished 42 of 42 inside the practice range and 29 of 42 beyond it, so predictions 3 and 4 hold for the trained policy on this setup.
 
 \paragraph{Free e-bike.}
-Two of the three seeds never learned the task. Seeds 1 and 3 learned to stay upright and pass the first gate, and then rode in circles around the second gate until they fell or ran out of time (Figure~\ref{fig:paths}). On the plain test ride, every crossing of the second gate's line passed outside its posts, so the gate was never counted. In 50 million decisions each finished exactly one training ride, of 199{,}475 and 218{,}731, and their final policies finished none of the 28 test rides: seed 1 fell on 25 and ran out of time on 3, and seed 3 fell on 17 and ran out of time on 11. The circling is a stable place for the policy to stop. It keeps the bike up and so avoids the penalty for a fall, while the sharp turn through the gate risks one. The exploratory study's first bolted training run circled the second gate the same way, from 10 to 40 million decisions, while the policy could not tell which side of a gate it was on. The reward was then changed to pay for coming through the front of each gate, and the policy was told where it was on the course; that is the reward used here. On the free e-bike it was not enough for two of three seeds. Seed 2 found the way through between 5 and 10 million decisions and reached the finish in 79\% of its last 5{,}000 training rides. Its policy finished 12 of 14 rides inside the practice range and 5 of 14 beyond it, and the plain ride in 7.6 seconds, but it lost every ride on lower tyre grip, including grip 0.8 inside the range, and both combined rides. In total the trained policies finished 12 of 42 inside and 5 of 42 beyond, so prediction 3 fails for the trained policy on this setup and prediction 4 holds.
+Two of the three seeds never learned the task.
+Seeds 1 and 3 learned to stay upright and pass the first gate, and then rode in circles around the second gate until they fell or ran out of time (Figure~\ref{fig:paths}).
+On the plain test ride, every crossing of the second gate's line passed outside its posts, so the gate was never counted.
+In 50 million decisions each finished exactly one training ride, of 199{,}475 and 218{,}731, and their final policies finished none of the 28 test rides: seed 1 fell on 25 and ran out of time on 3, and seed 3 fell on 17 and ran out of time on 11.
+The circling is a stable place for the policy to stop.
+It keeps the bike up and so avoids the penalty for a fall, while the sharp turn through the gate risks one.
+The exploratory study's first bolted training run circled the second gate the same way, from 10 to 40 million decisions, while the policy could not tell which side of a gate it was on.
+The reward was then changed to pay for coming through the front of each gate, and the policy was told where it was on the course; that is the reward used here.
+On the free e-bike it was not enough for two of three seeds.
+Seed 2 found the way through between 5 and 10 million decisions and reached the finish in 79\% of its last 5{,}000 training rides.
+Its policy finished 12 of 14 rides inside the practice range and 5 of 14 beyond it, and the plain ride in 7.6 seconds, but it lost every ride on lower tyre grip, including grip 0.8 inside the range, and both combined rides.
+In total the trained policies finished 12 of 42 inside and 5 of 42 beyond, so prediction 3 fails for the trained policy on this setup and prediction 4 holds.
 
 \begin{figure}[t]
 \centering
 \includegraphics[width=\linewidth]{figures/paths-free.pdf}
-\caption{Free e-bike, plain test ride, from above. Claude's controller (session 1) and PPO seed 2 ride the slalom. PPO seeds 1 and 3 pass the first gate and then circle the second until seed 1 falls at 29.35\s{} and seed 3 runs out of time at 40\s{}.}
+\caption{Free e-bike, plain test ride, from above.
+  Claude's controller (session 1) and PPO seed 2 ride the slalom.
+  PPO seeds 1 and 3 pass the first gate and then circle the second until seed 1 falls at 29.35\s{} and seed 3 runs out of time at 40\s{}.}
 \label{fig:paths}
 \end{figure}
 
 \paragraph{Free pedaling.}
-Neither plain seed learned to pedal. Both final policies finish the plain ride, in 11.9 and 23.5 seconds, but neither turns the cranks in full circles. On the plain ride the first seed made 4.0 crank turns forward and 4.1 backward, and the second 1.8 forward and 1.6 backward (Figure~\ref{fig:cranks}). Both move the bike by rocking the cranks back and forth: the freewheel passes each quick forward push to the wheel and lets each backward swing slip, like a ratchet. Across all 28 test rides their net forward share stays between $-0.33$ and $0.34$, against the one half the ladder requires. In the last 5{,}000 training rides, 75.5\% and 52.5\% reached the finish. The second seed was interrupted and resumed late in training (Section~\ref{sec:predictions}).
+Neither plain seed learned to pedal.
+Both final policies finish the plain ride, in 11.9 and 23.5 seconds, but neither turns the cranks in full circles.
+On the plain ride the first seed made 4.0 crank turns forward and 4.1 backward, and the second 1.8 forward and 1.6 backward (Figure~\ref{fig:cranks}).
+Both move the bike by rocking the cranks back and forth: the freewheel passes each quick forward push to the wheel and lets each backward swing slip, like a ratchet.
+Across all 28 test rides their net forward share stays between $-0.33$ and $0.34$, against the one half the ladder requires.
+In the last 5{,}000 training rides, 75.5\% and 52.5\% reached the finish.
+The second seed was interrupted and resumed late in training (Section~\ref{sec:predictions}).
 
-Scored as they are, the two policies finished 14 and 13 of 14 rides inside the practice range and 8 and 2 of 14 beyond it. Because both failed the ladder's test, the third policy is seed 1 trained with the pedaling hint. It did not learn to pedal either. It reached the finish in 83.2\% of its last 5{,}000 training rides and rides better than either plain seed: 14 of 14 inside the practice range and 11 of 14 beyond, and the plain ride in 9.65 seconds. But on the plain ride it turned the cranks 2.6 times forward and 2.6 times backward, ratcheting like the plain seeds. Scored as they are, the three policies finished 41 of 42 inside and 21 of 42 beyond, against 41 and 22 for Claude's controllers, all three of which pedal.
+Scored as they are, the two policies finished 14 and 13 of 14 rides inside the practice range and 8 and 2 of 14 beyond it.
+Because both failed the ladder's test, the third policy is seed 1 trained with the pedaling hint.
+It did not learn to pedal either.
+It reached the finish in 83.2\% of its last 5{,}000 training rides and rides better than either plain seed: 14 of 14 inside the practice range and 11 of 14 beyond, and the plain ride in 9.65 seconds.
+But on the plain ride it turned the cranks 2.6 times forward and 2.6 times backward, ratcheting like the plain seeds.
+Scored as they are, the three policies finished 41 of 42 inside and 21 of 42 beyond, against 41 and 22 for Claude's controllers, all three of which pedal.
 
-Prediction 5 holds under the tightened test: no trained policy learned to pedal, even with the hint, and all three of Claude's controllers did. Under the test as frozen, which was only finishing the plain ride, it would have failed, because every policy finishes that ride. We tightened the test on 25 November, after watching a checkpoint of the first seed ratchet, while both plain seeds were still training (Section~\ref{sec:predictions}).
+Prediction 5 holds under the tightened test: no trained policy learned to pedal, even with the hint, and all three of Claude's controllers did.
+Under the test as frozen, which was only finishing the plain ride, it would have failed, because every policy finishes that ride.
+We tightened the test on 25 November, after watching a checkpoint of the first seed ratchet, while both plain seeds were still training (Section~\ref{sec:predictions}).
 
 \begin{figure}[t]
 \centering
 \includegraphics[width=\linewidth]{figures/cranks.pdf}
-\caption{Free pedaling, plain test ride: crank turns forward (right) and backward (left). Claude's three controllers turn the cranks forward only. All three PPO policies, including the one trained with a pedaling hint, turn them about as far backward as forward.}
+\caption{Free pedaling, plain test ride: crank turns forward (right) and backward (left).
+  Claude's three controllers turn the cranks forward only.
+  All three PPO policies, including the one trained with a pedaling hint, turn them about as far backward as forward.}
 \label{fig:cranks}
 \end{figure}
 
 \subsection{Side by side}
 \label{sec:res-compare}
 
-Inside the practice range, Claude's controllers finished 122 of 126 test rides across the three setups and the trained policies 95 (Figure~\ref{fig:scores}). Most of that gap is the two free e-bike seeds that never learned. Beyond the range the totals are close, 67 against 55, and hide a sharper difference: the two kinds of controller lose different rides (Table~\ref{tab:profile}, Figure~\ref{fig:ridegrid}).
+Inside the practice range, Claude's controllers finished 122 of 126 test rides across the three setups and the trained policies 95 (Figure~\ref{fig:scores}).
+Most of that gap is the two free e-bike seeds that never learned.
+Beyond the range the totals are close, 67 against 55, and hide a sharper difference: the two kinds of controller lose different rides (Table~\ref{tab:profile}, Figure~\ref{fig:ridegrid}).
 
 \begin{figure}[t]
 \centering
 \includegraphics[width=\linewidth]{figures/scores.pdf}
-\caption{Test rides finished of 14, inside and beyond the practice range: one mark per Claude Opus 5.5 session and per PPO seed, and, in the middle, the one Fable 5.2 and one gpt-6.2-astra session of the side checks. The hinted free pedaling seed is drawn hollow.}
+\caption{Test rides finished of 14, inside and beyond the practice range: one mark per Claude Opus 5.5 session and per PPO seed, and, in the middle, the one Fable 5.2 and one gpt-6.2-astra session of the side checks.
+  The hinted free pedaling seed is drawn hollow.}
 \label{fig:scores}
 \end{figure}
 
@@ -149,20 +227,30 @@ Inside the practice range, Claude's controllers finished 122 of 126 test rides a
 \centering
 \small
 \input{generated/profile}
-\caption{Rides beyond the practice range finished, by kind, across three sessions or three seeds. On the free e-bike two of the three PPO seeds finished no test ride at all.}
+\caption{Rides beyond the practice range finished, by kind, across three sessions or three seeds.
+  On the free e-bike two of the three PPO seeds finished no test ride at all.}
 \label{tab:profile}
 \end{table}
 
 \begin{figure}[p]
 \centering
 \includegraphics[width=\linewidth]{figures/ride-grid.pdf}
-\caption{Every test ride for every scored controller, by setup. Filled cells finished. Rides left of the divider are inside the practice range.}
+\caption{Every test ride for every scored controller, by setup.
+  Filled cells finished.
+  Rides left of the divider are inside the practice range.}
 \label{fig:ridegrid}
 \end{figure}
 
-On every setup the trained policies rode out more of the hardest shoves, and Claude's controllers kept more of the low-grip rides. At 300\N{} the policies finished 17 of 36 rides and the controllers 7. On tyre grip of 0.6 and 0.5 the controllers finished 17 of 18 and the policies 2. On the bolted e-bike, where all six controllers learned the task, the split is clean: the policies rode out 22 of the 24 shoves beyond the range and lost all six low-grip rides, and the controllers lost 7 of the 24 shoves and finished all six low-grip rides. On 200\N{} shoves and heavy backpacks the two are close.
+On every setup the trained policies rode out more of the hardest shoves, and Claude's controllers kept more of the low-grip rides.
+At 300\N{} the policies finished 17 of 36 rides and the controllers 7.
+On tyre grip of 0.6 and 0.5 the controllers finished 17 of 18 and the policies 2.
+On the bolted e-bike, where all six controllers learned the task, the split is clean: the policies rode out 22 of the 24 shoves beyond the range and lost all six low-grip rides, and the controllers lost 7 of the 24 shoves and finished all six low-grip rides.
+On 200\N{} shoves and heavy backpacks the two are close.
 
-Two differences between the riders may explain the split, and we did not test either. The policies are faster: on the e-bikes the ones that learned finished the plain ride in about 7.6 seconds, against 12.0 to 14.7 for Claude's controllers. Riding faster through the same turns needs more grip, which low-grip rides take away. And a shove lands at the same time for every rider but not at the same place: at 5 seconds a policy is near the third gate and a controller near the second.
+Two differences between the riders may explain the split, and we did not test either.
+The policies are faster: on the e-bikes the ones that learned finished the plain ride in about 7.6 seconds, against 12.0 to 14.7 for Claude's controllers.
+Riding faster through the same turns needs more grip, which low-grip rides take away.
+And a shove lands at the same time for every rider but not at the same place: at 5 seconds a policy is near the third gate and a controller near the second.
 
 \subsection{What each costs}
 \label{sec:res-cost}
@@ -171,13 +259,24 @@ Two differences between the riders may explain the split, and we did not test ei
 \centering
 \small
 \input{generated/cost}
-\caption{What one controller cost, as ranges over the three sessions or seeds of each setup. Claude's tokens in include cached input read again on each turn; tokens out include thinking. Its dollars are Claude Code's estimate at API list prices. The policies' dollars are the cloud machine's list price for the hours each run held, shared between the runs live at the time: two, except for the hinted seed's last 12 hours alone. The 38 minutes of a free e-bike seed lost to an interruption are not included.}
+\caption{What one controller cost, as ranges over the three sessions or seeds of each setup.
+  Claude's tokens in include cached input read again on each turn; tokens out include thinking.
+  Its dollars are Claude Code's estimate at API list prices.
+  The policies' dollars are the cloud machine's list price for the hours each run held, shared between the runs live at the time: two, except for the hinted seed's last 12 hours alone.
+  The 38 minutes of a free e-bike seed lost to an interruption are not included.}
 \label{tab:cost}
 \end{table}
 
-Table~\ref{tab:cost} gives the cost of one controller of each kind. A Claude session took 41 to 75 minutes and 23 to 66 million input tokens, almost all of them its own earlier context read again from the cache, and wrote 257 to 446 thousand tokens, 65 to 76\% of them thinking. At API list prices that is an estimated 13 to 28 dollars, and 163 dollars for all nine sessions. A trained policy took 3.0 to 3.8 hours on the bolted e-bike, 17 to 18 on the free e-bike and 33 to 39 on free pedaling, on a 64-vCPU cloud machine that ran two trainings at a time; at its list price of 3.11 dollars an hour that is 5 to 6, 27 to 29 and 60 to 71 dollars, and 290 dollars for all nine.
+Table~\ref{tab:cost} gives the cost of one controller of each kind.
+A Claude session took 41 to 75 minutes and 23 to 66 million input tokens, almost all of them its own earlier context read again from the cache, and wrote 257 to 446 thousand tokens, 65 to 76\% of them thinking.
+At API list prices that is an estimated 13 to 28 dollars, and 163 dollars for all nine sessions.
+A trained policy took 3.0 to 3.8 hours on the bolted e-bike, 17 to 18 on the free e-bike and 33 to 39 on free pedaling, on a 64-vCPU cloud machine that ran two trainings at a time; at its list price of 3.11 dollars an hour that is 5 to 6, 27 to 29 and 60 to 71 dollars, and 290 dollars for all nine.
 
-So the cheaper rider depends on the setup. On the bolted e-bike a policy cost about two-fifths of a session. On free pedaling a session cost about a third of a policy. The comparison leaves out the practice rides themselves, which ran on a Mac mini for the sessions, and the human time spent on the reward and training setup for the policies, which the sessions did not need. Wall time is not comparable either: a session is bound by the model's thinking, a training run by the cores it is given.
+So the cheaper rider depends on the setup.
+On the bolted e-bike a policy cost about two-fifths of a session.
+On free pedaling a session cost about a third of a policy.
+The comparison leaves out the practice rides themselves, which ran on a Mac mini for the sessions, and the human time spent on the reward and training setup for the policies, which the sessions did not need.
+Wall time is not comparable either: a session is bound by the model's thinking, a training run by the cores it is given.
 
 \subsection{Side checks}
 \label{sec:res-side}
@@ -185,13 +284,22 @@ So the cheaper rider depends on the setup. On the bolted e-bike a policy cost ab
 These are single runs and are not pooled with the scored ones.
 
 \paragraph{Other models, step by step.}
-Claude Fable 5.2 with time frozen finished both e-bikes, in 14.35 and 14.2 seconds, and finished free pedaling on its restart (Section~\ref{sec:res-fable}, Figure~\ref{fig:strip-fable}). gpt-6.2-astra with time frozen, without the restart, finished the bolted e-bike in 10.7 seconds and the free e-bike in 10.55 seconds, and fell at 1.5 seconds on free pedaling. At low effort in its fast mode, under the deadline, it finished none of three.
+Claude Fable 5.2 with time frozen finished both e-bikes, in 14.35 and 14.2 seconds, and finished free pedaling on its restart (Section~\ref{sec:res-fable}, Figure~\ref{fig:strip-fable}). gpt-6.2-astra with time frozen, without the restart, finished the bolted e-bike in 10.7 seconds and the free e-bike in 10.55 seconds, and fell at 1.5 seconds on free pedaling.
+At low effort in its fast mode, under the deadline, it finished none of three.
 
 \paragraph{Thinking less under the deadline.}
-Opus at low effort, under the three-second deadline, passed all three gates on the free e-bike and fell at 19.1 seconds, short of the finish. At its highest effort no deadline ride passed a second gate. On the other two setups the low-effort rides hit a post, at 8.9 and 4.15 seconds.
+Opus at low effort, under the three-second deadline, passed all three gates on the free e-bike and fell at 19.1 seconds, short of the finish.
+At its highest effort no deadline ride passed a second gate.
+On the other two setups the low-effort rides hit a post, at 8.9 and 4.15 seconds.
 
 \paragraph{Other models, writing a controller.}
-Fable's three sessions took 73 to 90 minutes. Its controllers scored 14, 14 and 13 of 14 inside the practice range and 12, 8 and 10 beyond it on the bolted e-bike, free e-bike and free pedaling. Astra's three sessions took 23 to 28 minutes and scored 14, 14 and 13 inside and 12, 6 and 9 beyond. Astra ran in a different harness from Claude, described in Section~\ref{sec:predictions}. Across all fifteen sessions, no controller lost more than two of the 14 rides inside the practice range, on the plain ride every free pedaling controller turns the cranks forward only, and every ride the side-check controllers lost was a shove.
+Fable's three sessions took 73 to 90 minutes.
+Its controllers scored 14, 14 and 13 of 14 inside the practice range and 12, 8 and 10 beyond it on the bolted e-bike, free e-bike and free pedaling.
+Astra's three sessions took 23 to 28 minutes and scored 14, 14 and 13 inside and 12, 6 and 9 beyond.
+Astra ran in a different harness from Claude, described in Section~\ref{sec:predictions}.
+Across all fifteen sessions, no controller lost more than two of the 14 rides inside the practice range, on the plain ride every free pedaling controller turns the cranks forward only, and every ride the side-check controllers lost was a shove.
 
 \paragraph{A shove, step by step.}
-Told that a shove was coming, Opus in frozen time finished after a 150\N{} shove on both e-bike setups. At 300\N{} it hit a post on the bolted e-bike. The 300\N{} ride on the free e-bike came off at 2.65 seconds, before the shove was due at 5 seconds, so it tests nothing.
+Told that a shove was coming, Opus in frozen time finished after a 150\N{} shove on both e-bike setups.
+At 300\N{} it hit a post on the bolted e-bike.
+The 300\N{} ride on the free e-bike came off at 2.65 seconds, before the shove was due at 5 seconds, so it tests nothing.

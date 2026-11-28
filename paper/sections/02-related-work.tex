@@ -2,16 +2,38 @@
 \label{sec:related}
 
 \paragraph{Language models that write the controller.}
-A language model can stay out of the control loop by writing the program that runs in it. Code as Policies has the model write policy code against perception and control interfaces \citep{liang2022code}. Eureka and Language to Rewards have it write reward functions that a learner or an optimiser then turns into behaviour \citep{ma2024eureka,yu2023language}. ControlHarbor, the closest benchmark to our second arm, has coding agents write Python controllers for 44 tasks over 13 plants, including MuJoCo humanoids, graded on held-out seeds under perturbations, and compares them with reinforcement learning \citep{wei2026controlharbor}. RAX has an agent explore online and distil what it learns into code, and reports that latency and token use fall as more of its decisions are made by that code \citep{huang2026rax}. Our second arm is in this family. What we add is the same model, on the same task, also made to decide every step itself, so that the effect of moving its thinking out of the loop can be measured directly.
+A language model can stay out of the control loop by writing the program that runs in it.
+Code as Policies has the model write policy code against perception and control interfaces \citep{liang2022code}.
+Eureka and Language to Rewards have it write reward functions that a learner or an optimiser then turns into behaviour \citep{ma2024eureka,yu2023language}.
+ControlHarbor, the closest benchmark to our second arm, has coding agents write Python controllers for 44 tasks over 13 plants, including MuJoCo humanoids, graded on held-out seeds under perturbations, and compares them with reinforcement learning \citep{wei2026controlharbor}.
+RAX has an agent explore online and distil what it learns into code, and reports that latency and token use fall as more of its decisions are made by that code \citep{huang2026rax}.
+Our second arm is in this family.
+What we add is the same model, on the same task, also made to decide every step itself, so that the effect of moving its thinking out of the loop can be measured directly.
 
 \paragraph{Language models that command the motors.}
-Prompt a Robot to Walk has a language model output joint targets for a simulated quadruped at 10\,Hz, tracked by a PD controller, with the simulation paused while the model infers \citep{wang2024prompt}. That pause is our frozen clock. Language models can also continue numeric action sequences in context, including a stabilising cart-pole controller \citep{mirchandani2023large}. A general multimodal model has been run in a closed loop on manipulation benchmarks through an agent harness, at minutes per episode \citep{zhou2026gpt6}. None of these holds the model fixed and changes only the time it is given.
+Prompt a Robot to Walk has a language model output joint targets for a simulated quadruped at 10\,Hz, tracked by a PD controller, with the simulation paused while the model infers \citep{wang2024prompt}.
+That pause is our frozen clock.
+Language models can also continue numeric action sequences in context, including a stabilising cart-pole controller \citep{mirchandani2023large}.
+A general multimodal model has been run in a closed loop on manipulation benchmarks through an agent harness, at minutes per episode \citep{zhou2026gpt6}.
+None of these holds the model fixed and changes only the time it is given.
 
 \paragraph{A slow model above a fast controller.}
-Deployed systems work around the clock by putting a fast learned controller under the slow model. SayCan has a language model choose among learned skills \citep{ahn2022can}. RT-2 outputs actions directly, at 1 to 3\,Hz for its largest model and about 5\,Hz for a smaller one \citep{brohan2023rt2}. $\pi_0$ reaches 50\,Hz by emitting chunks of actions \citep{black2025pi0}. Hi Robot runs a high-level model less often than the low-level policy it instructs \citep{shi2025hirobot}, and GR00T N1 pairs a 10\,Hz vision-language model with a 120\,Hz action model \citep{nvidia2025gr00t}. These designs assume the speed reason. Our first arm asks how much of the obstacle is speed by taking the clock away.
+Deployed systems work around the clock by putting a fast learned controller under the slow model.
+SayCan has a language model choose among learned skills \citep{ahn2022can}.
+RT-2 outputs actions directly, at 1 to 3\,Hz for its largest model and about 5\,Hz for a smaller one \citep{brohan2023rt2}. $\pi_0$ reaches 50\,Hz by emitting chunks of actions \citep{black2025pi0}.
+Hi Robot runs a high-level model less often than the low-level policy it instructs \citep{shi2025hirobot}, and GR00T N1 pairs a 10\,Hz vision-language model with a 120\,Hz action model \citep{nvidia2025gr00t}.
+These designs assume the speed reason.
+Our first arm asks how much of the obstacle is speed by taking the clock away.
 
 \paragraph{The grounding view.}
-\citet{weng2026steerable} argues that knowing where things are is not knowing how they move, and that faster inference does not supply the second: a policy acquires it through its own closed-loop interaction, or a controller builds it in through explicit physical modelling. The essay names gpt-6.2-astra, one of our side-check models, as having the first kind of grounding but not the second. It proposes a test in which unlimited reasoning time and code generation are allowed but calling a simulator, including through model-predictive control or hand-written dynamics rollouts, is not. Our second arm runs under the same restriction: the model practices only on real rides. Our design puts the essay's claim to a direct test in the first arm, where the model gets unlimited time but no practice, and in the second, where it gets practice but no simulator. Plumb, in which an agent builds a simulation of a scene by fitting physical parameters \citep{liang2026plumb}, is the route that restriction rules out.
+\citet{weng2026steerable} argues that knowing where things are is not knowing how they move, and that faster inference does not supply the second: a policy acquires it through its own closed-loop interaction, or a controller builds it in through explicit physical modelling.
+The essay names gpt-6.2-astra, one of our side-check models, as having the first kind of grounding but not the second.
+It proposes a test in which unlimited reasoning time and code generation are allowed but calling a simulator, including through model-predictive control or hand-written dynamics rollouts, is not.
+Our second arm runs under the same restriction: the model practices only on real rides.
+Our design puts the essay's claim to a direct test in the first arm, where the model gets unlimited time but no practice, and in the second, where it gets practice but no simulator.
+Plumb, in which an agent builds a simulation of a scene by fitting physical parameters \citep{liang2026plumb}, is the route that restriction rules out.
 
 \paragraph{Riding a bicycle.}
-A bicycle balances only through steering and the rider's motion, and its linearised dynamics are well understood \citep{meijaard2007linearized}. That makes it a long-standing control and reinforcement-learning task, from riding to a goal with shaped rewards \citep{randlov1998learning} to learned stunts on a simulated rider \citep{tan2014learning}. We use it because it is fast, unforgiving and well defined, and because pedaling adds a second skill, turning the cranks with the legs, that a model cannot do by steering alone.
+A bicycle balances only through steering and the rider's motion, and its linearised dynamics are well understood \citep{meijaard2007linearized}.
+That makes it a long-standing control and reinforcement-learning task, from riding to a goal with shaped rewards \citep{randlov1998learning} to learned stunts on a simulated rider \citep{tan2014learning}.
+We use it because it is fast, unforgiving and well defined, and because pedaling adds a second skill, turning the cranks with the legs, that a model cannot do by steering alone.
