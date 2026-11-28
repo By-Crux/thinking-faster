@@ -174,7 +174,7 @@ def head(title, desc):
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" crossorigin="anonymous">
 <link rel="stylesheet" href="style.css?v=6">
 </head>
 <body>
@@ -188,6 +188,7 @@ def bar(links):
 
 def footer():
     return f"""<footer><div class="wrap"><span>Thinking Faster · Sam Padilla · By Crux · results as of {e(REC["as_of"])}</span><span><a href="index.html">Project page</a> · <a href="full-record.html">Full record</a> · <a href="data/results.csv">results.csv</a></span></div></footer>
+<script src="figure-export.js?v=1" defer></script>
 </body>
 </html>
 """

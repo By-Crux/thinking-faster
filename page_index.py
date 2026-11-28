@@ -591,7 +591,7 @@ def render(g):
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" crossorigin="anonymous">
 <link rel="stylesheet" href="paper.css?v=16">
 </head>
 <body>
@@ -764,12 +764,11 @@ def render(g):
   </figure>
   <p>The two kinds of controller lose different rides. On every setup the trained policies rode out more of the hardest shoves, and Claude's controllers kept more of the low-grip rides. On the e-bikes the policies that learned were also faster: about 7.6 s on the plain ride, against 12.0 to 14.7 s for Claude's controllers.</p>
   {table(["Setup", "300 N shoves · Claude", "300 N shoves · PPO", "Grip 0.5 and 0.6 · Claude", "Grip 0.5 and 0.6 · PPO"], profile_rows, "Rides finished across three sessions or three seeds: four 300 N shoves and two low-grip rides each, all beyond the practice range. On the free e-bike two of the three PPO seeds finished no test ride at all.")}
-<details class="more"><summary>Every test ride for every controller, by setup</summary>
-  <figure class="panel scroll">{ride_grid("bolted")}<figcaption><b>Figure {next(F)}.</b> Bolted e-bike: every test ride for every controller. Filled = finished.</figcaption></figure>
-  <figure class="panel scroll">{ride_grid("free")}<figcaption><b>Figure {next(F)}.</b> Free e-bike.</figcaption></figure>
-  <figure class="panel scroll">{ride_grid("free-pedal")}<figcaption><b>Figure {next(F)}.</b> Free pedaling. None of the three PPO policies pedals.</figcaption></figure>
-</details>
-  <h3 class="sub">What each costs</h3>
+
+</section>
+
+<section class="sec" id="cost">
+  <h2>Cost: what each controller took</h2>
   <p>A Claude session took {cost_rng([x["wall_min"] for x in A2C], "{:.0f}")} minutes; at API list prices its tokens come to an estimated {cost_rng([x["cost_usd_estimate"] for x in A2C], "${:.0f}")}. A trained policy took {cost_rng([x["wall_h"] for x in COST["arm3"]["runs"]], "{:.0f}")} hours on a 64-vCPU cloud machine that ran two trainings at a time, at {cost_rng([x["cost_usd"] for x in COST["arm3"]["runs"]], "${:.0f}")} of list price. On the bolted e-bike a policy cost ${p_bolt:.0f} on average against ${c_bolt:.0f} for a session; on free pedaling a session cost ${c_ped:.0f} against ${p_ped:.0f} for a policy.</p>
   {table(["Setup", "Claude session · minutes", "Claude session · est. cost", "Trained policy · hours", "Trained policy · cost"], cost_rows, "Ranges over the three sessions or seeds of each setup. Claude's cost is Claude Code's estimate at API list prices; the policies' is the cloud machine's list price for the hours each run held.", num_cols=(1, 2, 3, 4))}
 </section>
@@ -777,6 +776,11 @@ def render(g):
 <section class="sec" id="conclusions">
   <h2>Conclusions and limitations</h2>
   <figure class="panel scroll">{scoreboard(g, RUNS)}<figcaption><b>Figure {next(F)}.</b> Every rider on every setup.</figcaption></figure>
+  <details class="more"><summary>Every test ride for every controller, by setup</summary>
+  <figure class="panel scroll">{ride_grid("bolted")}<figcaption><b>Figure {next(F)}.</b> Bolted e-bike: every test ride for every controller. Filled = finished.</figcaption></figure>
+  <figure class="panel scroll">{ride_grid("free")}<figcaption><b>Figure {next(F)}.</b> Free e-bike.</figcaption></figure>
+  <figure class="panel scroll">{ride_grid("free-pedal")}<figcaption><b>Figure {next(F)}.</b> Free pedaling. None of the three PPO policies pedals.</figcaption></figure>
+</details>
   <p><b>The clock is the first obstacle.</b> The same model, prompt and bike went from {frozen} of 9 rides finished to {dead} of 9 when the clock ran. In real time it never got an action in.</p>
   <p><b>Removing the clock is not enough on its own.</b> With unlimited time per step the model rode both e-bikes but fell on every free pedaling ride. Writing a controller and practicing it fixed that: every controller pedals.</p>
   <p><b>Code that practices holds up against a trained policy inside its range.</b> Claude's controllers finished {c_in['bolted']}, {c_in['free']} and {c_in['free-pedal']} of 42 test rides inside the practice range, against {p_in['bolted'][0]}, {p_in['free'][0]} and {p_in['free-pedal'][0]} for PPO, and no trained policy learned to pedal.</p>
@@ -793,6 +797,7 @@ def render(g):
   <div class="bib"><button class="copy" onclick="navigator.clipboard.writeText(this.nextElementSibling.innerText);this.textContent='Copied'">Copy</button><pre>{e(REC["bibtex"])}</pre></div>
 </section>
 </main>
+<script src="figure-export.js?v=1" defer></script>
 <footer class="foot">© 2026 Sam Padilla · By Crux</footer>
 </body>
 </html>
