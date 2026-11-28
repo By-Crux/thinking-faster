@@ -25,7 +25,7 @@ CRANKS = [(lab, _CR[run]["fwd"], _CR[run]["back"], kind) for lab, run, kind in (
 
 def svg_text(x, y, s, size=12, anchor="start", weight=400, fill=INK, mono=False, extra=""):
     fam = "JetBrains Mono, ui-monospace, monospace" if mono else "Archivo, Helvetica, Arial, sans-serif"
-    return f'<text x="{x}" y="{y}" font-size="{size}" text-anchor="{anchor}" font-weight="{weight}" fill="{fill}" font-family="{fam}" {extra}>{e(str(s))}</text>'
+    return f'<text x="{x}" y="{y}" font-size="{size}" text-anchor="{anchor}" font-weight="{weight}" fill="{fill}" style="fill:{fill}" font-family="{fam}" {extra}>{e(str(s))}</text>'
 
 
 def hbar_chart(groups, maxv, W=760, label_w=210, unit="", title=None):
@@ -411,6 +411,16 @@ def range_figure(scores):
     return "".join(o)
 
 
+def share_colour(t):
+    """Light to deep blue-green for a share from 0 to 1 (a YlGnBu-like sequential scale)."""
+    stops = [(0.0, (240, 249, 232)), (0.25, (186, 228, 188)), (0.5, (123, 204, 196)), (0.75, (67, 162, 202)), (1.0, (8, 88, 158))]
+    for (a, ca), (b, cb) in zip(stops, stops[1:]):
+        if t <= b:
+            f = (t - a) / (b - a)
+            return "#%02x%02x%02x" % tuple(round(x + (y - x) * f) for x, y in zip(ca, cb))
+    return "#%02x%02x%02x" % stops[-1][1]
+
+
 def scoreboard(g, runs):
     """Every rider on every setup: the plain ride (the one ride all of them rode), then the 28 test rides inside and
     beyond the practice range (code as policy and PPO only). The best scored rider per column is outlined."""
@@ -453,12 +463,6 @@ def scoreboard(g, runs):
             o.append(svg_text(x0 + (k + 0.5) * cw, 38, cl, 10.5, "middle", fill=MUTED))
         o.append(f'<line x1="{x0 + cw:.1f}" x2="{x0 + 3 * cw:.1f}" y1="44" y2="44" stroke="{LINE}"/>')
         o.append(svg_text(x0 + 2 * cw, 54, "28 test rides", 9.5, "middle", fill=MUTED))
-    best = {}
-    for j, st in enumerate(SET):
-        for k, (c, _) in enumerate(COLS):
-            vals = [(fn(st, c), i) for i, (_, _, scored, fn) in enumerate(RW) if scored and fn(st, c)]
-            top_share = max(v[0] / v[1] for v, _ in vals)
-            best[(j, k)] = {i for v, i in vals if v[0] / v[1] == top_share and top_share > 0}
     prev, shift = None, 0
     for i, (lab, grp, scored, fn) in enumerate(RW):
         if grp != prev:
@@ -479,21 +483,18 @@ def scoreboard(g, runs):
                     continue
                 got, n, rst = v
                 share = got / n
-                o.append(f'<rect x="{x + 2:.1f}" y="{y + 4}" width="{cw - 4:.1f}" height="{rh - 6}" rx="4" fill="rgba(75,63,214,{0.06 + 0.94 * share:.2f})"><title>{e(lab)} ({grp}), {SETN[st]}, {COLS[k][1].lower()}: {got} of {n}{"; finished on its one restart, after a fall" if rst else ""}</title></rect>')
+                o.append(f'<rect x="{x + 2:.1f}" y="{y + 4}" width="{cw - 4:.1f}" height="{rh - 6}" rx="4" fill="{share_colour(share)}"><title>{e(lab)} ({grp}), {SETN[st]}, {COLS[k][1].lower()}: {got} of {n}{"; finished on its one restart, after a fall" if rst else ""}</title></rect>')
                 txt = f"{got}/{n}" + ("*" if rst else "")
-                o.append(svg_text(x + cw / 2, y + 18, txt, 11, "middle", mono=True, fill="#fff" if share > 0.55 else INK, weight=600))
-                if i in best[(j, k)]:
-                    o.append(svg_text(x + cw - 3, y + 2, "★", 11, "end", fill="#d9822b"))
+                o.append(svg_text(x + cw / 2, y + 18, txt, 11, "middle", mono=True, fill="#fff" if share > 0.6 else INK, weight=600))
     ly = top + 10 + len(RW) * rh + shift + 24
-    o.append('<defs><linearGradient id="sharegrad"><stop offset="0" stop-color="rgba(75,63,214,0.06)"/><stop offset="1" stop-color="rgba(75,63,214,1)"/></linearGradient></defs>')
+    stops = "".join(f'<stop offset="{t}" stop-color="{share_colour(t)}"/>' for t in (0, 0.25, 0.5, 0.75, 1))
+    o.append(f'<defs><linearGradient id="sharegrad">{stops}</linearGradient></defs>')
     o.append(svg_text(0, ly, "Share finished", 11.5, fill=MUTED))
     o.append(svg_text(96, ly, "0%", 11, fill=MUTED, mono=True))
     o.append(f'<rect x="120" y="{ly - 11}" width="110" height="14" rx="3" fill="url(#sharegrad)"/>')
     o.append(svg_text(236, ly, "100%", 11, fill=MUTED, mono=True))
-    o.append(svg_text(296, ly, "★", 12, fill="#d9822b"))
-    o.append(svg_text(312, ly, "best of the scored riders in the column (side checks are single runs and not starred)", 11.5, fill=MUTED))
-    o.append(svg_text(0, ly + 20, "* finished on its one restart, after a fall", 11.5, fill=MUTED))
-    o.append(svg_text(296, ly + 20, "–  not ridden: direct control never rode the 28 test rides", 11.5, fill=MUTED))
+    o.append(svg_text(296, ly, "* finished on its one restart, after a fall", 11.5, fill=MUTED))
+    o.append(svg_text(0, ly + 20, "–  not ridden: direct control never rode the 28 test rides. Side checks are single runs.", 11.5, fill=MUTED))
     o.append("</svg>")
     return "".join(o)
 
