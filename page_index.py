@@ -370,7 +370,7 @@ def range_figure(scores):
             ("grip", "Tyre grip", 1.5, 0.5, (1.5, 0.8), "", [1.5, 1.2, 1.0, 0.8, 0.6, 0.5], True)]
     rh = 74
     top = 22
-    H = top + len(axes) * rh + 64
+    H = top + len(axes) * rh + 82
     X = lambda v, lo, hi: left + (v - lo) / (hi - lo) * pw
     o = [f'<svg viewBox="0 0 {W} {H}" role="img" aria-label="Practice range and test rides on each axis">']
     for i, (key, name, lo, hi, (a, b), unit, ticks, rev) in enumerate(axes):
@@ -395,8 +395,9 @@ def range_figure(scores):
     o.append(svg_text(162, ly + 2, "test ride inside it", 12, fill=MUTED))
     o.append(f'<circle cx="300" cy="{ly - 3}" r="6" fill="#b3402f"/>')
     o.append(svg_text(312, ly + 2, "test ride beyond it", 12, fill=MUTED))
-    o.append(svg_text(0, ly + 26, "×n: test rides at that value. In practice a shove can come from either side at any time; every test shove is ridden from both sides, at 2 s or 5 s.", 12, fill=MUTED))
-    o.append(svg_text(0, ly + 44, f"Not shown: one plain ride inside the range, and {n_comb} combined rides beyond it (200 N, 12 kg and grip 0.6 at once).", 12, fill=MUTED))
+    o.append(svg_text(0, ly + 26, "×n: test rides at that value. Every test shove is ridden from both sides, at 2 s or 5 s into the ride;", 12, fill=MUTED))
+    o.append(svg_text(0, ly + 44, "in practice a shove can come from either side at any time.", 12, fill=MUTED))
+    o.append(svg_text(0, ly + 62, f"Not shown: one plain ride inside the range, and {n_comb} combined rides beyond it (200 N, 12 kg and grip 0.6 at once).", 12, fill=MUTED))
     o.append("</svg>")
     return "".join(o)
 
