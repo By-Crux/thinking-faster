@@ -281,37 +281,44 @@ def fig_ride_grid():
 # ---------- 5. Training ----------
 
 def fig_training():
-    panels = [("bolted", 12, ["solid-bolted-s1", "solid-bolted-s2", "solid-bolted-s3"]),
-              ("free", 50, ["solid-free-s1", "solid-free-s2", "solid-free-s3"]),
-              ("free-pedal", 100, ["solid-free-pedal-s1", "solid-free-pedal-s2", "solid-free-pedal-s1-reference"])]
-    fig, axes = plt.subplots(1, 3, figsize=(6.5, 2.0))
+    """Code as policy's practice and PPO's training on one log axis of decisions ridden."""
+    arm2 = json.loads((DATA / "runs.json").read_text())["arm2"]
+    panels = [("bolted", ["solid-bolted-s1", "solid-bolted-s2", "solid-bolted-s3"]),
+              ("free", ["solid-free-s1", "solid-free-s2", "solid-free-s3"]),
+              ("free-pedal", ["solid-free-pedal-s1", "solid-free-pedal-s2", "solid-free-pedal-s1-reference"])]
+    fig, axes = plt.subplots(1, 3, figsize=(6.5, 2.1))
     fig.subplots_adjust(left=0.095, right=0.975, top=0.80, bottom=0.25, wspace=0.30)
     cols = ["#3a3a4a", "#8a8a99", "#b6b6c4"]
-    for ax, (st, xmax, runs) in zip(axes, panels):
+    for ax, (st, runs) in zip(axes, panels):
         for i, rn in enumerate(runs):
-            pts = TRAIN[rn]
-            scale = 100 / pts[-1][0] if pts[-1][0] > xmax * 1.005 else 1  # resumed seed overshoots its budget
-            xs = [min(xmax, x * scale) for x, _ in pts]
-            ys = [y for _, y in pts]
+            pts = [(x * 1e6, y) for x, y in TRAIN[rn] if x > 0]
             hint = rn.endswith("reference")
-            seed = "".join(ch for ch in rn.split("-s")[-1].split("-")[0])
-            lab = f"Seed {seed}, hinted" if hint else f"Seed {seed}"
-            ax.plot(xs, ys, color="#3a3a4a" if hint else cols[i], lw=1.3, ls=(0, (4, 2)) if hint else "-", label=lab)
-        ax.set_xlim(0, xmax)
+            ax.plot([x for x, _ in pts], [y for _, y in pts], color="#3a3a4a" if hint else cols[i], lw=1.2, ls=(0, (4, 2)) if hint else "-")
+        for sess in sorted((r for r in arm2 if r["setup"] == st and r["id"][-1].isdigit()), key=lambda r: r["id"]):
+            cum, xs, ys, fin = 0, [], [], []
+            for a in sess["practice"]:
+                cum += round(a["sim_time"] * 20)
+                fin.append(a["result"] == "finished")
+                xs.append(cum)
+                ys.append(100 * sum(fin[-5:]) / len(fin[-5:]))
+            ax.plot(xs, ys, color=CLAUDE, lw=1.0, alpha=0.8)
+        ax.set_xscale("log")
+        ax.set_xlim(1e2, 1.2e8)
         ax.set_ylim(-4, 104)
         ax.set_yticks([0, 50, 100], ["0%", "50%", "100%"])
-        ax.set_xticks([0, xmax / 2, xmax], [f"{v:g}" for v in (0, xmax / 2, xmax)])
+        ax.set_xticks([1e2, 1e4, 1e6, 1e8], ["100", "10k", "1M", "100M"])
+        ax.minorticks_off()
         ax.grid(axis="y", color=GRID, lw=0.5)
         ax.set_axisbelow(True)
         clean(ax)
         ax.tick_params(length=2.5)
         ax.set_title(SETUP_NAME[st], fontsize=8.5, fontweight="bold", pad=3)
-    h = [Line2D([], [], color=cols[0], lw=1.3, label="Seed 1"), Line2D([], [], color=cols[1], lw=1.3, label="Seed 2"),
-         Line2D([], [], color=cols[2], lw=1.3, label="Seed 3"),
-         Line2D([], [], color="#3a3a4a", lw=1.3, ls=(0, (4, 2)), label="Seed 1, hinted (free pedaling)")]
-    fig.legend(handles=h, loc="upper center", ncol=4, frameon=False, bbox_to_anchor=(0.54, 1.0), handlelength=2.0, columnspacing=1.6)
-    axes[0].set_ylabel("Share of last 5,000\nrides finished")
-    fig.text(0.54, 0.0, "Millions of decisions", ha="center", va="bottom", fontsize=8)
+    h = [Line2D([], [], color=CLAUDE, lw=1.2, label="Code as policy: last 5 practice rides"),
+         Line2D([], [], color=cols[1], lw=1.2, label="PPO: last 5,000 training rides"),
+         Line2D([], [], color="#3a3a4a", lw=1.2, ls=(0, (4, 2)), label="PPO, hinted seed")]
+    fig.legend(handles=h, loc="upper center", ncol=3, frameon=False, bbox_to_anchor=(0.54, 1.0), handlelength=2.0, columnspacing=1.6)
+    axes[0].set_ylabel("Share of rides\nfinished")
+    fig.text(0.54, 0.0, "Decisions ridden (log scale)", ha="center", va="bottom", fontsize=8)
     save(fig, "training.pdf")
 
 
