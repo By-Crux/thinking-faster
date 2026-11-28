@@ -2,10 +2,10 @@
 \label{sec:intro}
 
 Two reasons are usually given for why large language models do not control machines at the level of motor commands.
-The first is speed: a fast machine needs a new command every few tens of milliseconds, and a frontier model takes seconds to minutes to produce one.
-The second is grounding: the model may not know the dynamics well enough to choose motor commands, however long it thinks.
+The first is speed: a fast machine needs a new command every few tens of milliseconds, and a frontier model takes seconds to minutes to produce one \citep{brohan2023rt2,zhou2026gpt6}.
+The second is grounding: the model may not know the dynamics well enough to choose motor commands, however long it thinks \citep{weng2026steerable}.
 The two reasons call for different remedies.
-If speed is the obstacle, faster inference, or a slow model above a fast controller, is enough.
+If speed is the obstacle, faster inference, or a slow model above a fast controller \citep{shi2025hirobot,nvidia2025gr00t}, is enough.
 If grounding is the obstacle, no amount of speed will help.
 The two are rarely tested apart.
 
