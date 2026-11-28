@@ -205,7 +205,6 @@
  "limitations": [
   "Simulation only, with one robot, one bicycle and one course.",
   "Each scored cell has three runs; side checks are single runs.",
-  "The gpt-6.2-astra sessions ran in a different harness from Claude's and were added after the freeze.",
   "At most one trained policy uses the pedaling hint, so that result has no seed-to-seed spread.",
   "One free pedaling seed was resumed from a save after an interruption.",
   "The pedaling test was tightened after watching a checkpoint; the result under the frozen test is reported alongside.",
