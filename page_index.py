@@ -585,7 +585,19 @@ def render(g):
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Thinking Faster: Direct Control vs Code as Policy vs PPO in Fast Dynamics</title>
-<meta name="description" content="A simulated humanoid rides a bicycle through a slalom, controlled by a language model step by step, by code the model wrote, and by a trained policy.">
+<meta name="description" content="A simulated humanoid rides a bicycle through a slalom three ways: a frontier model choosing every joint target, code the model wrote and practiced, and a PPO policy. Sam Padilla, By Crux.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://by-crux.github.io/thinking-faster/">
+<meta property="og:title" content="Thinking Faster: Direct Control vs Code as Policy vs PPO in Fast Dynamics">
+<meta property="og:description" content="A simulated humanoid rides a bicycle through a slalom three ways: a frontier model choosing every joint target, code the model wrote and practiced, and a PPO policy. Sam Padilla, By Crux.">
+<meta property="og:image" content="https://by-crux.github.io/thinking-faster/assets/img/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A simulated Unitree G1 humanoid riding a bicycle through a slalom gate">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Thinking Faster: Direct Control vs Code as Policy vs PPO in Fast Dynamics">
+<meta name="twitter:description" content="A simulated humanoid rides a bicycle through a slalom three ways: a frontier model choosing every joint target, code the model wrote and practiced, and a PPO policy. Sam Padilla, By Crux.">
+<meta name="twitter:image" content="https://by-crux.github.io/thinking-faster/assets/img/og-image.jpg">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
