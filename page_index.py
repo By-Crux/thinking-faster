@@ -771,12 +771,9 @@ def render(g):
   <p><b>Removing the clock is not enough on its own.</b> With unlimited time per step the model rode both e-bikes but fell on every free pedaling ride. Writing a controller and practicing it fixed that: every controller pedals.</p>
   <p><b>Code that practices holds up against a trained policy inside its range.</b> Claude's controllers finished {c_in['bolted']}, {c_in['free']} and {c_in['free-pedal']} of 42 test rides inside the practice range, against {p_in['bolted'][0]}, {p_in['free'][0]} and {p_in['free-pedal'][0]} for PPO, and no trained policy learned to pedal.</p>
   <p><b>Both break beyond the range, in different places.</b> Claude's controllers fall to the hardest shoves. The policies fall on low grip.</p>
-  <h3 class="sub">Predictions</h3>
-  <p>Five predictions were written before any scored run, each judged per setup on three runs. A prediction that fails is reported as a result.</p>
-  {table(["#", "Prediction", "Status", "Detail"], pred_rows)}
-  <p class="small muted">Side checks with Claude Fable 5.2 and gpt-6.2-astra are single runs and are not pooled with the scored ones. Every change made after the freeze, and why, is listed in the <a href="full-record.html#predictions">full record</a>.</p>
   <h3 class="sub">Limitations</h3>
   <ul class="plain">{"".join(f"<li>{e(x)}</li>" for x in REC["limitations"])}</ul>
+  <p class="small muted">Five predictions were fixed, and the code frozen, before any scored run. How each one turned out, and every change made after the freeze, are in the <a href="full-record.html#predictions">full record</a>.</p>
   <p><a href="full-record.html">Full record</a> · <a href="data/results.csv">results.csv</a> · <a href="data/results.json">results.json</a></p>
 </section>
 
