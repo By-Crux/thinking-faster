@@ -198,7 +198,11 @@ def fig_scores():
     fig.subplots_adjust(left=0.065, right=0.995, top=0.80, bottom=0.14, wspace=0.08)
     for ax, st in zip(axes, SETUPS):
         for g, key in enumerate(("in", "out")):
-            for w, base, col in (("claude", g - 0.2, CLAUDE), ("ppo", g + 0.2, PPO)):
+            for side, dx, mk, col in (("fable", -0.06, "^", "#d9822b"), ("astra", 0.06, "s", "#2a9d8f")):  # one session each
+                r = next(c for c in SCORES if c["run"] == f"solid-{st}-{side}")
+                v = sum(x["finished"] for x in r["rides"] if x["inside"] == (key == "in"))
+                ax.plot(g + dx, v, mk, ms=5.2, mfc=col, mec="white", mew=0.5, zorder=3)
+            for w, base, col in (("claude", g - 0.27, CLAUDE), ("ppo", g + 0.27, PPO)):
                 rs = rows(st, w)
                 vals = {}
                 for r in rs:
@@ -220,10 +224,12 @@ def fig_scores():
         ax.tick_params(length=2.5, labelsize=8)
         ax.set_title(SETUP_NAME[st], fontsize=8.5, fontweight="bold", pad=4)
     axes[0].set_ylabel("Test rides finished (of 14)")
-    h = [Line2D([], [], marker="o", ls="", ms=5.6, mfc=CLAUDE, mec="white", label="Claude (one per session)"),
-         Line2D([], [], marker="o", ls="", ms=5.6, mfc=PPO, mec="white", label="PPO (one per seed)"),
-         Line2D([], [], marker="D", ls="", ms=5.2, mfc="white", mec=PPO, mew=1.3, label="PPO seed 1, hinted (free pedaling)")]
-    fig.legend(handles=h, loc="upper center", ncol=3, frameon=False, bbox_to_anchor=(0.53, 1.0), handletextpad=0.2, columnspacing=1.6)
+    h = [Line2D([], [], marker="o", ls="", ms=5.6, mfc=CLAUDE, mec="white", label="Claude Opus 5.5 (per session)"),
+         Line2D([], [], marker="o", ls="", ms=5.6, mfc=PPO, mec="white", label="PPO (per seed)"),
+         Line2D([], [], marker="D", ls="", ms=5.2, mfc="white", mec=PPO, mew=1.3, label="PPO seed 1, hinted"),
+         Line2D([], [], marker="^", ls="", ms=5.2, mfc="#d9822b", mec="white", label="Fable 5.2 (side check)"),
+         Line2D([], [], marker="s", ls="", ms=5.2, mfc="#2a9d8f", mec="white", label="gpt-6.2-astra (side check)")]
+    fig.legend(handles=h, loc="upper center", ncol=5, frameon=False, bbox_to_anchor=(0.53, 1.0), handletextpad=0.1, columnspacing=1.0, fontsize=6.8)
     save(fig, "scores.pdf")
 
 
