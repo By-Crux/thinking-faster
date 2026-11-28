@@ -25,7 +25,14 @@ Real time & 0 of 3 & 0 of 3 & 0 of 3 & 0 of 9 \\
 
 In real time the model never got an action in. In all nine rides it made one call, to observe, and no step. It thought for 5.7 to 283 seconds before that call; the call started the clock, and the bike fell on its own 2.2 to 2.55 seconds later, depending on the setup, while the model was still thinking. The three rides in each setup are identical for that reason.
 
-Under the deadline the model rides a little and then falls. The best of the nine rides passed one gate, and the rides ended between 2.15 and 7.55 seconds.
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/strip-clock.pdf}
+\caption{The same model, prompt and bike on the bolted e-bike, with time frozen (top) and in real time (bottom), at the ride times shown. In real time the bike falls at 2.55\s{} with no action taken; with time frozen the model rides on and finishes at 14.25\s{}. Frames from the re-simulated ride videos; the videos are on the project page.}
+\label{fig:strip-clock}
+\end{figure}
+
+Figure~\ref{fig:strip-clock} shows one ride of each. Under the deadline the model rides a little and then falls. The best of the nine rides passed one gate, and the rides ended between 2.15 and 7.55 seconds.
 
 With time frozen, the five rides that finished took 14.25 to 16.55 seconds. The one free e-bike ride that did not finish came off the bike at 10.95 seconds after two gates; on its restart, the same session passed all three gates and then hit a post at 13.2 seconds.
 
@@ -47,6 +54,13 @@ and then, starting the restart:
 \begin{quote}\small
 I fell at 9.6 s on the first try after leaning the torso with the waist, and the simulator has given one restart. I'm re-riding now, repeating the gate 1 and 2 commands and finishing without touching the waist.
 \end{quote}
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/strip-fable.pdf}
+\caption{Claude Fable 5.2 on free pedaling with time frozen: its first ride (top) and its restart in the same session (bottom), at the same ride times. The two match until the restart's replay of the first ride ends at 6.1\s{}. The first ride then starts to lean its torso with its waist (7.45\s{}), makes the one-step change it later blamed (8.35\s{}) and falls at 9.6\s{}; the restart holds its waist still and finishes at 15.55\s{}. The videos are on the project page.}
+\label{fig:strip-fable}
+\end{figure}
+
 Because the simulation is deterministic, it replayed its first ride's commands exactly for 122 steps, 6.1 seconds, which is before its first ride had moved the waist at all (7.45 seconds). From there it held its waist targets constant to the finish, where on the first ride waist roll had ranged from $-0.30$ to $+0.05$. It finished in 15.55 seconds, pedaling 8.1 turns forward and none back. The restart was therefore not an independent second try: it began by reproducing the first ride, and changed what came after. It is a single run, and Opus's three restarts on the same setup each fell within 8 seconds.
 
 \subsection{Code as policy}
@@ -171,7 +185,7 @@ So the cheaper rider depends on the setup. On the bolted e-bike a policy cost ab
 These are single runs and are not pooled with the scored ones.
 
 \paragraph{Other models, step by step.}
-Claude Fable 5.2 with time frozen finished both e-bikes, in 14.35 and 14.2 seconds, and finished free pedaling on its restart (Section~\ref{sec:res-fable}). gpt-6.2-astra with time frozen, without the restart, finished the bolted e-bike in 10.7 seconds and the free e-bike in 10.55 seconds, and fell at 1.5 seconds on free pedaling. At low effort in its fast mode, under the deadline, it finished none of three.
+Claude Fable 5.2 with time frozen finished both e-bikes, in 14.35 and 14.2 seconds, and finished free pedaling on its restart (Section~\ref{sec:res-fable}, Figure~\ref{fig:strip-fable}). gpt-6.2-astra with time frozen, without the restart, finished the bolted e-bike in 10.7 seconds and the free e-bike in 10.55 seconds, and fell at 1.5 seconds on free pedaling. At low effort in its fast mode, under the deadline, it finished none of three.
 
 \paragraph{Thinking less under the deadline.}
 Opus at low effort, under the three-second deadline, passed all three gates on the free e-bike and fell at 19.1 seconds, short of the finish. At its highest effort no deadline ride passed a second gate. On the other two setups the low-effort rides hit a post, at 8.9 and 4.15 seconds.

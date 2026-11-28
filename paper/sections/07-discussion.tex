@@ -1,6 +1,15 @@
 \section{Discussion}
 \label{sec:discussion}
 
+Figure~\ref{fig:scoreboard} puts every rider on every setup in one grid.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/scoreboard.pdf}
+\caption{Every rider on every setup. The plain ride is the one ride every rider rode: for direct control, its rides of the course, counted as finished on the first attempt or the one restart; for code as policy and PPO, the plain test ride. Direct control never rode the 28 test rides. Each cell gives the count; shading is the share finished. Side checks are single runs.}
+\label{fig:scoreboard}
+\end{figure}
+
 \paragraph{The clock first, then the bike.}
 The clock is the first obstacle, and on two of three setups the only one. The same model, prompt and bike rode with time frozen and fell with the clock running. With time frozen it rode both e-bikes, five rides of six, more than we predicted. Free pedaling is where the second reason shows: with unlimited time per step and no practice, the model could not keep the bike up while driving it with its own legs through a freewheel. But the gap closed with very little experience. With practice through code, every pedaling controller the model wrote pedals the course. And Fable, in a single run, was pedaling on its first ride step by step; it fell from a balance mistake it then diagnosed itself, and finished on its restart. What the models lacked on free pedaling looks less like knowledge they cannot have and more like experience of this bike that a few rides supply.
 

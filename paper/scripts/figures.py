@@ -413,6 +413,76 @@ def fig_paths_free():
     save(fig, "paths-free.pdf")
 
 
+# ---------- 8. Scoreboard ----------
+
+def share_colour(t):
+    stops = [(0.0, (240, 249, 232)), (0.25, (186, 228, 188)), (0.5, (123, 204, 196)), (0.75, (67, 162, 202)), (1.0, (8, 88, 158))]
+    for (a, ca), (b, cb) in zip(stops, stops[1:]):
+        if t <= b:
+            f = (t - a) / (b - a)
+            return tuple((x + (y - x) * f) / 255 for x, y in zip(ca, cb))
+    return tuple(x / 255 for x in stops[-1][1])
+
+
+def fig_scoreboard():
+    """Every rider on every setup: the plain ride (direct control: first attempt or the one restart), and the 28 test
+    rides inside and beyond the practice range for code as policy and PPO. Same grid as the project page."""
+    R = {r["id"]: r for r in json.loads((DATA / "runs.json").read_text())["arm1"]}
+    S = {c["run"]: c for c in SCORES}
+
+    def a1(ids, c):
+        if c != "plain":
+            return None
+        rs = [R[i] for i in ids]
+        rst = lambda r: r["result"] != "finished" and (r.get("restart") or {}).get("result") == "finished"
+        return sum(r["result"] == "finished" or rst(r) for r in rs), len(rs), any(rst(r) for r in rs)
+
+    def a23(runs, c):
+        cs = [S[r] for r in runs]
+        if c == "plain":
+            return sum(next(x for x in k["rides"] if x["ride"] == "plain")["finished"] for k in cs), len(cs), False
+        return sum(x["finished"] for k in cs for x in k["rides"] if x["inside"] == (c == "in")), 14 * len(cs), False
+    RW = [("Direct control", "Opus 5.5, time frozen", True, lambda st, c: a1([f"{st}-frozen-{n}" for n in (1, 2, 3)], c)),
+          ("", "Opus 5.5, 3 s per step", True, lambda st, c: a1([f"{st}-deadline-{n}" for n in (1, 2, 3)], c)),
+          ("", "Opus 5.5, real time", True, lambda st, c: a1([f"{st}-realtime-{n}" for n in (1, 2, 3)], c)),
+          ("", "Fable 5.2, time frozen", False, lambda st, c: a1([f"{st}-fable-frozen"], c)),
+          ("", "gpt-6.2-astra, time frozen", False, lambda st, c: a1([f"{st}-astra-frozen"], c)),
+          ("Code as policy", "Opus 5.5", True, lambda st, c: a23([f"solid-{st}-{n}" for n in (1, 2, 3)], c)),
+          ("", "Fable 5.2", False, lambda st, c: a23([f"solid-{st}-fable"], c)),
+          ("", "gpt-6.2-astra", False, lambda st, c: a23([f"solid-{st}-astra"], c)),
+          ("PPO", "three seeds", True, lambda st, c: a23([r["run"] for r in rows(st, "ppo")], c))]
+    COLS = [("plain", "Plain"), ("in", "Inside"), ("out", "Beyond")]
+    fig, ax = plt.subplots(figsize=(6.5, 3.5))
+    fig.subplots_adjust(left=0.30, right=0.995, top=0.86, bottom=0.12)
+    ax.set_xlim(0, 9); ax.set_ylim(len(RW), 0); ax.axis("off")
+    for j, st in enumerate(SETUPS):
+        ax.text(j * 3 + 1.5, -0.95, SETUP_NAME[st], ha="center", va="center", fontsize=8.2, fontweight="bold")
+        for k, (_, cl) in enumerate(COLS):
+            ax.text(j * 3 + k + 0.5, -0.38, cl, ha="center", va="center", fontsize=6.8, color=MUTED)
+    for i, (grp, lab, scored, fn) in enumerate(RW):
+        ax.text(-0.12, i + 0.5, lab + ("" if scored else " (side check)"), ha="right", va="center", fontsize=7,
+                color=INK if scored else MUTED, fontweight="bold" if scored else "normal", transform=ax.transData)
+        if grp:
+            ax.text(-3.55, i + 0.5, grp, ha="left", va="center", fontsize=6.6, color=CLAUDE, transform=ax.transData)
+            if i:
+                ax.plot([-3.6, 9], [i, i], color=GRID, lw=0.6, clip_on=False)
+        for j, st in enumerate(SETUPS):
+            for k, (c, _) in enumerate(COLS):
+                v = fn(st, c)
+                x = j * 3 + k
+                if v is None:
+                    ax.text(x + 0.5, i + 0.5, "–", ha="center", va="center", fontsize=7, color="#c4c4cf")
+                    continue
+                got, n, rst = v
+                share = got / n
+                ax.add_patch(plt.Rectangle((x + 0.05, i + 0.08), 0.9, 0.84, color=share_colour(share), lw=0))
+                ax.text(x + 0.5, i + 0.5, f"{got}/{n}" + ("*" if rst else ""), ha="center", va="center", fontsize=6.6,
+                        fontweight="bold", color="white" if share > 0.6 else INK)
+    fig.text(0.30, 0.04, "Shading: share finished, from 0% (pale) to 100% (deep blue).   * finished on its one restart, after a fall.   "
+             "– not ridden.", fontsize=6.4, color=MUTED)
+    save(fig, "scoreboard.pdf")
+
+
 if __name__ == "__main__":
     fig_arm1()
     fig_task()
@@ -421,5 +491,6 @@ if __name__ == "__main__":
     fig_training()
     fig_cranks()
     fig_paths_free()
+    fig_scoreboard()
     for p in sorted(OUT.glob("*.pdf")):
         print(p)
