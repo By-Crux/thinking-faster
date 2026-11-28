@@ -17,9 +17,9 @@ INK, MUTED, LINE = "#2e2e38", "#6b6b78", "#e6e6ec"
 # Plain test ride, forward and backward crank turns, from record.json (paper/scripts/crank_turns.py).
 _CR = json.loads((HERE / "data/record.json").read_text())["cranks"]["runs"]
 CRANKS = [(lab, _CR[run]["fwd"], _CR[run]["back"], kind) for lab, run, kind in (
-    ("Claude session 1", "solid-free-pedal-1", "claude"), ("Claude session 2", "solid-free-pedal-2", "claude"),
-    ("Claude session 3", "solid-free-pedal-3", "claude"), ("Fable (side check)", "solid-free-pedal-fable", "side"),
-    ("Astra (side check)", "solid-free-pedal-astra", "side"), ("PPO seed 1", "arm3-solid-free-pedal-s1", "ppo"),
+    ("Opus 5.5, session 1", "solid-free-pedal-1", "claude"), ("Opus 5.5, session 2", "solid-free-pedal-2", "claude"),
+    ("Opus 5.5, session 3", "solid-free-pedal-3", "claude"), ("Fable 5.2 · side check", "solid-free-pedal-fable", "fable"),
+    ("gpt-6.2-astra · side check", "solid-free-pedal-astra", "astra"), ("PPO seed 1", "arm3-solid-free-pedal-s1", "ppo"),
     ("PPO seed 2", "arm3-solid-free-pedal-s2", "ppo"), ("PPO seed 1, hinted", "arm3-solid-free-pedal-s1-reference", "ppo"))]
 
 
@@ -119,26 +119,31 @@ def training_figure(g):
 
 
 def crank_figure():
-    W, label_w, rowh = 760, 170, 26
+    """Crank turns on the plain test ride, forward and backward, for every free pedaling controller and policy."""
+    W, label_w, rowh, gh = 760, 190, 26, 22
     maxv = 11
     bw = (W - label_w - 40) / 2
-    h = 34 + len(CRANKS) * rowh + 10
+    groups = [("Code as policy", [c for c in CRANKS if c[3] != "ppo"]), ("PPO", [c for c in CRANKS if c[3] == "ppo"])]
+    h = 34 + len(CRANKS) * rowh + len(groups) * gh + 10
     s = [f'<svg viewBox="0 0 {W} {h}" role="img" aria-label="Crank turns on the plain ride, forward and backward">']
     mid = label_w + bw
     s.append(svg_text(mid - 8, 14, "← backward turns", 11, "end", fill=MUTED))
     s.append(svg_text(mid + 8, 14, "forward turns →", 11, fill=MUTED))
     s.append(f'<line x1="{mid}" x2="{mid}" y1="22" y2="{h - 6}" stroke="{INK}"/>')
-    y = 30
-    for lab, f, b, kind in CRANKS:
-        col = {"claude": C_CLAUDE, "side": "#a59ce9", "ppo": "#8a8a99"}[kind]
-        s.append(svg_text(0, y + 15, lab, 13, weight=600 if kind == "claude" else 400, fill=C_CLAUDE if kind == "claude" else INK))
-        wf, wb = bw * f / maxv, bw * b / maxv
-        s.append(f'<rect x="{mid}" y="{y + 4}" width="{wf:.1f}" height="14" rx="2" fill="{col}"/>')
-        if b:
-            s.append(f'<rect x="{mid - wb:.1f}" y="{y + 4}" width="{wb:.1f}" height="14" rx="2" fill="{col}" opacity="0.55"/>')
-            s.append(svg_text(mid - wb - 6, y + 15, f"{b:.1f}", 11, "end", mono=True))
-        s.append(svg_text(mid + wf + 6, y + 15, f"{f:.1f}", 11, mono=True))
-        y += rowh
+    y = 26
+    for gname, items in groups:
+        s.append(svg_text(0, y + 16, gname.upper(), 10, fill=C_CLAUDE if gname != "PPO" else MUTED, mono=True, extra='letter-spacing="0.08em"'))
+        y += gh
+        for lab, f, b, kind in items:
+            col = {"claude": C_CLAUDE, "fable": "#d9822b", "astra": "#2a9d8f", "ppo": "#8a8a99"}[kind]
+            s.append(svg_text(0, y + 15, lab, 13, weight=600 if kind == "claude" else 400, fill=C_CLAUDE if kind == "claude" else INK))
+            wf, wb = bw * f / maxv, bw * b / maxv
+            s.append(f'<rect x="{mid}" y="{y + 4}" width="{wf:.1f}" height="14" rx="2" fill="{col}"/>')
+            if b:
+                s.append(f'<rect x="{mid - wb:.1f}" y="{y + 4}" width="{wb:.1f}" height="14" rx="2" fill="{col}" opacity="0.55"/>')
+                s.append(svg_text(mid - wb - 6, y + 15, f"{b:.1f}", 11, "end", mono=True))
+            s.append(svg_text(mid + wf + 6, y + 15, f"{f:.1f}", 11, mono=True))
+            y += rowh
     s.append("</svg>")
     return "".join(s)
 
@@ -728,7 +733,7 @@ def render(g):
   <p>The first two PPO seeds, trained plainly, both ratcheted. We set the test after watching the first of them do it at 44M decisions, while both were still training; under the test as first frozen, which was only finishing the ride, they would have counted as pedaling. Following the ladder fixed in advance, a third seed was trained with a small reward for following a hand-solved pedal stroke. It ratcheted too. On the plain ride all of Claude's controllers turn the cranks forward only, and across all 28 test rides their net forward share never fell below {cl_min:.2f}, while the policies' stayed between {ppo_min:.2f} and {ppo_max:.2f}.</p>
   <figure class="panel">
     {crank_figure()}
-    <figcaption><b>Figure {next(F)}.</b> Crank turns on the plain test ride. Claude's three controllers and both side-check models turn the cranks forward only; all three PPO policies turn them about as far backward as forward.</figcaption>
+    <figcaption><b>Figure {next(F)}.</b> Crank turns on the plain test ride. Every code-as-policy controller, Opus's three and the Fable and gpt-6.2-astra side checks, turns the cranks forward only; all three PPO policies turn them about as far backward as forward.</figcaption>
   </figure>
   <figure class="panel">
     <div class="vgrid three">
