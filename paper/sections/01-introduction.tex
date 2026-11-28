@@ -37,7 +37,7 @@ Each trained policy took 3 to 39 hours on a 64-vCPU cloud machine that ran two t
 
 Our contributions are: (1) a design that separates speed from grounding by holding the model, prompt and task fixed and changing only the clock; (2) five predictions fixed, and the code frozen, before any scored run, with the ones that failed and every later change reported; (3) a like-for-like comparison of a model-written controller and a trained policy on the same held-out rides, inside and beyond a shared practice range, including which rides each one fails; and (4) the code, prompts and data behind every number, released with the project page (Section~\ref{sec:repro}).
 
-\begin{figure}[t]
+\begin{figure*}[t]
 \centering
 \includegraphics[width=\linewidth]{figures/arm1-grid.pdf}
 \caption{Arm 1: every first ride, by clock and setup, the model choosing joint targets every 50\,ms.
@@ -46,4 +46,4 @@ Our contributions are: (1) a design that separates speed from grounding by holdi
   Filled: finished.
   A dot inside a ring: finished on the session's one restart.}
 \label{fig:arm1}
-\end{figure}
+\end{figure*}
