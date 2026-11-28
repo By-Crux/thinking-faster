@@ -776,7 +776,7 @@ def render(g):
 
 <section class="sec" id="conclusions">
   <h2>Conclusions and limitations</h2>
-  <figure class="panel scroll">{scoreboard(g, RUNS)}<figcaption><b>Figure {next(F)}.</b> Every rider on every setup. The plain ride is the one ride every rider rode: for direct control, its rides of the course, counted as finished on the first attempt or the one restart; for code as policy and PPO, the plain test ride. The 28 test rides were ridden by code as policy and PPO only. Shading is the share finished; each cell gives the count.</figcaption></figure>
+  <figure class="panel scroll">{scoreboard(g, RUNS)}<figcaption><b>Figure {next(F)}.</b> Every rider on every setup.</figcaption></figure>
   <p><b>The clock is the first obstacle.</b> The same model, prompt and bike went from {frozen} of 9 rides finished to {dead} of 9 when the clock ran. In real time it never got an action in.</p>
   <p><b>Removing the clock is not enough on its own.</b> With unlimited time per step the model rode both e-bikes but fell on every free pedaling ride. Writing a controller and practicing it fixed that: every controller pedals.</p>
   <p><b>Code that practices holds up against a trained policy inside its range.</b> Claude's controllers finished {c_in['bolted']}, {c_in['free']} and {c_in['free-pedal']} of 42 test rides inside the practice range, against {p_in['bolted'][0]}, {p_in['free'][0]} and {p_in['free-pedal'][0]} for PPO, and no trained policy learned to pedal.</p>
