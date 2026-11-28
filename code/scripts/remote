@@ -1,0 +1,14 @@
+#!/usr/bin/env bash
+# Push the code, then run a command in the project folder on the Mac Mini.
+#   scripts/remote uv run python bench/bench_g1.py 8
+#   scripts/remote --no-push ls runs
+set -euo pipefail
+cd "$(dirname "$0")/.."
+
+HOST="${MINI_HOST:-mini}"
+if [ "${1:-}" = "--no-push" ]; then
+  shift
+else
+  scripts/sync push >/dev/null
+fi
+ssh "$HOST" "cd ~/Robotics/experiments/thinking-faster && $*"

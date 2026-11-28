@@ -1,0 +1,44 @@
+% Sources (laptop, ~/Work/ByCrux/dev/robotics/experiments/thinking-faster):
+%   what it was: NOTES.md (Arm 1 sections dated Oct 24 and 25, Arm 2 section dated Oct 26; setups, session counts, 51 held-out rides);
+%     docs/plans/2026-11-01-arm3-ppo.md (four setups, 100M budget, shakedown); git log --oneline -- src/ docs/ (Arm 3 commits 1 to 4 Nov 2026,
+%     commit 058468b 4 Nov "each setup's last policy rides the same 28 final tests"); runs/arm3/final-tests.log (last write 5 Nov).
+%     "one seed, a handed pedal stroke, no restart, no shove notice, one model": docs/plans/2026-11-22-confirmatory-rerun-prep.md, Summary, first bullet.
+%     Handed stroke: commit 2d8b4d1 (4 Nov 2026), "the legs play a pedal stroke ahead of the crank".
+%   the bike and the check: docs/plans/2026-11-22-solid-bike.md, Summary, first bullet (74 rides; 8 cm, 3 cm, 3.5 cm; Sam's decision);
+%     docs/plans/2026-11-22-solid-bike-notes.md section 8.5 (the table: overlap_cm, ride results, both conditions off and on) and section 2.
+%     The table's off-rows use the not-solid bike; replays matched the logs to 1e-9. scripts/overlap_check.py defines overlap_cm.
+%   the nine rides of 22 Nov on the pass-through bike: Mini runs/confirm-arm1/*/summary.json and run.json (code de282868080e).
+\section{The first, exploratory study}
+\label{app:first}
+
+The first study ran from 24 October to 5 November 2026. It used four setups: the bolted e-bike, the free e-bike, bolted pedaling and free pedaling. In bolted pedaling the robot's pelvis is fixed to the frame, its hands hold the grips and its feet are clipped to the pedals. It had the same three arms, with one to four rides per Arm 1 cell and one session or policy per setup for Arms 2 and 3. Arm 1 ran with time frozen, with a three-second deadline and in real time. Arm 2 had one session per setup, scored on 51 held-out rides. Arm 3 scored one final PPO policy per setup: bolted e-bike for 12 million decisions, free e-bike for 50 million and free pedaling for 100 million, and none for bolted pedaling. Its free pedaling policy was handed a pedal stroke to play ahead of the crank, which the confirmatory policies are not.
+
+\paragraph{The pass-through bike.}
+In this study the simulator had no contact between the robot and the bike's frame, fork, motor, cranks or wheels, and none between the robot's own parts, so a limb could pass through them. On the free setups, contact boxes for the saddle and the pedals held the robot up.
+
+\paragraph{The check.}
+On 22 November 2026 a check of 74 rides of the first study measured how far the robot's parts sat inside the bike. Arm 3's trained policies finished rides with a knee 8\,cm into the motor, a hip 3\,cm into the frame and a wrist 3.5\,cm into the fork. Arms 1 and 2 mostly stayed clear. Table~\ref{tab:solid} gives the deepest new overlap in the plain ride of each final policy and of each Arm 2 final controller, ridden again, and the same ride on a solid bike.
+
+\begin{table}[t]
+\centering
+\small
+\begin{tabular}{@{}p{0.34\linewidth}p{0.17\linewidth}p{0.20\linewidth}p{0.20\linewidth}@{}}
+\toprule
+Controller & Deepest overlap & Plain ride, pass-through & Plain ride, solid \\
+\midrule
+Arm 3, bolted e-bike, 12M & 8.1\,cm, knee in motor & Finished, 7.65\s{} & Finished, 7.65\s{} \\
+Arm 3, free e-bike, 50M & 3.0\,cm, hip in frame & Finished, 7.70\s{} & Finished, 7.85\s{} \\
+Arm 3, free pedaling, 100M & 3.6\,cm, wrist in fork & Finished, 12.70\s{} & Fell at 0.80\s{} \\
+Arm 2, bolted e-bike & 0.0\,cm & Finished, 14.55\s{} & Finished, 14.55\s{} \\
+Arm 2, free e-bike & 0.1\,cm & Finished, 12.60\s{} & Finished, 12.60\s{} \\
+Arm 2, free pedaling & 0.0\,cm & Finished, 14.70\s{} & Finished, 14.70\s{} \\
+\bottomrule
+\end{tabular}
+\caption{The first study's final controllers, ridden again on the plain test ride on the pass-through bike and on a solid bike. The overlap is the deepest new overlap in the pass-through ride.}
+\label{tab:solid}
+\end{table}
+
+The three Arm 2 controllers rode identically on both bikes. The free pedaling policy could not ride the solid bike. The other two policies finished it, in 7.65 and 7.85 seconds. So the check does not show that every policy depended on passing through the bike. It shows that the bike was not solid, that the trained policies went through it by centimetres where the other arms mostly did not, and that one policy could not ride when it was solid. That made the comparison between the arms uneven, and we made the bike solid. Later, we made the robot's own parts solid as well. \todo{The 74-ride check itself is recorded only as one summary sentence in the solid-bike plan. Its list of rides, its method (presumably scripts/overlap\_check.py) and its per-arm numbers are not in any file we have. The plan's wrist figure is 3.5\,cm and the table's is 3.6\,cm from the later replay. Add the check's output, or say that the table replaces it.}
+
+\paragraph{What was rerun.}
+Arm 1 was rerun on the solid bike. Arms 2 and 3 were not rerun as such: their confirmatory sessions and trainings all started after the bike was solid and the code was frozen. All of these have three setups and three runs per cell, and the first study's results are not used. The rerun also changed Arm 3's pedaling (the policy moves its own legs and has its own seeds) and added a restart after a fall and a shove notice to Arm 1, and side checks with other models. \todo{State why bolted pedaling is not in the rerun. The files we have show it has no confirmatory runs and give no reason.} Before the check, on 22 November 2026, nine frozen-time Arm 1 rides of the confirmatory design had been run on the pass-through bike, three per setup. Their first rides finished on 2 of 3 bolted e-bike runs, 2 of 3 free e-bike runs and 0 of 3 free pedaling runs. They are not used, and the same cells were run again on the solid bike.

@@ -408,7 +408,7 @@ def render(g):
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Thinking Faster</title>
+<title>Thinking Faster: Direct Control vs Code as Policy vs PPO in Fast Dynamics</title>
 <meta name="description" content="A simulated humanoid rides a bicycle through a slalom, controlled by a language model step by step, by code the model wrote, and by a trained policy.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -422,7 +422,7 @@ def render(g):
   <div class="hero-shade"></div>
   <div class="hero-inner">
     <h1>Thinking Faster</h1>
-    <p class="hero-sub">The limits of frontier models in direct dynamics control, beyond latency.</p>
+    <p class="hero-sub">Direct Control vs Code as Policy vs PPO in Fast Dynamics</p>
     <p class="hero-authors">Sam Padilla</p>
     <p class="hero-affil"><a href="https://bycrux.com/research"><svg class="crux-mark" viewBox="0 0 160 160" aria-hidden="true"><path d="M57 0 439 574 80 1118H328L454 914Q506 830 546 753Q560 724 576 695Q590 724 604 753Q640 830 694 914L823 1118H1067L703 566L1084 0H837L687 238Q635 321 596 396Q582 423 568 449Q555 423 542 396Q506 321 454 238L302 0Z" transform="translate(28.9714 130) scale(0.089445 -0.089445)" fill="currentColor"/><circle cx="80" cy="80" r="17" fill="#e91e8c"/></svg>By Crux</a></p>
     <nav class="ctas">
@@ -468,13 +468,13 @@ def render(g):
   <h3 class="sub">Three riders</h3>
   <p>We call each way of riding an arm. All three ride the same robot, bike and course and see the same state.</p>
   <div class="arms">
-    <div class="arm">{rider_diagram(1)}<span class="arm-n">Arm 1</span><h4>The model decides every step</h4>
+    <div class="arm">{rider_diagram(1)}<span class="arm-n">Arm 1 · Direct control</span><h4>The model decides every step</h4>
       <p>Claude Opus 5.5, at its highest reasoning effort, is given two tools. <code>observe</code> returns the full state; <code>step</code> sets joint targets and advances the simulation 50 ms. It cannot run code, keep notes, reset or see a past ride. The only thing we change is the clock: <b>frozen</b> (the simulation waits for the model), <b>three seconds per step</b> (the step runs anyway with the last targets), or <b>real time</b>.</p>
       <dl><dt>Practice</dt><dd>None. Every ride is a first attempt.</dd><dt>Scored</dt><dd>Three rides per clock and setup.</dd></dl></div>
-    <div class="arm">{rider_diagram(2)}<span class="arm-n">Arm 2</span><h4>The model writes a controller: code as policy</h4>
+    <div class="arm">{rider_diagram(2)}<span class="arm-n">Arm 2 · Code as policy</span><h4>The model writes a controller</h4>
       <p>In a fresh session the same model writes a Python function, <code>control(state)</code>, that the simulation calls 20 times a second. It practices by running full rides under conditions it picks from the practice range, reading their logs and frames, and running its own analysis. It has no access to the simulator or its model files.</p>
       <dl><dt>Practice</dt><dd>Up to 30 rides or 6 hours.</dd><dt>Scored</dt><dd>On the 28 test rides, in real time with 50 ms per call and no model present. Three sessions per setup.</dd></dl></div>
-    <div class="arm">{rider_diagram(3)}<span class="arm-n">Arm 3</span><h4>A trained policy</h4>
+    <div class="arm">{rider_diagram(3)}<span class="arm-n">Arm 3 · PPO</span><h4>A trained policy</h4>
       <p>A neural network with two hidden layers of 256 units is trained with PPO. It sees the same state plus the course, and every training ride draws a shove, a backpack and a tyre grip from the same practice range Arm 2 may use.</p>
       <dl><dt>Practice</dt><dd>12M decisions on the bolted e-bike, 50M on the free e-bike, 100M on free pedaling.</dd><dt>Scored</dt><dd>On the same 28 test rides. Three seeds per setup.</dd></dl></div>
   </div>
@@ -492,7 +492,7 @@ def render(g):
 </section>
 
 <section class="sec" id="results">
-  <h2>Arm 1 · The model decides every step</h2>
+  <h2>Arm 1 · Direct control: the model decides every step</h2>
   <p>With time frozen between steps, Opus finished {frozen} of 9 first-attempt rides. With three seconds per step it finished {dead}, and in real time {real}. In all nine real-time rides it made one call, to observe, and never a step. It thought for {rt_think[0]:.1f} to {rt_think[1]:.0f} s before that call; the call started the clock, and the bike fell on its own {rt_fall[0]:.1f} to {rt_fall[1]:.2f} s later while the model was still thinking. Under the deadline it rode a little and fell: the best of nine rides passed one gate.</p>
   <figure class="panel">
     {arm1_dots(RUNS)}
@@ -532,7 +532,7 @@ def render(g):
 </section>
 
 <section class="sec" id="arm2">
-  <h2>Arm 2 · The model writes a controller: code as policy</h2>
+  <h2>Arm 2 · Code as policy: the model writes a controller</h2>
   <p>All nine Opus sessions produced a controller. Six submitted one; three used all 30 practice rides without submitting, so the code their last ride ran was scored. Inside the practice range the controllers finished {c_in['bolted']}, {c_in['free']} and {c_in['free-pedal']} of 42 test rides on the three setups. Beyond it they finished {c_out['bolted']}, {c_out['free']} and {c_out['free-pedal']}, and the hardest shoves did the most damage: they lost {c300_lost} of the {c300_n} rides with a 300 N shove. No control step ran late on any test ride.</p>
 <details class="more"><summary>Every Arm 2 session: {len(RUNS["arm2"])} sessions and their practice rides</summary>
   {arm2_table(RUNS, rows, table, SETS)}
@@ -550,7 +550,7 @@ def render(g):
 </section>
 
 <section class="sec" id="arm3">
-  <h2>Arm 3 · A trained policy</h2>
+  <h2>Arm 3 · PPO: a trained policy</h2>
   <p>PPO trains on the same practice range for a fixed budget per setup. On the bolted e-bike all three seeds learned within 12M decisions. On the free e-bike two of the three seeds learned to stay up and pass the first gate, then rode in circles around the second gate until they fell or ran out of time. Each finished {C3["solid-free-s1"]["training_rides_finished"]} of about {round(C3["solid-free-s1"]["training_rides"], -4):,} training rides in 50M decisions, and none of the 28 test rides. The third seed found the way through and finished the plain ride in 7.6 s. On free pedaling every policy finishes the course, but none pedals.</p>
 <details class="more"><summary>Every trained policy: training, cost and test rides</summary>
   {arm3_table(COST, TRAIN, rows, table, SETS)}

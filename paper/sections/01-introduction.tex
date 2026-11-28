@@ -1,0 +1,29 @@
+\section{Introduction}
+\label{sec:intro}
+
+Two reasons are usually given for why large language models do not control machines at the level of motor commands. The first is speed: a fast machine needs a new command every few tens of milliseconds, and a frontier model takes seconds to minutes to produce one. The second is grounding: the model may not know the dynamics well enough to choose motor commands, however long it thinks. The two reasons call for different remedies. If speed is the obstacle, faster inference, or a slow model above a fast controller, is enough. If grounding is the obstacle, no amount of speed will help. The two are rarely tested apart.
+
+We test them apart on bicycle riding, a clear case of fast control that depends on the dynamics: the rider has to react quickly, and the bike stays up only through how the rider steers and shifts its weight. A simulated humanoid robot rides a bicycle through a slalom, and three riders take the same robot, bike and course. In the first, direct control, a language model chooses the robot's joint targets at every control step, and the only thing we change is the clock: time waits for the model, or the model has three seconds per step, or the simulation runs in real time. In the second, code as policy \citep{liang2022code}, the same model writes a controller and practices it on full rides. In the third, a small neural network is trained with PPO on the same range of practice conditions. The three setups matter as much as the three riders: the robot is bolted to an e-bike, or sits freely on it, or sits freely on a bike it has to pedal. The last two are scored on the same 28 held-out rides, half of them inside the conditions they practiced on and half beyond them.
+
+We find five things.
+\begin{enumerate}
+  \item \textbf{The clock decides whether the model can ride at all.} With time frozen between steps, Claude Opus 5.5 finished 5 of 9 first-attempt rides. With three seconds per step it finished none of 9, and in real time none of 9: there it never got a single action in before the bike fell on its own (Figure~\ref{fig:arm1}).
+  \item \textbf{Removing the clock is not enough everywhere.} On the hardest setup, where the robot has to pedal, the model fell within 4.5 seconds on all three rides even with unlimited time per step. Experience fixed it. Writing a controller and practicing it, the model produced three pedaling controllers that all finish the course and turn the cranks in full circles. And in a single side check, Claude Fable 5.2, deciding every step with time frozen, pedaled past two gates, fell, worked out why, and finished on its restart: the only step-by-step free pedaling finish in the study.
+  \item \textbf{Code as policy was the best method on every setup.} The controllers the model wrote and practiced finished as many test rides as PPO policies trained on the same range or more, on every setup, inside the practice range and beyond it. Inside the range they finished 42, 39 and 41 of 42 test rides on the three setups, against 42, 12 and 41 for the policies. Two of three PPO seeds never learned the middle setup in their budget.
+  \item \textbf{No PPO policy learned to pedal.} All three, including one given a hint toward a pedal stroke, settled on ratcheting: rocking the cranks back and forth so the freewheel passes each forward push to the wheel. All three of the model's pedaling controllers turn the cranks in full circles.
+  \item \textbf{Beyond the practice range both broke, in different places.} The model's controllers lost 29 of the 36 rides with a 300\N{} shove; the trained policies lost 16 of the 18 rides on low tyre grip.
+\end{enumerate}
+Each controller the model wrote took one session of 41 to 75 minutes, at an estimated 13 to 28 dollars at API prices. Each trained policy took 3 to 39 hours on a 64-vCPU cloud machine that ran two trainings at a time, at 5 to 71 dollars of its list price.
+
+Our contributions are:
+(1) a design that separates speed from grounding by holding the model, prompt and task fixed and changing only the clock;
+(2) five predictions fixed, and the code frozen, before any scored run, with the ones that failed and every later change reported;
+(3) a like-for-like comparison of a model-written controller and a trained policy on the same held-out rides, inside and beyond a shared practice range, including which rides each one fails; and
+(4) the code, prompts and data behind every number, released with the project page (Section~\ref{sec:repro}).
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/arm1-grid.pdf}
+\caption{Arm 1: every first ride, by clock and setup, the model choosing joint targets every 50\,ms. The three scored rides per cell are Claude Opus 5.5 at its highest reasoning effort; only the clock changes between rows. The side checks beside them are single rides, at low effort under the deadline; real time had none. Filled: finished. A dot inside a ring: finished on the session's one restart.}
+\label{fig:arm1}
+\end{figure}

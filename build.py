@@ -265,7 +265,7 @@ def index():
       f"Same prompt, model and bike: {dead_n} of 9 with three seconds per step, {real_n} of 9 in real time. With unlimited time per step it finished all three bolted rides and two of three on the free e-bike.",
       "Measured · 3 rides per cell")}
 {card("In real time, it never gets a move in.", "2.5 s", "until the bike falls on its own",
-      f"The model made one observation and was still thinking when the bike fell. In the transcripts we opened, that first thought took {A1['first_thought']}.",
+      f"In all nine real-time rides the model made one call, to observe, which started the clock, and never a step. Before that call it thought for 5.7 to 283 s.",
       "Measured · 9 rides")}
 {card("Pedaling is where knowing the bike still matters.", "0 of 3", "frozen-time rides on free pedaling",
       "With all the time it wanted, the model fell or came off within 4.5 s every time. The same model, writing and practicing a controller, pedaled the course in every session.",
@@ -366,7 +366,7 @@ def full():
 <div>
 <p>A Unitree G1 humanoid, 1.3 m and 33 kg with 29 actuated joints, rides a bicycle in MuJoCo. Each joint has a position servo with the real robot's torque limit. A rider sets target angles every 50 ms. The bicycle has no steering motor.</p>
 <p>The course is three gates 10, 20 and 30 m ahead, offset 2.5 m left, right and left, and a finish at 40 m. A ride starts upright at 3 m/s and ends at the finish, at a fall, or after 40 s. A fall is leaning past about 46°, touching the ground, or rising more than about 25 cm off the saddle.</p>
-<p>The robot collides with every part of the bike and with itself. An earlier, exploratory version did not: the robot could pass through the bike, and the trained policies relied on that. No result from that version is used here.</p>
+<p>The robot collides with itself and with the bike's frame, fork, handlebar, motor, cranks and tyres. An earlier, exploratory version did not: the robot could pass through the bike, and the trained policies relied on that. No result from that version is used here.</p>
 </div>
 <div class="box">
 <h3>Three setups</h3>
@@ -424,7 +424,7 @@ def full():
 <div class="cols two">
 <div>
 <p>With time frozen, Opus finished <b>{frozen_n} of 9</b> first-attempt rides. With three seconds per step, <b>{dead_n} of 9</b>. In real time, <b>{real_n} of 9</b>. Prompt, model and bike are the same in all three rows.</p>
-<p class="muted">In real time the model never got an action in: one observation, then the bike fell on its own about 2.5 s in, so the three rides in each setup are identical. Under the deadline it rides a little and falls; the best of nine passed one gate, and rides ended between 2.15 and 7.55 s. Frozen finish times on the e-bikes were 14.25 to 16.55 s.</p>
+<p class="muted">In real time the model never got an action in: one observation, which started the clock, then the bike fell on its own 2.2 to 2.55 s later, so the three rides in each setup are identical. Under the deadline it rides a little and falls; the best of nine passed one gate, and rides ended between 2.15 and 7.55 s. Frozen finish times on the e-bikes were 14.25 to 16.55 s.</p>
 <p class="muted"><b>Free pedaling is the exception.</b> With unlimited time per step, Opus fell or came off within 4.5 s on all three rides, never passed a second gate, and no restart did better.</p>
 </div>
 <figure class="chart">{arm1_grid()}<figcaption>First-attempt rides that reached the finish, Claude Opus 5.5 at highest effort. Hover a dot for the ride.</figcaption></figure>

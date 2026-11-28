@@ -1,0 +1,24 @@
+[project]
+name = "thinking-faster"
+version = "0.1.0"
+description = "Does thinking faster fix control? A humanoid learns to ride a bike by thinking, by practicing, or by training"
+readme = "README.md"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "mcp>=2.3",
+    "mujoco>=3.16",
+    "numpy",
+    "pillow>=13.0.0",
+    "stable-baselines3>=2.4",
+    "torch>=2.15.0",
+]
+
+[dependency-groups]
+dev = ["pytest>=8"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/thinking_faster"]

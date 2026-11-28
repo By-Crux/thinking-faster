@@ -1,0 +1,66 @@
+% Sources (laptop: ~/Work/ByCrux/dev/robotics/experiments/thinking-faster; Mini: ~/Robotics/experiments/thinking-faster):
+%   pass marks: docs/plans/2026-11-22-confirmatory-rerun-prep.md, section "After the build: pilots, then the freeze" (items 1 to 6).
+%   pilots 2 and 3: runs/arm3-vm-archive/pilots/{pilot1.log, pilot2.log, solid-bolted-s0/, pilot-free-pedal-s0-reference/}
+%     (config.json, part-1.monitor.csv, final/meta.json). The CSV has one row per finished training ride
+%     (columns r, l, t, gates, reached, fallen); l is the ride's length in 50 ms decisions.
+%     Pilot 2: reached == True in the last 5000 rows: 4992. Pilot 3: l >= 300 (15 s) in the last 2000 rows: 0; max l 145; mean l 58.1.
+%   pilot 4: Mini runs/pilots/{restart-forced-1, solid-restart-forced}/{run.json, summary.json, restart/summary.json, transcript.jsonl}.
+%   pilot 5 and setup checks: Mini runs/checks/*/{run.json, claude_exit.json, codex.json, summary.json}.
+%   freeze: git tags confirm-freeze and confirm-freeze-2. Queue: runs/arm3-vm-archive/arm3/{queue.txt, queue.log}.
+%   Times: logs are UTC, the Mini's run.json carries UTC-6, tags carry UTC-8. Everything below is converted to Pacific (UTC-8).
+\section{Pilots}
+\label{app:pilots}
+
+Before the freeze we ran a short list of pilots. The build plan gives a pass mark, fixed before the pilot ran, for pilots 2 to 4. It gives none for pilot 1, which was a measurement, or for pilot 5. The plan says a pilot that fails goes back to the operator before anything is changed. Table~\ref{tab:pilots} lists the pilots. The pass marks are quoted from the plan, and the measured values are from the run folders named in the text.
+
+\begin{table}[t]
+\centering
+\small
+\begin{tabular}{@{}p{0.03\linewidth}p{0.19\linewidth}p{0.26\linewidth}p{0.28\linewidth}p{0.14\linewidth}@{}}
+\toprule
+ & Pilot & Pass mark & Measured & Passed? \\
+\midrule
+1 & Rented machine and speed & None. Measure decisions per second and redo the cost estimate & Two pilots ran at once at 1{,}113 and 849 decisions per second & No mark \\
+2 & 64 rides at once, bolted e-bike, 12M decisions & At least 90\% of the last 5{,}000 training rides finish, and the final checkpoint finishes its plain ride & 4{,}992 of 5{,}000 finished (99.8\%). Plain ride: \todo{not found} & First part yes; second \todo{open} \\
+3 & Pedaling hint, free pedaling, stopped at 5M & In the last 2{,}000 training rides, the bike is still above 2 metres per second 15\s{} in, in at least half & 0 of 2{,}000 rides lasted 15\s{}. All 2{,}000 fell & \textbf{No} \\
+4 & Restart after a fall & The second ride's transcript refers to how the first fell & Both runs did & Yes \\
+5 & Astra through the Codex CLI & None stated in the plan beyond its probe notes & The setup check made no step: model not supported & No \\
+\bottomrule
+\end{tabular}
+\caption{The pilots, their pass marks and what was measured.}
+\label{tab:pilots}
+\end{table}
+
+\paragraph{1. Machine and speed.}
+The plan asked for a Google Cloud machine with at least 64 vCPUs for each training run, a speed measurement, and a new cost estimate. The machine was a GCP n2-standard-64 at \$3.11 an hour list price (from the handoff notes, not from a run folder). \todo{The output of the speed benchmark (bench/bench\_g1.py with 64 rides, 12 steps) is not in the files we have. Add it, and say what the test suite run on the machine showed.} The two training pilots below ran on this machine at the same time and give a working speed. Pilot 2 trained 12{,}001{,}280 decisions in 10{,}787.5 seconds, 1{,}113 decisions per second. Pilot 3 trained 5{,}005{,}312 in 5{,}894.1 seconds, 849 per second. Both numbers are for a machine shared by the two runs, so they understate a single run.
+
+\paragraph{2. 64 rides at once.}
+The training pilot was the bolted e-bike, seed 0, 64 rides at once with 128 decisions each per update, for 12 million decisions. It started on 24 November 2026 at 09:36 and ended at 12:36. The pass mark has two parts. The first is a share of training rides: of the last 5{,}000 rides to finish, 4{,}992 reached the finish, which is 99.8\%, against a mark of 90\%. We counted the \texttt{reached} column of the run's monitor file. The second part, that the final checkpoint finishes the plain test ride, is not recorded in any file we have. \todo{Find the plain-ride result for runs/arm3-vm-archive/pilots/solid-bolted-s0/final, or ride it. Until then pilot 2 is passed on its first part only.} The plan's fallback, 8 rides at once with 1{,}024 decisions each, was not needed.
+
+\paragraph{3. The pedaling hint.}
+The pilot trained the free pedaling policy with the hint (\texttt{--pedal-help reference}, a small reward for leg targets that follow a pedal stroke we solved by hand), seed 0, and stopped it at 5 million decisions. It ran from 09:41 to 11:19 on 24 November 2026. The pass mark was that in the last 2{,}000 training rides the bike is still above 2 metres per second 15 seconds into the ride in at least half of them.
+
+The monitor file does not record speed, but it records each ride's length, and a ride that has ended cannot be moving at 15 seconds. In the last 2{,}000 rides, no ride lasted 15 seconds (300 decisions). The longest lasted 145 decisions, 7.25 seconds. The mean was 58 decisions, 2.9 seconds. All 2{,}000 ended in a fall, and none finished. So the share that met the mark was 0 of 2{,}000 against a mark of half. The pilot failed.
+
+The plan noted that a bike that only coasts has fallen by about 6 seconds. These rides fell sooner than that, on average. The pilot's run, its logs and its checkpoints (0.3, 1 and 3 million decisions and the final one) are archived at \path{runs/arm3-vm-archive/pilots/pilot-free-pedal-s0-reference}.
+
+\paragraph{After the failed pilot.}
+The queue of scored training runs holds one hinted seed: its list has a single line, \texttt{free-pedal 1 reference}, and the run is \path{solid-free-pedal-s1-reference}. The queue log records that it was added on 26 November 2026 at 11:08, with the note that plain seeds 1 and 2 had both failed the full-circle rule, and that the queue was then closed. The pilot ended at 11:19 on 24 November 2026, and the first scored training run started at 13:00 that day, so the pilot came first. \todo{The earlier plan of three hinted seeds, and the decision to cut it to one after the pilot, are not in any file we have. The design document that should hold them (a Claude artifact) could not be read. Add the date and the wording of the decision, or give the document.}
+
+\paragraph{4. Restart.}
+The plan's pass mark was that the transcript shows the model's second ride referring to how the first one fell. The pilot needs a ride that falls, so we ran the free pedaling prompt, with time frozen and one restart, with an 800\N{} shove at 1.0\s{} (\texttt{run.json}). The plan describes one real ride that is stopped after its first restart. We ran two forced ones.
+\begin{itemize}
+  \item \path{runs/pilots/restart-forced-1}, on 22 November 2026, on the first freeze's code (fingerprint \texttt{de282868080e}), before the bike was solid. The first ride fell at 1.4\s{} after 28 steps, and the restarted ride was stopped after 6 steps. In the restarted ride the model wrote: ``My first attempt failed when a sharp arm movement pulled my hands off the grips and the bike tipped over. Before the final attempt I'm fixing the steering, stronger balance gains, a planned arc route, and gentler pedaling.''
+  \item \path{runs/pilots/solid-restart-forced}, on 23 November 2026 from 00:10 to 00:26, on the final frozen code (\texttt{420728fb41a5}) and the solid bike. The first ride fell at 1.4\s{} after 28 steps, and the restarted ride fell at 1.3\s{} after 26. In the restarted ride the model wrote: ``The robot fell at 1.4 s after my first pedal stroke used too-large leg target jumps, which tore its feet and hands off the pedals and grips. I'll restart once, steering with the shoulders from the start and pedaling in small, gradual increments.''
+\end{itemize}
+Both passed. The quoted sentences are from the model's reasoning text in each run's transcript file.
+
+\paragraph{5. Astra.}
+The plan says the Astra pilot is covered by the notes of the Codex probe, and adds that the effort setting for Astra has to be decided. The probe's list of what it did not confirm says the pilot must check whether the effort setting and the service tier are actually applied. No pass mark is written down for it. The probe's notes are in \path{docs/plans/2026-11-22-codex-probe.md}.
+The Mini's setup check for the Astra wrapper, run on 22 November 2026 (\path{runs/checks/confirm-check-astra}), asked the model to call \texttt{observe} once and \texttt{step} three times. It made no call. The Codex CLI there (version 0.163.0-alpha.11.1) returned an error that the model ``is not supported when using Codex with a ChatGPT account''. The Astra rides were therefore run on the laptop, through the Codex CLI as the logged-in user, which is why their folders carry a \texttt{NOT\_ISOLATED} marker. The laptop's setup check on 22 November (\path{runs/checks/confirm-check-astra-laptop}) made the three steps asked, and so did a second check on the frozen code on 23 November at 00:10 (\path{runs/checks/solid-check-astra}, fingerprint \texttt{420728fb41a5}). Astra's frozen-time rides ran at maximum effort; its deadline rides ran at low effort in its fast mode. The Arm 2 Astra sessions used a separate launcher (\path{side/arm2_astra.py}), checked on 24 November (\path{runs/arm2/check-astra-1}).
+
+\paragraph{Setup checks.}
+Besides the pilots, a small model (Claude Haiku 5.5) was asked on the Mini to call \texttt{observe} once and \texttt{step} three times and stop, to test the launch path. These are checks that the ride server and the login work, not pilots, and none has a pass mark beyond completing the four calls. \path{runs/checks/confirm-check-claude} (22 November, first freeze's code) made the four calls. Two later checks made no call and returned ``Failed to authenticate: OAuth session expired and could not be refreshed'' (\texttt{solid-auth-check-1}, 23 November at 01:33, and \texttt{resume-check-1}, 23 November at 09:00); \texttt{resume-check-2} 15 minutes after the second one made all four calls. \texttt{free-pedal-check} is from 25 October, in the first study.
+
+\paragraph{The freeze.}
+Two tags were made. \texttt{confirm-freeze} was made on 22 November 2026 at 18:01, with the message ``code frozen for Arm 1 after its pilots (restart, Astra)'' and the Arm 1 fingerprint \texttt{de282868080e}. The first freeze was made before the solid bike. \texttt{confirm-freeze-2} was made on 23 November 2026 at 00:34, with the solid bike and self-collision, and states ``Supersedes confirm-freeze''. Its fingerprints are \texttt{420728fb41a5} for the ride code and \texttt{d8ff1c9b93c2} for the training code. Pilots 2 and 3 ran on 24 November, after this tag, on code with that training fingerprint (both runs' \texttt{config.json} record \texttt{code\_sha d8ff1c9b93c2}). No file under \path{src/}, \path{prompts/} or \path{scripts/} differs between the tag and the end of the branch, so no pilot led to a code change. The scored runs used these pilots' code unchanged.

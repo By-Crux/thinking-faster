@@ -1,0 +1,29 @@
+#!/usr/bin/env bash
+# Copy code to the Mac Mini, or bring run results back.
+#   scripts/sync         push code to the Mini (default)
+#   scripts/sync pull    pull runs/ (logs, policies) and videos/ back here
+set -euo pipefail
+cd "$(dirname "$0")/.."
+
+HOST="${MINI_HOST:-mini}"
+REMOTE_DIR="Robotics/experiments/thinking-faster"
+
+case "${1:-push}" in
+  push)
+    rsync -az --delete \
+      --exclude .git/ --exclude .venv/ --exclude __pycache__/ --exclude .DS_Store \
+      --exclude runs/ --exclude videos/ --exclude third_party/ \
+      ./ "$HOST:$REMOTE_DIR/"
+    echo "pushed to $HOST:~/$REMOTE_DIR"
+    ;;
+  pull)
+    mkdir -p runs videos
+    rsync -az "$HOST:$REMOTE_DIR/runs/" runs/
+    rsync -az "$HOST:$REMOTE_DIR/videos/" videos/ 2>/dev/null || true
+    echo "pulled runs/ and videos/ from $HOST"
+    ;;
+  *)
+    echo "usage: scripts/sync [push|pull]" >&2
+    exit 1
+    ;;
+esac

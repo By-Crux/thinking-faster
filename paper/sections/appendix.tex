@@ -1,0 +1,47 @@
+\input{sections/appendix-prompts}
+
+\section{The 28 test rides}
+\label{app:tests}
+
+Every controller in Arms 2 and 3 rides these 28 rides, with no model present and the controller running in real time. A shove lasts 0.1\s{} and pushes sideways on the torso. The rider is not told a ride's conditions.
+
+\begin{table}[h]
+\centering
+\small
+\input{generated/test-rides}
+\caption{The 28 held-out test rides. Rides 1 to 14 are inside the practice range, rides 15 to 28 beyond it.}
+\label{tab:tests}
+\end{table}
+
+\input{sections/appendix-pilots}
+
+\input{sections/appendix-first-study}
+
+\section{Every ride, session and policy}
+\label{app:all}
+
+Tables~\ref{tab:all-arm1} to~\ref{tab:all-arm3} list every scored run and every side check of the study, generated from the run folders. A dagger marks a side check.
+
+\begin{table}[p]
+\centering
+\scriptsize
+\input{generated/arm1-rides}
+\caption{Arm 1: every ride on the solid bike. Gates are of 3. Sim time is how far into the 40\s{} limit the ride ended; minutes is how long the model took. A restart is the same session's second ride after a fall. $^\dagger$Side check, a single run.}
+\label{tab:all-arm1}
+\end{table}
+
+\begin{table}[t]
+\centering
+\scriptsize
+\input{generated/arm2-sessions}
+\caption{Arm 2: every session. Practice is practice rides finished of those run. Minutes is the session's length. Inside and beyond are test rides finished of 14. Late is the number of control steps, across all 28 test rides, on which the controller took longer than its 50\,ms. $^\dagger$Side check, a single session.}
+\label{tab:all-arm2}
+\end{table}
+
+\begin{table}[t]
+\centering
+\scriptsize
+\input{generated/arm3-runs}
+\caption{Arm 3: every scored policy. Training rides finished counts every training ride of the run; last 5{,}000 is the share of the last 5{,}000 that reached the finish. Hours is the run's wall time on the shared cloud machine. Inside and beyond are test rides finished of 14. The resumed seed's ride count includes the rides between its last save and the interruption, which were run twice.}
+\label{tab:all-arm3}
+\end{table}

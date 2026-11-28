@@ -1,0 +1,9 @@
+#!/usr/bin/env bash
+# Open the bike in MuJoCo's viewer on this Mac.
+#   scripts/view                    # 5 m/s, no control
+#   scripts/view --speed 3 --balance
+# mjpython can't find uv's Python library on its own, so point it there.
+set -euo pipefail
+cd "$(dirname "$0")/.."
+PYHOME="$(uv run python -c 'import sys; print(sys.base_prefix)')"
+DYLD_LIBRARY_PATH="$PYHOME/lib" exec uv run mjpython checks/view_bike.py "$@"

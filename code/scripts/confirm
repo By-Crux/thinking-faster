@@ -1,0 +1,63 @@
+#!/usr/bin/env bash
+# The confirmatory study, one cell at a time. Run on the machine that rides (the Mini), from the project.
+#   scripts/confirm [--dry-run] <cell> <setup> [args]
+# setups: bolted, free, free-pedal. Rides land in runs/solid-arm1/, sessions in runs/arm2/solid-*,
+# policies in runs/arm3/solid-*.
+set -euo pipefail
+cd "$(dirname "$0")/.."
+
+DRY=""
+if [ "${1:-}" = "--dry-run" ]; then DRY=1; shift; fi
+cell="${1:?cell}"; setup="${2:?setup}"; shift 2
+
+case "$setup" in
+  bolted) task=course ;;
+  free) task=free-course ;;
+  free-pedal) task=free-pedal-course ;;
+  *) echo "setup: bolted, free or free-pedal" >&2; exit 2 ;;
+esac
+
+run() { if [ -n "$DRY" ]; then echo "$*"; else "$@"; fi; }
+ride() { run uv run python -m thinking_faster.arm1 --group solid-arm1 --task "$task" "$@"; }
+# Wait for every ride, not only up to the first that fails; then fail if any did.
+wait_all() { local pid status=0; for pid in "$@"; do wait "$pid" || status=1; done; return "$status"; }
+
+case "$cell" in
+  arm1-frozen)  # a setup's three rides together; frozen time waits for each
+    pids=()
+    for k in 1 2 3; do ride --ride "$setup-frozen-$k" --port $((8770 + k)) --restart-once & pids+=($!); done
+    wait_all "${pids[@]}" ;;
+  arm1-deadline)  # one at a time: a busy machine must not slow a reply
+    for k in 1 2 3; do ride --ride "$setup-deadline-$k" --deadline 3; done ;;
+  arm1-realtime)
+    for k in 1 2 3; do ride --ride "$setup-realtime-$k" --realtime; done ;;
+  arm1-shoves)  # only where at least 2 of the 3 plain frozen rides finished
+    for n in 150 300; do
+      ride --ride "$setup-shove-$n" --announce-shove --conditions "{\"shove\": {\"at\": 5.0, \"force\": $n}}"
+    done ;;
+  arm1-checks)  # single rides: Astra with time frozen, then the two fast riders on the deadline
+    ride --ride "$setup-astra-frozen" --runner codex --effort "${ASTRA_EFFORT:-max}"
+    ride --ride "$setup-opus-low-deadline" --effort low --deadline 3
+    ride --ride "$setup-astra-fast-deadline" --runner codex --effort low --fast --deadline 3 ;;
+  arm2)  # three sessions together
+    pids=()
+    for k in 1 2 3; do
+      run uv run python -m thinking_faster.arm2 --session "solid-$setup-$k" --setup "$setup" --port $((8780 + k)) &
+      pids+=($!)
+    done
+    wait_all "${pids[@]}" ;;
+  arm3)  # scripts/confirm arm3 <setup> <seed> [none|reference]
+    seed="${1:?seed}"; help="${2:-none}"
+    case "$setup" in bolted) total=12e6 ;; free) total=50e6 ;; free-pedal) total=100e6 ;; esac
+    name="solid-$setup-s$seed"; [ "$help" = none ] || name="$name-$help"
+    run uv run python -m thinking_faster.arm3 "$setup" --seed "$seed" --envs 64 --steps 128 --total "$total" \
+      --pedal-help "$help" --out "runs/arm3/$name" ;;
+  score-arm2)  # scripts/confirm score-arm2 <setup> <k>
+    run uv run python -m thinking_faster.evaluate "solid-$setup-${1:?k}" --checkpoints submitted final --final ;;
+  score-arm3)  # scripts/confirm score-arm3 <setup> <run folder name>
+    name="${1:?run}"
+    run uv run python -m thinking_faster.arm3_export "runs/arm3/$name"
+    run uv run python -m thinking_faster.evaluate "arm3-$name" --setup "$setup" --final \
+      --code "final=runs/arm3/$name/final/controller" ;;
+  *) echo "cell: arm1-frozen arm1-deadline arm1-realtime arm1-shoves arm1-checks arm2 arm3 score-arm2 score-arm3" >&2; exit 2 ;;
+esac
