@@ -51,7 +51,7 @@ def hbar_chart(groups, maxv, W=760, label_w=210, unit="", title=None):
 def score_figure(g):
     rows, SETUP_NAME = g["rows"], g["SETUP_NAME"]
     out = []
-    for key, lab in (("in", "Inside the practice range"), ("out", "Outside it")):
+    for key, lab in (("in", "Inside the practice range"), ("out", "Beyond it")):
         groups = []
         for st in ("bolted", "free", "free-pedal"):
             items = []
@@ -144,6 +144,26 @@ def render(g):
     ped_frozen = sum(A1["clocks"][0]["rides"]["free-pedal"])
     n_claude_pedal = sum(1 for _, f, b, k in CRANKS if k == "claude" and f > 0 and (f - b) >= 0.5 * (f + b))
     n_ppo = len(REC["pedal_ladder"]["seeds"])
+    F = iter(range(1, 100))  # figures number themselves in page order
+    fmt_t = g["fmt_t"]
+    t2 = lambda t: ((lambda x: x[:-1] if x.endswith("0") else x)(f"{t:.2f}") + " s") if t else "did not finish"
+    a2_rows = []
+    for st, name in (("bolted", "Bolted e-bike"), ("free", "Free e-bike"), ("free-pedal", "Free pedaling")):
+        for k, r in enumerate(rows(st, "opus")):
+            a2_rows.append([name if k == 0 else "", f"Session {k + 1}", str(r["in"]), str(r["out"]), t2(r["plain_time"])])
+    cl = [f for _, f, b, k in CRANKS if k == "claude"]
+    crank_claude = ", ".join(f"{x:.1f}" for x in cl[:-1]) + f" and {cl[-1]:.1f}"
+    def fin(st, w, test):
+        rs = rows(st, w)
+        got = sum(x["finished"] for r in rs for x in r["rides"] if test(x["ride"]))
+        n = sum(1 for r in rs for x in r["rides"] if test(x["ride"]))
+        return f"{got} of {n}"
+    s300 = lambda n: n.startswith("shove-") and "-300N-" in n
+    lowg = lambda n: n in ("grip-0.5", "grip-0.6")
+    c300 = [x["finished"] for st in ("bolted", "free", "free-pedal") for r in rows(st, "opus") for x in r["rides"] if s300(x["ride"])]
+    c300_lost, c300_n = len(c300) - sum(c300), len(c300)
+    profile_rows = [[name, fin(st, "opus", s300), fin(st, "ppo", s300), fin(st, "opus", lowg), fin(st, "ppo", lowg)]
+                    for st, name in (("bolted", "Bolted e-bike"), ("free", "Free e-bike"), ("free-pedal", "Free pedaling"))]
     pred_rows = [[str(i + 1), e(p["text"]), pill(p["status"]), e(p["detail"])] for i, p in enumerate(REC["predictions"])]
     V = "assets/video/"
 
@@ -164,7 +184,7 @@ def render(g):
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="paper.css?v=9">
+<link rel="stylesheet" href="paper.css?v=10">
 </head>
 <body>
 
@@ -230,86 +250,101 @@ def render(g):
       {vid(V + "arm2-solid-free-pedal-1.mp4", V + "arm2-solid-free-pedal-1.jpg", "Arm 2 · controller the model wrote", None, "Finished in 14.3 s", True, "Python controller from session 1 on the plain test ride, running in real time with no model present. Free pedaling.")}
       {vid(V + "arm3-solid-bolted-s1.mp4", V + "arm3-solid-bolted-s1.jpg", "Arm 3 · trained policy", None, "Finished in 7.65 s", True, "PPO policy, seed 1, after 12M decisions, on the same plain test ride. Bolted e-bike.")}
     </div>
-    <figcaption><b>Figure 1.</b> The three riders. Every clip is a scored ride, re-simulated from its log.</figcaption>
+    <figcaption><b>Figure {next(F)}.</b> The three riders. Every clip is a scored ride, re-simulated from its log.</figcaption>
   </figure>
 </section>
 
 <section class="sec" id="results">
-  <h2>The clock decides</h2>
-  <p>With time frozen between steps, Opus finished {frozen} of 9 first-attempt rides. With three seconds per step it finished none, and in real time none: it made one observation and was still thinking when the bike fell on its own, about 2.5 s in. The first thought took {e(A1['first_thought'])} in the transcripts we opened.</p>
+  <h2>Arm 1 · The model decides every step</h2>
+  <p>With time frozen between steps, Opus finished {frozen} of 9 first-attempt rides. With three seconds per step it finished {dead}, and in real time {real}. In real time it made one observation and was still thinking when the bike fell on its own, about 2.5 s in; that first thought took {e(A1['first_thought'])} in the transcripts we opened. Under the deadline it rode a little and fell: the best of nine rides passed one gate.</p>
   <figure class="panel">
     <div class="fig-cols"><div class="fig-col"><div class="fig-sub">Rides finished, of 9</div>{clock_figure(g)}</div>
     <div class="fig-col"><div class="fig-sub">By setup, three rides each</div>{ride_dots(g)}</div></div>
-    <figcaption><b>Figure 2.</b> Arm 1: first-attempt rides that reached the finish, Claude Opus 5.5 at its highest effort. Only the clock changes between rows.</figcaption>
+    <figcaption><b>Figure {next(F)}.</b> First-attempt rides that reached the finish, Claude Opus 5.5 at its highest effort. Only the clock changes between rows.</figcaption>
   </figure>
   <figure class="panel">
     <div class="vgrid three">
-      {vid(V + "arm1-free-frozen-1.mp4", V + "arm1-free-frozen-1.jpg", "Frozen", "5 of 9", "Finished in 14.8 s", True, "Free e-bike. The model takes as long as it likes before each step.")}
-      {vid(V + "arm1-free-deadline-3.mp4", V + "arm1-free-deadline-3.jpg", "Three seconds per step", "0 of 9", "Fell at 7.55 s", False, "Free e-bike. The longest deadline ride; it never passed a gate.")}
-      {vid(V + "arm1-bolted-realtime-1.mp4", V + "arm1-bolted-realtime-1.jpg", "Real time", "0 of 9", "Fell at 2.55 s", False, "Bolted e-bike. No action reached the bike before it fell.")}
+      {vid(V + "arm1-free-frozen-1.mp4", V + "arm1-free-frozen-1.jpg", "Frozen", f"{frozen} of 9", "Finished in 14.8 s", True, "Free e-bike. The model takes as long as it likes before each step.")}
+      {vid(V + "arm1-free-deadline-3.mp4", V + "arm1-free-deadline-3.jpg", "Three seconds per step", f"{dead} of 9", "Fell at 7.55 s", False, "Free e-bike. The longest deadline ride; it never passed a gate.")}
+      {vid(V + "arm1-bolted-realtime-1.mp4", V + "arm1-bolted-realtime-1.jpg", "Real time", f"{real} of 9", "Fell at 2.55 s", False, "Bolted e-bike. No action reached the bike before it fell.")}
     </div>
-    <figcaption><b>Figure 3.</b> The same model under the three clocks. Percentages are rides finished across all three setups.</figcaption>
+    <figcaption><b>Figure {next(F)}.</b> The same model under the three clocks. The count is rides finished across all three setups.</figcaption>
   </figure>
-  <p>Free pedaling is where knowing the bike still matters: with unlimited time per step, Opus fell or came off within 4.5 s on all three rides.</p>
+  <p>Free pedaling is the exception. With unlimited time per step, Opus fell or came off within 4.5 s on all three rides. Removing the clock was not enough there.</p>
 </section>
 
-<section class="sec">
-  <h2>Code that practices, and a trained policy</h2>
-  <p>Claude's controllers and the trained policies ride the same 28 test rides. Inside the practice range the controllers finished {c_in['bolted']}, {c_in['free']} and {c_in['free-pedal']} of 42 on the three setups; beyond it, {c_out['bolted']}, {c_out['free']} and {c_out['free-pedal']}.</p>
+<section class="sec" id="arm2">
+  <h2>Arm 2 · The model writes a controller</h2>
+  <p>All nine Opus sessions produced a controller. Six submitted one; three used all 30 practice rides without submitting, so the code their last ride ran was scored. Inside the practice range the controllers finished {c_in['bolted']}, {c_in['free']} and {c_in['free-pedal']} of 42 test rides on the three setups. Beyond it they finished {c_out['bolted']}, {c_out['free']} and {c_out['free-pedal']}, and the hardest shoves did the most damage: they lost {c300_lost} of the {c300_n} rides with a 300 N shove. No control step ran late on any test ride.</p>
+  {table(["Setup", "Session", "Inside (of 14)", "Beyond (of 14)", "Plain ride"], a2_rows, "Claude Opus 5.5 at its highest effort. Test rides run in real time, 50 ms per call, with no model present.", num_cols=(2, 3, 4))}
   <figure class="panel">
-    {score_figure(g)}
-    <figcaption><b>Figure 4.</b> Test rides finished, of 42 per setup: three Claude Opus 5.5 sessions or three PPO seeds, 14 rides each. No control step ran late on any test ride.</figcaption>
+    <div class="vgrid three">
+      {vid(V + "arm2-solid-bolted-1.mp4", V + "arm2-solid-bolted-1.jpg", "Bolted e-bike", f"{c_in['bolted']} of 42", "Finished in 12.0 s", True, "Session 1, plain test ride.")}
+      {vid(V + "arm2-solid-free-1.mp4", V + "arm2-solid-free-1.jpg", "Free e-bike", f"{c_in['free']} of 42", "Finished in 12.65 s", True, "Session 1, plain test ride.")}
+      {vid(V + "arm2-solid-free-pedal-1.mp4", V + "arm2-solid-free-pedal-1.jpg", "Free pedaling", f"{c_in['free-pedal']} of 42", "Finished in 14.3 s", True, "Session 1, plain test ride. It pedals in full circles.")}
+    </div>
+    <figcaption><b>Figure {next(F)}.</b> Claude's controllers, running with no model present. The count is test rides finished inside the practice range across the three sessions.</figcaption>
   </figure>
-  {table(["Setup", "Claude's controller · inside", "Trained policy · inside", "Claude's controller · outside", "Trained policy · outside"], score_rows, "Totals of 42, with per-session or per-seed counts of 14 in brackets.")}
+  <p>On free pedaling, where the same model riding step by step finished none of three rides, every controller pedals the course. On the plain ride they turned the cranks {crank_claude} times forward and never backward.</p>
+</section>
+
+<section class="sec" id="arm3">
+  <h2>Arm 3 · A trained policy</h2>
+  <p>PPO trains on the same practice range for a fixed budget per setup. On the bolted e-bike all three seeds learned within 12M decisions. On the free e-bike two of three seeds never finished a single training ride in 50M decisions, and finished none of the 28 test rides; the third finished the plain ride in 7.6 s. On free pedaling every policy finishes the course, but none pedals.</p>
   <figure class="panel">
     {training_figure(g)}
-    <figcaption><b>Figure 5.</b> Arm 3 training: share of the last 5,000 training rides that reached the finish, against decisions. Each setup has a fixed budget. On the free e-bike two of three seeds never finished a training ride.</figcaption>
+    <figcaption><b>Figure {next(F)}.</b> Share of the last 5,000 training rides that reached the finish, against decisions trained.</figcaption>
   </figure>
-  <figure class="panel">
-    <div class="vgrid three">
-      {vid(V + "arm2-solid-free-1.mp4", V + "arm2-solid-free-1.jpg", "Claude's controller", "39 of 42", "Finished in 12.65 s", True, "Session 1 on the free e-bike, plain test ride.")}
-      {vid(V + "arm3-solid-free-s2.mp4", V + "arm3-solid-free-s2.jpg", "PPO seed 2", "12 of 14", "Finished in 7.6 s", True, "The one free e-bike seed that learned. Fast, but it lost every low-grip ride.")}
-      {vid(V + "arm3-solid-free-s1.mp4", V + "arm3-solid-free-s1.jpg", "PPO seed 1", "0 of 14", "Fell at 29.35 s", False, "Never finished a training ride in 50M decisions, and no test ride.")}
-    </div>
-    <figcaption><b>Figure 6.</b> Free e-bike, plain test ride. Percentages are test rides finished inside the practice range.</figcaption>
-  </figure>
-</section>
 
-<section class="sec">
-  <h2>Learning to pedal</h2>
+  <h3 class="sub">Learning to pedal</h3>
   <p>On free pedaling the rider has to turn the cranks itself. The freewheel leaves a way around that: rock the cranks back and forth, and each quick forward push drives the wheel while each backward swing slips, like a ratchet. A rider can finish the course that way without ever turning a full circle. So we count a policy as pedaling only if it finishes the plain ride and its net forward crank rotation is at least half of all crank travel. Ratcheting fails that test, because the backward swings cancel the forward ones.</p>
   <p>The first two PPO seeds, trained plainly, both ratcheted. We set the test after watching the first of them do it at 44M decisions, while both were still training; under the test as first frozen, which was only finishing the ride, they would have counted as pedaling. Following the ladder fixed in advance, a third seed was trained with a small reward for following a hand-solved pedal stroke. It ratcheted too. All of Claude's controllers turn the cranks forward only.</p>
   <figure class="panel">
     {crank_figure()}
-    <figcaption><b>Figure 7.</b> Crank turns on the plain test ride. Claude's three controllers and both side-check models turn the cranks forward only; all three PPO policies turn them about as far backward as forward.</figcaption>
+    <figcaption><b>Figure {next(F)}.</b> Crank turns on the plain test ride. Claude's three controllers and both side-check models turn the cranks forward only; all three PPO policies turn them about as far backward as forward.</figcaption>
   </figure>
   <figure class="panel">
     <div class="vgrid three">
       {vid(V + "arm2-solid-free-pedal-1.mp4", V + "arm2-solid-free-pedal-1.jpg", "Claude's controller", "Pedals", "9.8 turns forward, 0 back", True, "Session 1. Finished the plain ride in 14.3 s.")}
-      {vid(V + "arm3-solid-free-pedal-s1.mp4", V + "arm3-solid-free-pedal-s1.jpg", "PPO seed 1", "Rocks", "4.0 forward, 4.1 back", False, "Plain seed, 100M decisions. Finished in 11.9 s.")}
-      {vid(V + "arm3-solid-free-pedal-s1-reference.mp4", V + "arm3-solid-free-pedal-s1-reference.jpg", "PPO seed 1, hinted", "Rocks", "2.6 forward, 2.6 back", False, "Trained with a pedal-stroke reward, 100M decisions. Finished in 9.65 s.")}
+      {vid(V + "arm3-solid-free-pedal-s1.mp4", V + "arm3-solid-free-pedal-s1.jpg", "PPO seed 1", "Ratchets", "4.0 forward, 4.1 back", False, "Plain seed, 100M decisions. Finished in 11.9 s.")}
+      {vid(V + "arm3-solid-free-pedal-s1-reference.mp4", V + "arm3-solid-free-pedal-s1-reference.jpg", "PPO seed 1, hinted", "Ratchets", "2.6 forward, 2.6 back", False, "Trained with a pedal-stroke reward, 100M decisions. Finished in 9.65 s.")}
     </div>
-    <figcaption><b>Figure 8.</b> Free pedaling, plain test ride. Claude's controller turns the cranks in circles; the plain and the hinted PPO policies ratchet.</figcaption>
+    <figcaption><b>Figure {next(F)}.</b> Free pedaling, plain test ride. Claude's controller turns the cranks in circles; the plain and the hinted PPO policies ratchet.</figcaption>
+  </figure>
+
+  <h3 class="sub">Against Claude's controllers</h3>
+  <p>Both ride the same 28 test rides. Inside the practice range the trained policies finished {p_in['bolted'][0]}, {p_in['free'][0]} and {p_in['free-pedal'][0]} of 42 on the three setups, against {c_in['bolted']}, {c_in['free']} and {c_in['free-pedal']} for Claude's controllers. Beyond it they finished {p_out['bolted'][0]}, {p_out['free'][0]} and {p_out['free-pedal'][0]}, against {c_out['bolted']}, {c_out['free']} and {c_out['free-pedal']}.</p>
+  <figure class="panel">
+    {score_figure(g)}
+    <figcaption><b>Figure {next(F)}.</b> Test rides finished, of 42 per setup: three Claude Opus 5.5 sessions or three PPO seeds, 14 rides each.</figcaption>
+  </figure>
+  {table(["Setup", "Claude's controller · inside", "Trained policy · inside", "Claude's controller · beyond", "Trained policy · beyond"], score_rows, "Totals of 42, with per-session or per-seed counts of 14 in brackets. On free pedaling the third policy is the hinted seed.")}
+  <p>The two kinds of controller lose different rides. On every setup the trained policies rode out more of the hardest shoves, and Claude's controllers kept more of the low-grip rides. On the e-bikes the policies that learned were also faster: about 7.6 s on the plain ride, against 12.0 to 14.7 s for Claude's controllers.</p>
+  {table(["Setup", "300 N shoves · Claude", "300 N shoves · PPO", "Grip 0.5 and 0.6 · Claude", "Grip 0.5 and 0.6 · PPO"], profile_rows, "Rides finished across three sessions or three seeds: four 300 N shoves and two low-grip rides each, all beyond the practice range. On the free e-bike two of the three PPO seeds finished no test ride at all.")}
+  <figure class="panel scroll">{ride_grid("bolted")}<figcaption><b>Figure {next(F)}.</b> Bolted e-bike: every test ride for every controller. Filled = finished.</figcaption></figure>
+  <figure class="panel scroll">{ride_grid("free")}<figcaption><b>Figure {next(F)}.</b> Free e-bike.</figcaption></figure>
+  <figure class="panel scroll">{ride_grid("free-pedal")}<figcaption><b>Figure {next(F)}.</b> Free pedaling. None of the three PPO policies pedals.</figcaption></figure>
+  <figure class="panel">
+    <div class="vgrid three">
+      {vid(V + "arm2-solid-free-1.mp4", V + "arm2-solid-free-1.jpg", "Claude's controller", f"{c_in['free']} of 42", "Finished in 12.65 s", True, "Session 1 on the free e-bike, plain test ride.")}
+      {vid(V + "arm3-solid-free-s2.mp4", V + "arm3-solid-free-s2.jpg", "PPO seed 2", f"{rows('free', 'ppo')[1]['in']} of 14", "Finished in 7.6 s", True, "The one free e-bike seed that learned. Fast, but it lost every grip ride.")}
+      {vid(V + "arm3-solid-free-s1.mp4", V + "arm3-solid-free-s1.jpg", "PPO seed 1", f"{rows('free', 'ppo')[0]['in']} of 14", "Fell at 29.35 s", False, "Never finished a training ride in 50M decisions, and no test ride.")}
+    </div>
+    <figcaption><b>Figure {next(F)}.</b> Free e-bike, plain test ride. The count is test rides finished inside the practice range.</figcaption>
   </figure>
 </section>
 
-<section class="sec">
-  <h2>Where each one fails</h2>
-  <p>The two kinds of controller score alike on the bolted e-bike and fail on different rides. The trained policies ride out hard shoves that break Claude's controllers, and lose every low-grip ride, which Claude's controllers finish.</p>
-  <figure class="panel scroll">{ride_grid("bolted")}<figcaption><b>Figure 9.</b> Bolted e-bike: every test ride for every controller. Filled = finished.</figcaption></figure>
-  <figure class="panel scroll">{ride_grid("free")}<figcaption><b>Figure 10.</b> Free e-bike.</figcaption></figure>
-  <figure class="panel scroll">{ride_grid("free-pedal")}<figcaption><b>Figure 11.</b> Free pedaling. None of the three PPO policies pedals.</figcaption></figure>
-</section>
-
-<section class="sec">
-  <h2>Predictions</h2>
+<section class="sec" id="conclusions">
+  <h2>Conclusions and limitations</h2>
+  <p><b>The clock is the first obstacle.</b> The same model, prompt and bike went from {frozen} of 9 rides finished to {dead} of 9 when the clock ran. In real time it never got an action in.</p>
+  <p><b>Removing the clock is not enough on its own.</b> With unlimited time per step the model rode both e-bikes but fell on every free pedaling ride. Writing a controller and practicing it fixed that: every controller pedals.</p>
+  <p><b>Code that practices holds up against a trained policy inside its range.</b> Claude's controllers finished {c_in['bolted']}, {c_in['free']} and {c_in['free-pedal']} of 42 test rides inside the practice range, against {p_in['bolted'][0]}, {p_in['free'][0]} and {p_in['free-pedal'][0]} for PPO, and no trained policy learned to pedal.</p>
+  <p><b>Both break beyond the range, in different places.</b> Claude's controllers fall to the hardest shoves. The policies fall on low grip.</p>
+  <h3 class="sub">Predictions</h3>
   <p>Five predictions were written before any scored run, each judged per setup on three runs. A prediction that fails is reported as a result.</p>
   {table(["#", "Prediction", "Status", "Detail"], pred_rows)}
   <p class="small muted">Side checks with Claude Fable 5.2 and gpt-6.2-astra are single runs and are not pooled with the scored ones. Every change made after the freeze, and why, is listed in the <a href="full-record.html#predictions">full record</a>.</p>
-</section>
-
-<section class="sec">
-  <h2>Limitations</h2>
+  <h3 class="sub">Limitations</h3>
   <ul class="plain">{"".join(f"<li>{e(x)}</li>" for x in REC["limitations"])}</ul>
   <p><a href="full-record.html">Full record</a> · <a href="data/results.csv">results.csv</a> · <a href="data/results.json">results.json</a></p>
 </section>
