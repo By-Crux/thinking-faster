@@ -1,0 +1,24 @@
+# This repository is public. Internal notes and working files never belong here.
+HANDOFF*
+NOTES*
+outline.md
+brief.html
+docs/plans/
+*.local.*
+.env*
+
+# Clutter
+.DS_Store
+__pycache__/
+*.pyc
+.playwright-mcp/
+*.log
+
+# LaTeX build files (the PDF is published as paper/thinking-faster.pdf)
+paper/*.aux
+paper/*.bbl
+paper/*.blg
+paper/*.fls
+paper/*.fdb_latexmk
+paper/*.out
+paper/main.pdf
