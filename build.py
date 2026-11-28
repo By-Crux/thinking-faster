@@ -124,7 +124,6 @@ def score_chart():
     ly = H - 8
     s.append(f'<circle cx="{left + 6}" cy="{ly - 4}" r="5.5" class="claude"/><text x="{left + 16}" y="{ly}" font-size="12" class="t-muted">Claude\'s controller (one per session)</text>')
     s.append(f'<circle cx="{left + 270}" cy="{ly - 4}" r="5.5" class="ppo"/><text x="{left + 280}" y="{ly}" font-size="12" class="t-muted">Trained policy (one per seed)</text>')
-    s.append(f'<circle cx="{left + 470}" cy="{ly - 4}" r="5" class="pend"/><text x="{left + 480}" y="{ly}" font-size="12" class="t-muted">Seed still training (shown at the base)</text>')
     s.append("</svg>")
     return "".join(s)
 
@@ -172,8 +171,8 @@ def head(title, desc):
 <meta name="description" content="{e(desc)}">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=5">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=6">
 </head>
 <body>
 """
@@ -352,10 +351,10 @@ def full():
     ident = [[f'<span class="mono">{e(a)}</span>', e(b)] for a, b in REC["identities"]]
 
     o.append(f"""<main>
-<section class="hero wrap" id="question">
+<section class="rec-hero wrap" id="question">
 <span class="kicker">Thinking Faster · full research record</span>
 <h1>Methods, results and the record behind them</h1>
-<p class="lede">Two reasons are usually given for why language models do not control machines at the level of motor commands. One is speed: a bicycle needs a decision every 50 ms, and a frontier model takes seconds to minutes. The other is grounding: the model may not know the dynamics well enough, however long it thinks. They call for different remedies and are rarely tested apart. This experiment tests them apart.</p>
+<p class="lede">Two reasons are usually given for why language models do not control machines at the level of motor commands. One is speed: a fast machine needs a new command every few tens of milliseconds, and a frontier model takes seconds to minutes to produce one. The other is grounding: the model may not know the dynamics well enough, however long it thinks. This experiment tests them apart on bicycle riding, ridden three ways: direct control, code as policy, and PPO.</p>
 <p class="byline">Sam Padilla · By Crux · predictions fixed and code frozen before any scored run · tag <span class="mono">confirm-freeze-2</span></p>
 </section>
 
@@ -365,7 +364,7 @@ def full():
 <div class="cols two">
 <div>
 <p>A Unitree G1 humanoid, 1.3 m and 33 kg with 29 actuated joints, rides a bicycle in MuJoCo. Each joint has a position servo with the real robot's torque limit. A rider sets target angles every 50 ms. The bicycle has no steering motor.</p>
-<p>The course is three gates 10, 20 and 30 m ahead, offset 2.5 m left, right and left, and a finish at 40 m. A ride starts upright at 3 m/s and ends at the finish, at a fall, or after 40 s. A fall is leaning past about 46°, touching the ground, or rising more than about 25 cm off the saddle.</p>
+<p>The course is three gates 10, 20 and 30 m ahead, offset 2.5 m left, right and left, and a finish at 40 m. A ride starts upright at 3 m/s and ends at the finish, at a fall, or after 40 s. A fall is leaning past about 46° or touching the ground; on the free setups, also rising more than about 25 cm off the saddle or the torso tipping past 60°.</p>
 <p>The robot collides with itself and with the bike's frame, fork, handlebar, motor, cranks and tyres. An earlier, exploratory version did not: the robot could pass through the bike, and the trained policies relied on that. No result from that version is used here.</p>
 </div>
 <div class="box">
@@ -453,7 +452,7 @@ def full():
 {table(["Setup", "Claude's controller · inside", "Trained policy · inside", "Claude's controller · outside", "Trained policy · outside"],
        [[SETUP_NAME[s], score_cell(s, "opus", "in"), score_cell(s, "ppo", "in"), score_cell(s, "opus", "out"), score_cell(s, "ppo", "out")] for s in SETUPS],
        "Test rides finished: three sessions or three seeds, 14 rides each. On free pedaling the third policy is the hinted seed. None of the three learned to pedal.")}
-<figure class="chart wide" style="margin-top:24px">{score_chart()}<figcaption>One mark per Claude session (blue) and per PPO seed (amber), of 14 test rides.</figcaption></figure>
+<figure class="chart wide" style="margin-top:24px">{score_chart()}<figcaption>One mark per Claude session (purple) and per PPO seed (grey), of 14 test rides.</figcaption></figure>
 <p style="margin-top:24px">On the bolted e-bike the trained policies rode out 22 of the 24 shoves beyond the practice range, including 300 N, which is what breaks Claude's controllers. All three lost both low-grip rides (0.5 and 0.6), which all three of Claude's controllers finished. The policies are faster: about 7.6 s on the plain ride, against 12.0 to 14.7 s.</p>
 <figure class="chart wide" style="margin-top:20px">{ride_grid("bolted")}<figcaption>Bolted e-bike: every test ride for every scored controller and side check. Filled green = finished. Hover a cell for the outcome.</figcaption></figure>
 <figure class="chart wide" style="margin-top:20px">{ride_grid("free")}<figcaption>Free e-bike: the same grid. PPO seeds 1 and 3 finished no ride.</figcaption></figure>
