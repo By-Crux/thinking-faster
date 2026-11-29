@@ -17,6 +17,17 @@ In the third, a small neural network is trained with PPO on the same range of pr
 The three setups matter as much as the three riders: the robot is bolted to an e-bike, or sits freely on it, or sits freely on a bike it has to pedal.
 The last two are scored on the same 28 held-out rides, half of them inside the conditions they practiced on and half beyond them.
 
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/arm1-grid.pdf}
+\caption{Arm 1: every first ride, by clock and setup, the model choosing joint targets every 50\,ms.
+  The three scored rides per cell are Claude Opus 5.5 at its highest reasoning effort; only the clock changes between rows.
+  The side checks beside them are single rides, at low effort under the deadline; real time had none.
+  Filled: finished.
+  A dot inside a ring: finished on the session's one restart.}
+\label{fig:arm1}
+\end{figure*}
+
 We find five things.
 \begin{enumerate}
   \item \textbf{The clock decides whether the model can ride at all.} With time frozen between steps, Claude Opus 5.5 finished 5 of 9 first-attempt rides.
@@ -35,19 +46,4 @@ We find five things.
 Each controller the model wrote took one session of 41 to 75 minutes, at an estimated 13 to 28 dollars at API prices.
 Each trained policy took 3 to 39 hours on a 64-vCPU cloud machine that ran two trainings at a time, at 5 to 71 dollars of its list price.
 
-Our contributions are:
-  (1) a design that separates speed from grounding by holding the model, prompt and task fixed and changing only the clock;
-  (2) five predictions fixed, and the code frozen, before any scored run, with the ones that failed and every later change reported;
-  (3) a like-for-like comparison of a model-written controller and a trained policy on the same held-out rides, inside and beyond a shared practice range, including which rides each one fails; and
-  (4) the code, prompts and data behind every number, released with the project page (Section~\ref{sec:repro}).
-
-\begin{figure*}[t]
-\centering
-\includegraphics[width=\linewidth]{figures/arm1-grid.pdf}
-\caption{Arm 1: every first ride, by clock and setup, the model choosing joint targets every 50\,ms.
-  The three scored rides per cell are Claude Opus 5.5 at its highest reasoning effort; only the clock changes between rows.
-  The side checks beside them are single rides, at low effort under the deadline; real time had none.
-  Filled: finished.
-  A dot inside a ring: finished on the session's one restart.}
-\label{fig:arm1}
-\end{figure*}
+Our contributions are: (1) a design that separates speed from grounding by holding the model, prompt and task fixed and changing only the clock; (2) five predictions fixed, and the code frozen, before any scored run, with the ones that failed and every later change reported; (3) a like-for-like comparison of a model-written controller and a trained policy on the same held-out rides, inside and beyond a shared practice range, including which rides each one fails; and (4) the code, prompts and data behind every number, released with the project page (Section~\ref{sec:repro}).

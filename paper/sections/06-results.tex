@@ -91,7 +91,7 @@ I'm re-riding now, repeating the gate 1 and 2 commands and finishing without tou
 
 Because the simulation is deterministic, it replayed its first ride's commands exactly for 122 steps, 6.1 seconds, which is before its first ride had moved the waist at all (7.45 seconds).
 From there it held its waist targets constant to the finish, where on the first ride waist roll had ranged from $-0.30$ to $+0.05$.
-It finished in 15.55 seconds, pedaling 8.1 turns forward and none back.
+It finished in 15.55 seconds, pedaling 8.1 turns forward and none back (Figure~\ref{fig:strip-fable}).
 The restart was therefore not an independent second try: it began by reproducing the first ride, and changed what came after.
 It is a single run, and Opus's three restarts on the same setup each fell within 8 seconds.
 
@@ -156,6 +156,15 @@ All three seeds trained in three to four hours each.
 In each seed's last 5{,}000 training rides, 99.7 to 99.8\% reached the finish.
 On the test rides the three policies finished 42 of 42 inside the practice range and 29 of 42 beyond it, so predictions 3 and 4 hold for the trained policy on this setup.
 
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/paths-free.pdf}
+\caption{Free e-bike, plain test ride, from above.
+  Claude's controller (session 1) and PPO seed 2 ride the slalom.
+  PPO seeds 1 and 3 pass the first gate and then circle the second until seed 1 falls at 29.35\s{} and seed 3 runs out of time at 40\s{}.}
+\label{fig:paths}
+\end{figure*}
+
 \paragraph{Free e-bike.}
 Two of the three seeds never learned the task.
 Seeds 1 and 3 learned to stay upright and pass the first gate, and then rode in circles around the second gate until they fell or ran out of time (Figure~\ref{fig:paths}).
@@ -172,11 +181,11 @@ In total the trained policies finished 12 of 42 inside and 5 of 42 beyond, so pr
 
 \begin{figure*}[t]
 \centering
-\includegraphics[width=\linewidth]{figures/paths-free.pdf}
-\caption{Free e-bike, plain test ride, from above.
-  Claude's controller (session 1) and PPO seed 2 ride the slalom.
-  PPO seeds 1 and 3 pass the first gate and then circle the second until seed 1 falls at 29.35\s{} and seed 3 runs out of time at 40\s{}.}
-\label{fig:paths}
+\includegraphics[width=\linewidth]{figures/cranks.pdf}
+\caption{Free pedaling, plain test ride: crank turns forward (right) and backward (left).
+  Claude's three controllers turn the cranks forward only.
+  All three PPO policies, including the one trained with a pedaling hint, turn them about as far backward as forward.}
+\label{fig:cranks}
 \end{figure*}
 
 \paragraph{Free pedaling.}
@@ -199,21 +208,8 @@ Prediction 5 holds under the tightened test: no trained policy learned to pedal,
 Under the test as frozen, which was only finishing the plain ride, it would have failed, because every policy finishes that ride.
 We tightened the test on 25 November, after watching a checkpoint of the first seed ratchet, while both plain seeds were still training (Section~\ref{sec:predictions}).
 
-\begin{figure*}[t]
-\centering
-\includegraphics[width=\linewidth]{figures/cranks.pdf}
-\caption{Free pedaling, plain test ride: crank turns forward (right) and backward (left).
-  Claude's three controllers turn the cranks forward only.
-  All three PPO policies, including the one trained with a pedaling hint, turn them about as far backward as forward.}
-\label{fig:cranks}
-\end{figure*}
-
 \subsection{Side by side}
 \label{sec:res-compare}
-
-Inside the practice range, Claude's controllers finished 122 of 126 test rides across the three setups and the trained policies 95 (Figure~\ref{fig:scores}).
-Most of that gap is the two free e-bike seeds that never learned.
-Beyond the range the totals are close, 67 against 55, and hide a sharper difference: the two kinds of controller lose different rides (Table~\ref{tab:profile}, Figure~\ref{fig:ridegrid}).
 
 \begin{figure*}[t]
 \centering
@@ -223,6 +219,19 @@ Beyond the range the totals are close, 67 against 55, and hide a sharper differe
 \label{fig:scores}
 \end{figure*}
 
+\begin{figure*}[tp]
+\centering
+\includegraphics[width=\linewidth]{figures/ride-grid.pdf}
+\caption{Every test ride for every scored controller, by setup.
+  Filled cells finished.
+  Rides left of the divider are inside the practice range.}
+\label{fig:ridegrid}
+\end{figure*}
+
+Inside the practice range, Claude's controllers finished 122 of 126 test rides across the three setups and the trained policies 95 (Figure~\ref{fig:scores}).
+Most of that gap is the two free e-bike seeds that never learned.
+Beyond the range the totals are close, 67 against 55, and hide a sharper difference: the two kinds of controller lose different rides (Table~\ref{tab:profile}, Figure~\ref{fig:ridegrid}).
+
 \begin{table*}[t]
 \centering
 \small
@@ -231,15 +240,6 @@ Beyond the range the totals are close, 67 against 55, and hide a sharper differe
   On the free e-bike two of the three PPO seeds finished no test ride at all.}
 \label{tab:profile}
 \end{table*}
-
-\begin{figure*}[p]
-\centering
-\includegraphics[width=\linewidth]{figures/ride-grid.pdf}
-\caption{Every test ride for every scored controller, by setup.
-  Filled cells finished.
-  Rides left of the divider are inside the practice range.}
-\label{fig:ridegrid}
-\end{figure*}
 
 On every setup the trained policies rode out more of the hardest shoves, and Claude's controllers kept more of the low-grip rides.
 At 300\N{} the policies finished 17 of 36 rides and the controllers 7.

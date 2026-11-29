@@ -33,7 +33,15 @@ def rewrap(text):
             out.extend(SENT_END.split(joined))
             para.clear()
 
-    for line in text.split("\n"):
+    lines = text.split("\n")
+    if "\\begin{document}" in text:                 # the preamble is left as it is
+        k = next(i for i, l in enumerate(lines) if l.startswith("\\begin{document}"))
+        out.extend(lines[:k])
+        lines = lines[k:]
+    i = 0
+    while i < len(lines):
+        line = lines[i]
+        i += 1
         begins = re.findall(r"\\begin\{(\w+)\*?\}", line)
         ends = re.findall(r"\\end\{(\w+)\*?\}", line)
         if any(b in KEEP_ENVS for b in begins):
@@ -45,9 +53,14 @@ def rewrap(text):
             continue
         stripped = line.lstrip()
         if stripped.startswith(("\\item", "\\caption{")) and not re.search(r"(?<!\\)%", stripped):
-            flush()  # a list item or caption: its sentences on continuation lines, indented under it
+            # A list item or caption with its continuation lines: one sentence per line, indented under it.
+            flush()
+            parts = [stripped]
+            while i < len(lines) and not is_block_line(lines[i]) and not lines[i].lstrip().startswith("\\item"):
+                parts.append(lines[i].strip())
+                i += 1
             indent = line[:len(line) - len(stripped)]
-            first, *rest = SENT_END.split(stripped)
+            first, *rest = SENT_END.split(" ".join(parts))
             out.append(indent + first)
             out.extend(indent + "  " + r for r in rest)
             continue

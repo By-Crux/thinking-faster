@@ -194,12 +194,12 @@
   [
    "Paper",
    "Written; not yet on arXiv",
-   "Sam's decisions on title, release and the open appendix items, then submission"
+   "Source and PDF are in the public repository; posting to arXiv is next"
   ],
   [
    "Release",
-   "Not released",
-   "Code at the frozen tag, prompts, transcripts, ride logs and videos"
+   "Partly released",
+   "Out: the code at the frozen tag, the prompts, the data and the paper source, and the PPO training logs and gpt-6.2-astra's rides. Still to come: Claude's transcripts, the test-ride logs and the ride videos"
   ]
  ],
  "limitations": [

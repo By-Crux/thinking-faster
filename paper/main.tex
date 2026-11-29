@@ -1,3 +1,4 @@
+\pdfoutput=1  % arXiv: build with pdfLaTeX
 \documentclass[10pt,twocolumn]{article}
 \usepackage[margin=0.75in,columnsep=0.25in]{geometry}
 \usepackage[T1]{fontenc}
@@ -10,6 +11,13 @@
 \usepackage{listings}
 \usepackage[numbers,sort&compress]{natbib}
 \usepackage[colorlinks=true,linkcolor=black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+% Two columns: let up to three full-width floats share a page, so figures stay near their text.
+\setcounter{dbltopnumber}{3}
+\renewcommand{\dbltopfraction}{0.85}
+\renewcommand{\dblfloatpagefraction}{0.5}
+\renewcommand{\topfraction}{0.85}
+\renewcommand{\textfraction}{0.1}
+\renewcommand{\floatpagefraction}{0.75}
 
 \newcommand{\N}{\,\textrm{N}}
 \newcommand{\s}{\,\textrm{s}}
