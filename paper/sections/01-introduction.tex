@@ -22,17 +22,6 @@ The second rider, code as policy \citep{liang2022code}, is the same model writin
 The third is a small neural network trained with PPO on the same range of practice conditions.
 The last two riders are scored on the same 28 held-out rides, half of them inside the conditions they practiced on and half outside.
 
-\begin{figure*}[t]
-\centering
-\includegraphics[width=\linewidth]{figures/arm1-grid.pdf}
-\caption{Arm 1: every first ride except the shove checks, by clock and setup, the model choosing joint targets every 50\,ms.
-  The three scored rides per cell are Claude Opus 5.5 at its highest reasoning effort; only the clock changes between rows.
-  The side checks beside them are single rides, at low effort under the deadline; real time had none.
-  Filled: finished.
-  A dot inside a ring: finished on the session's one restart.}
-\label{fig:arm1}
-\end{figure*}
-
 We find five things.
 \begin{enumerate}
   \item \textbf{The clock is the first obstacle.} With time frozen between steps, Claude Opus 5.5 finished 5 of 9 first-attempt rides.

@@ -6,25 +6,21 @@ Every ride, session and policy is listed in Appendix~\ref{app:all}, generated fr
 \subsection{The clock decides}
 \label{sec:res-clock}
 
-Table~\ref{tab:arm1} gives the nine cells of Arm 1.
+Figure~\ref{fig:arm1} gives every first ride of Arm 1, by clock and setup.
 With time frozen, Opus finished five of nine first-attempt rides.
 With three seconds per step it finished none of nine, and in real time none of nine.
 The prompt, the model and the bike are the same in all three rows.
 
-\begin{table*}[t]
+\begin{figure*}[t]
 \centering
-\begin{tabular}{@{}lcccc@{}}
-\toprule
-Clock & Bolted e-bike & Free e-bike & Free pedaling & Finished \\
-\midrule
-Frozen & 3 of 3 & 2 of 3 & 0 of 3 & 5 of 9 \\
-Three seconds per step & 0 of 3 & 0 of 3 & 0 of 3 & 0 of 9 \\
-Real time & 0 of 3 & 0 of 3 & 0 of 3 & 0 of 9 \\
-\bottomrule
-\end{tabular}
-\caption{Arm 1: first-attempt rides that reached the finish, Claude Opus 5.5 at its highest effort.}
-\label{tab:arm1}
-\end{table*}
+\includegraphics[width=\linewidth]{figures/arm1-grid.pdf}
+\caption{Arm 1: every first ride except the shove checks, by clock and setup, the model choosing joint targets every 50\,ms.
+  The three scored rides per cell are Claude Opus 5.5 at its highest reasoning effort; only the clock changes between rows.
+  The side checks beside them are single rides: Fable 5.2 and GPT 6.2 Astra with time frozen, and Opus at low effort and Astra at low effort in its fast mode under the deadline; real time had none.
+  Filled: finished.
+  A dot inside a ring: finished on the session's one restart.}
+\label{fig:arm1}
+\end{figure*}
 
 In real time the model never got an action in.
 In all nine rides its first call was to observe.
