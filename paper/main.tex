@@ -46,7 +46,7 @@ In the second arm, code as policy, the same models write a controller and practi
 In the third, PPO trains a policy on the same range.
 On the same 28 held-out rides per controller, Opus's controllers finished 122 of 126 rides inside the practice range against 95 for PPO, and 67 against 55 beyond it.
 They pedal in full circles, while every PPO policy settled on ratcheting the cranks back and forth.
-Beyond the practice range both broke, in different places: the controllers on the hardest shoves, the PPO policies on low tyre grip.
+We show that the clock, not missing knowledge, is what stops direct control on two of three setups, and that writing and practicing code supplies what is still missing on the third, matching or beating PPO on every setup with under a thousandth of its experience.
 \end{abstract}
 
 \input{sections/01-introduction}
