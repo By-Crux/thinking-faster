@@ -340,7 +340,7 @@ def index():
 
 def full():
     o = [head("Thinking Faster · full record", "Every result, protocol, change and open item in the Thinking Faster experiment.")]
-    o.append(bar([("#question", "Question"), ("#setup", "Setup"), ("#riders", "Riders"), ("#simulation", "Simulation"), ("#arm1", "Arm 1"), ("#arm2", "Arm 2"), ("#arm3", "Arm 3"), ("#compare", "Side by side"), ("#side", "Side checks"), ("#predictions", "Predictions"), ("#open", "Not done"), ("#limits", "Limitations"), ("#materials", "Materials"), ("#cite", "Cite")]))
+    o.append(bar([("#question", "Question"), ("#setup", "Setup"), ("#riders", "Riders"), ("#simulation", "Simulation"), ("#arm1", "Arm 1"), ("#arm2", "Arm 2"), ("#arm3", "Arm 3"), ("#compare", "Side by side"), ("#side", "Side checks"), ("#predictions", "Predictions"), ("#open", "Status"), ("#limits", "Limitations"), ("#materials", "Materials"), ("#cite", "Cite")]))
 
     tests = REC["tests"]
     pred_rows = [[str(i + 1), e(p["text"]), pill(p["status"]), e(p["detail"])] for i, p in enumerate(REC["predictions"])]
@@ -369,14 +369,14 @@ def full():
     o.append(f"""<main>
 <section class="rec-hero wrap" id="question">
 <span class="kicker">Thinking Faster · full research record</span>
-<h1>Methods, results and the record behind them</h1>
-<p class="lede">Two reasons are usually given for why language models do not control machines at the level of motor commands. One is speed: a fast machine needs a new command every few tens of milliseconds, and a frontier model takes seconds to minutes to produce one. The other is grounding: the model may not know the dynamics well enough, however long it thinks. This experiment tests them apart on bicycle riding, ridden three ways: direct control, code as policy, and PPO.</p>
+<h1>The full record of the experiment</h1>
+<p class="lede">Two reasons are usually given for why language models do not control machines at the level of motor commands. One is speed: a fast machine needs a new command every few tens of milliseconds, and a frontier model takes seconds to minutes to produce one. The other is grounding: the model may not know the dynamics well enough, however long it thinks. This experiment separates the two on a simulated humanoid riding a bicycle, with three kinds of rider: the model choosing every command, a controller the model writes and practices, and a policy trained with PPO.</p>
 <p class="byline">Sam Padilla · By Crux · predictions fixed and code frozen before any scored run · tag <span class="mono">confirm-freeze-2</span></p>
 </section>
 
 <section class="chapter tint" id="setup"><div class="wrap">
 <span class="kicker">01 / The setup</span>
-<h2>A humanoid, a bicycle with free handlebars, a 40 m slalom.</h2>
+<h2>A humanoid rides a bicycle with free handlebars through a 40 m slalom</h2>
 <div class="cols two">
 <div>
 <p>A Unitree G1 humanoid, 1.3 m and 33 kg with 29 actuated joints, rides a bicycle in MuJoCo. Each joint has a position servo with the real robot's torque limit. A rider sets target angles every 50 ms. The bicycle has no steering motor.</p>
@@ -405,9 +405,9 @@ def full():
 
 <section class="chapter" id="riders"><div class="wrap">
 <span class="kicker">02 / Three riders</span>
-<h2>Decide every step. Write code and practice. Train a policy.</h2>
+<h2>Three riders, one per arm</h2>
 <div class="cols three">
-<div class="box"><h3>Arm 1 · the model decides every step</h3><p class="small">Two tools: <code>observe</code> and <code>step</code> (set targets, advance 50 ms). No code, notes, resets or past rides. The clock is the only variable: <b>frozen</b> (sim paused between calls), <b>three seconds per step</b> (the step runs anyway with the last targets), <b>real time</b>. Claude Opus 5.5 at its highest effort, three rides per cell. In frozen time a fallen ride restarts once in the same session; the restart is a secondary measure.</p></div>
+<div class="box"><h3>Arm 1 · the model decides every step</h3><p class="small">The model has two tools, <code>observe</code> and <code>step</code> (set targets, advance 50 ms), and no code, notes, resets or past rides. Only the clock changes: frozen (the simulation pauses between calls), three seconds per step (the step runs anyway with the last targets), or real time. Claude Opus 5.5 at its highest effort, three rides per cell. In frozen time a fallen ride restarts once in the same session; the restart is a secondary measure.</p></div>
 <div class="box"><h3>Arm 2 · the model writes a controller</h3><p class="small">A fresh session writes <code>control(state)</code>, called 20 times a second. It may run full practice rides inside the practice range, read logs and frames, and run its own analysis. No simulator, MPC or hand-written rollouts. Ends at submission, 30 rides or 6 h. The controller then rides the 28 test rides in real time, with 50 ms per call, sandboxed with no network. Three Opus sessions per setup.</p></div>
 <div class="box"><h3>Arm 3 · a trained policy</h3><p class="small">Two hidden layers of 256, PPO, 64 rides at once, 8,192 decisions per update. Sees the same state plus the course. Every training ride draws a shove, backpack and grip uniformly from the practice range. 12M decisions on the bolted e-bike, 50M on the free e-bike, 100M on free pedaling, three seeds each.</p></div>
 </div>
@@ -416,8 +416,8 @@ def full():
 
 <section class="chapter dark" id="simulation"><div class="wrap">
 <span class="kicker">03 / Simulation · scored rides</span>
-<h2>See the robot ride. Every clip is a scored ride.</h2>
-<p class="muted">Each video is re-simulated from the ride's logged targets and throttle and checked against the logged states. Chase camera, telemetry overlaid.</p>
+<h2>Scored rides on video</h2>
+<p class="muted">Each video is re-simulated from the ride's logged targets and throttle, checked against the logged states, and filmed from a chase camera with telemetry overlaid. Every ride in the study is on the <a href="videos.html">videos page</a>.</p>
 <h3 style="margin-top:24px">Arm 1 · the same model under three clocks</h3>
 <div class="videos three">
 {video("assets/video/arm1-free-frozen-1.mp4", "assets/video/arm1-free-frozen-1.jpg", "Frozen, free e-bike, ride 1. Finished in 14.8 s.", [("ok", "Finished")])}
@@ -435,12 +435,12 @@ def full():
 
 <section class="chapter" id="arm1"><div class="wrap">
 <span class="kicker">04 / Arm 1 results</span>
-<h2>Remove the clock and the model rides. Add it back and it falls.</h2>
+<h2>Arm 1: {frozen_n} of 9 rides finished with time frozen, {real_n} of 9 in real time</h2>
 <div class="cols two">
 <div>
-<p>With time frozen, Opus finished <b>{frozen_n} of 9</b> first-attempt rides. With three seconds per step, <b>{dead_n} of 9</b>. In real time, <b>{real_n} of 9</b>. Prompt, model and bike are the same in all three rows.</p>
-<p class="muted">In real time the model never got an action in: one observation, which started the clock, then the bike fell on its own 2.2 to 2.55 s later, so the three rides in each setup are identical. Under the deadline it rides a little and falls; the best of nine passed one gate, and rides ended between 2.15 and 7.55 s. Frozen finish times on the e-bikes were 14.25 to 16.55 s.</p>
-<p class="muted"><b>Free pedaling is the exception.</b> With unlimited time per step, Opus fell or came off within 4.5 s on all three rides, never passed a second gate, and no restart did better.</p>
+<p>Opus finished {frozen_n} of 9 first-attempt rides with time frozen, {dead_n} of 9 with three seconds per step and {real_n} of 9 in real time. The prompt, model and bike were the same under all three clocks.</p>
+<p class="muted">In real time the model never got an action in. Its one observation started the clock, and the bike fell on its own 2.2 to 2.55 s later, so the three rides in each setup are identical. Under the deadline it rode a short way and fell: the best of nine passed one gate, and rides ended between 2.15 and 7.55 s. Frozen finish times on the e-bikes were 14.25 to 16.55 s.</p>
+<p class="muted">Free pedaling is the exception to the frozen-time result. With unlimited time per step, Opus fell or came off within 4.5 s on all three rides and never passed a second gate, and no restart did better.</p>
 </div>
 <figure class="chart">{arm1_grid()}<figcaption>First-attempt rides that reached the finish, Claude Opus 5.5 at highest effort. Hover a dot for the ride.</figcaption></figure>
 </div>
@@ -448,28 +448,28 @@ def full():
 
 <section class="chapter tint" id="arm2"><div class="wrap">
 <span class="kicker">05 / Arm 2 results</span>
-<h2>Code that practices: near-perfect inside the range, brittle beyond it.</h2>
+<h2>Arm 2: Claude's controllers finished {sum(c_in.values())} of 126 test rides inside the practice range and {sum(c_out.values())} beyond it</h2>
 <p>All nine Opus sessions produced a controller. Six submitted; three used all 30 practice rides, so their last code was scored (those three scored 14, 13 and 14 of 14 inside). Sessions took 41 to 75 minutes of the six hours. Every controller finished the plain ride, and no control step ran late on any test ride.</p>
 {table(["Setup", "Session", "Inside (of 14)", "Outside (of 14)", "Plain ride"], a2, "Claude Opus 5.5 at highest effort. Test rides run in real time with no model present.", num_cols=(2, 3, 4))}
 </div></section>
 
 <section class="chapter" id="arm3"><div class="wrap">
 <span class="kicker">06 / Arm 3 results</span>
-<h2>The trained policy: solid on the bolted bike, no pedal stroke without help.</h2>
+<h2>Arm 3: the trained policies ride the bolted e-bike, and none learns to pedal</h2>
 <p><b>Bolted e-bike.</b> All three seeds trained in about three hours each; in each seed's last 5,000 training rides, 99.7% reached the finish. On the test rides the policies finished {p_in['bolted'][0]} of 42 inside and {p_out['bolted'][0]} of 42 outside.</p>
-<p><b>Free pedaling.</b> No trained policy learned to pedal, with or without help. The two plain seeds finish the plain ride ({fmt_t(rows('free-pedal','ppo')[0]['plain_time'])} and {fmt_t(rows('free-pedal','ppo')[1]['plain_time'])}), but by rocking the cranks back and forth through the freewheel: {P['seeds'][0]['fwd']} forward and {P['seeds'][0]['back']} backward turns for seed 1, {P['seeds'][1]['fwd']} and {P['seeds'][1]['back']} for seed 2, against a required net share of one half. Seed 2 was interrupted at 95.6M decisions and resumed from its 94M save. Following the ladder, the third policy is seed 1 trained with a pedaling hint, a small reward for leg targets along a hand-solved pedal stroke: something Claude's controller had to work out for itself. It rides better than either plain seed, {rows('free-pedal','ppo')[2]['in']} of 14 inside and {rows('free-pedal','ppo')[2]['out']} of 14 outside with the plain ride in {fmt_t(rows('free-pedal','ppo')[2]['plain_time'])}, but it rocks the cranks too: {P['seeds'][2]['fwd']} turns forward and {P['seeds'][2]['back']} backward. In the last 5,000 training rides, {P['seeds'][0]['train_pct']}%, {P['seeds'][1]['train_pct']}% and {P['seeds'][2]['train_pct']}% reached the finish. Scored as they are, the three policies finished {p_in['free-pedal'][0]} of 42 inside and {p_out['free-pedal'][0]} of 42 outside, against Claude's controllers' {c_in['free-pedal']} and {c_out['free-pedal']}, all three of which pedal.</p>
-<p><b>Free e-bike.</b> All three seeds are scored. Two never learned: seeds 1 and 3 passed the first gate and then circled the second until they fell or ran out of time. Each finished one of about 200,000 training rides in 50M decisions, and none of the 28 test rides. Seed 2 finished {rows('free','ppo')[1]['in']} of 14 inside and {rows('free','ppo')[1]['out']} of 14 outside, with the plain ride in {fmt_t(rows('free','ppo')[1]['plain_time'])}, but lost every low-grip ride, including grip 0.8 inside the practice range. In total the trained policies finished {p_in['free'][0]} of 42 inside and {p_out['free'][0]} of 42 outside, against Claude's controllers' {c_in['free']} and {c_out['free']}. Prediction 3 fails for the trained policy on this setup; prediction 4 holds.</p>
+<p><b>Free e-bike.</b> Seeds 1 and 3 never learned: they passed the first gate and then circled the second until they fell or ran out of time. Each finished one of about 200,000 training rides in 50M decisions, and none of the 28 test rides. Seed 2 finished {rows('free','ppo')[1]['in']} of 14 inside and {rows('free','ppo')[1]['out']} of 14 outside, with the plain ride in {fmt_t(rows('free','ppo')[1]['plain_time'])}, but lost every low-grip ride, including grip 0.8 inside the practice range. In total the trained policies finished {p_in['free'][0]} of 42 inside and {p_out['free'][0]} of 42 outside, against Claude's controllers' {c_in['free']} and {c_out['free']}. Prediction 3 fails for the trained policy on this setup; prediction 4 holds.</p>
+<p><b>Free pedaling.</b> No trained policy learned to pedal, with or without a hint. The two plain seeds finish the plain ride ({fmt_t(rows('free-pedal','ppo')[0]['plain_time'])} and {fmt_t(rows('free-pedal','ppo')[1]['plain_time'])}) by rocking the cranks back and forth through the freewheel: {P['seeds'][0]['fwd']} forward and {P['seeds'][0]['back']} backward turns for seed 1, {P['seeds'][1]['fwd']} and {P['seeds'][1]['back']} for seed 2, against a required net share of one half. Seed 2 was interrupted at 95.6M decisions and resumed from its 94M save. Following the ladder, the third policy is seed 1 trained with a pedaling hint, a small reward for leg targets along a hand-solved pedal stroke, which Claude's controllers had to work out for themselves. It rides better than either plain seed, {rows('free-pedal','ppo')[2]['in']} of 14 inside and {rows('free-pedal','ppo')[2]['out']} of 14 outside with the plain ride in {fmt_t(rows('free-pedal','ppo')[2]['plain_time'])}, but it rocks the cranks too: {P['seeds'][2]['fwd']} turns forward and {P['seeds'][2]['back']} backward. In the last 5,000 training rides, {P['seeds'][0]['train_pct']}%, {P['seeds'][1]['train_pct']}% and {P['seeds'][2]['train_pct']}% reached the finish. Scored as they are, the three policies finished {p_in['free-pedal'][0]} of 42 inside and {p_out['free-pedal'][0]} of 42 outside, against Claude's controllers' {c_in['free-pedal']} and {c_out['free-pedal']}, all three of which pedal.</p>
 {table(["Setup", "Run", "Inside (of 14)", "Outside (of 14)", "Plain ride"], a3, "Final policy of each run.", num_cols=(2, 3))}
 </div></section>
 
 <section class="chapter tint" id="compare"><div class="wrap">
 <span class="kicker">07 / Side by side</span>
-<h2>Alike in score, different in what breaks them.</h2>
+<h2>The trained policies ride out more 300 N shoves; Claude's controllers keep more low-grip rides</h2>
 {table(["Setup", "Claude's controller · inside", "Trained policy · inside", "Claude's controller · outside", "Trained policy · outside"],
        [[SETUP_NAME[s], score_cell(s, "opus", "in"), score_cell(s, "ppo", "in"), score_cell(s, "opus", "out"), score_cell(s, "ppo", "out")] for s in SETUPS],
        "Test rides finished: three sessions or three seeds, 14 rides each. On free pedaling the third policy is the hinted seed. None of the three learned to pedal.")}
 <figure class="chart wide" style="margin-top:24px">{score_chart()}<figcaption>One mark per Claude session (purple) and per PPO seed (grey), of 14 test rides.</figcaption></figure>
-<p style="margin-top:24px">On the bolted e-bike the trained policies rode out 22 of the 24 shoves beyond the practice range, including 300 N, which is what breaks Claude's controllers. All three lost both low-grip rides (0.5 and 0.6), which all three of Claude's controllers finished. The policies are faster: about 7.6 s on the plain ride, against 12.0 to 14.7 s.</p>
+<p style="margin-top:24px">On the bolted e-bike the trained policies rode out 22 of the 24 shoves beyond the practice range, including 300 N, the force that breaks Claude's controllers. All three lost both low-grip rides (0.5 and 0.6), which all three of Claude's controllers finished. The policies are also faster: about 7.6 s on the plain ride, against 12.0 to 14.7 s.</p>
 <figure class="chart wide" style="margin-top:20px">{ride_grid("bolted")}<figcaption>Bolted e-bike: every test ride for every scored controller and side check. Filled green = finished. Hover a cell for the outcome.</figcaption></figure>
 <figure class="chart wide" style="margin-top:20px">{ride_grid("free")}<figcaption>Free e-bike: the same grid. PPO seeds 1 and 3 finished no ride.</figcaption></figure>
 <figure class="chart wide" style="margin-top:20px">{ride_grid("free-pedal")}<figcaption>Free pedaling: the same grid. None of the three PPO policies pedals in full circles.</figcaption></figure>
@@ -477,7 +477,7 @@ def full():
 
 <section class="chapter" id="side"><div class="wrap">
 <span class="kicker">08 / Side checks · single runs, never pooled</span>
-<h2>Other models and settings, reported apart.</h2>
+<h2>Other models and settings, reported separately</h2>
 <div class="cols two">
 <div>
 <p><b>Thinking less under the deadline.</b> Opus at low effort, three seconds per step, passed all three gates on the free e-bike and fell at 19.1 s, short of the finish. At highest effort no deadline ride passed a second gate.</p>
@@ -492,31 +492,31 @@ def full():
 
 <section class="chapter tint" id="predictions"><div class="wrap">
 <span class="kicker">09 / Predictions and the freeze</span>
-<h2>Five predictions, written before any scored run.</h2>
+<h2>Five predictions, written before any scored run</h2>
 <p class="muted">Each is judged per setup on three runs. A prediction that fails is a result and is reported as one.</p>
 {table(["#", "Prediction", "Status", "Detail"], pred_rows)}
 <h3 style="margin-top:32px">Changes after the freeze</h3>
-<p class="muted">Each made before the runs it affects. They are listed so a reader can weigh them.</p>
+<p class="muted">Each was made before the runs it affects.</p>
 {table(["Date", "Change", "Why, and what it affects"], change_rows)}
 </div></section>
 
 <section class="chapter" id="open"><div class="wrap">
-<span class="kicker">10 / What is not done</span>
-<h2>Unfinished claims and their next step.</h2>
+<span class="kicker">10 / Status</span>
+<h2>Where each part of the work stands</h2>
 {table(["Item", "State", "Next step"], [[e(a), e(b), e(c)] for a, b, c in REC["open_items"]])}
 </div></section>
 
 <section class="chapter tint" id="limits"><div class="wrap">
 <span class="kicker">11 / Limitations</span>
-<h2>What these results do not show.</h2>
+<h2>What these results do not show</h2>
 <div class="box"><ul>{"".join(f"<li>{e(x)}</li>" for x in REC["limitations"])}</ul></div>
 </div></section>
 
 <section class="chapter" id="materials"><div class="wrap">
 <span class="kicker">12 / Materials and provenance</span>
-<h2>Inspect the numbers.</h2>
+<h2>The data, the code and the logs</h2>
 <div class="actions"><a class="btn" href="data/results.csv">results.csv · one row per test ride</a><a class="btn" href="data/results.json">results.json · per controller</a></div>
-{table(["Identity", "What it is"], ident, "Code, prompts, transcripts and ride logs are planned for release with the paper.")}
+{table(["Identity", "What it is"], ident, 'The code at the frozen tag, the prompts, the data and the paper source are on <a href="https://github.com/By-Crux/thinking-faster">GitHub</a>. Every transcript and ride log is in the <a href="https://storage.googleapis.com/bycrux-gallery-public/research/thinking-faster/logs/README.txt">logs bucket</a>.')}
 </div></section>
 
 <section class="chapter tint" id="cite"><div class="wrap">

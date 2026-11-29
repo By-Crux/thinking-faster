@@ -167,17 +167,17 @@
   {
    "date": "After the freeze",
    "what": "gpt-6.2-astra sessions added to Arm 2 as a side check.",
-   "why": "Launcher outside the frozen code; server, sandbox, limits and prompt frozen. One prompt line names the working folder, and file tools were provided under Claude's names and limits. Side check only, never pooled."
+   "why": "Launcher outside the frozen code; server, sandbox, limits and prompt frozen. One prompt line names the working folder, and file tools were provided under Claude's names and limits. It is a side check and is never pooled."
   },
   {
    "date": "25 Nov 2026",
    "what": "The ladder's learned-to-pedal test was tightened to require full crank turns. Prediction 5 is judged the same way.",
-   "why": "Made after watching a 44M-decision checkpoint of seed 1 move the bike by rocking the cranks, while both plain seeds were still training and before either was scored. Not blind to the data."
+   "why": "Made after watching a 44M-decision checkpoint of seed 1 move the bike by rocking the cranks, while both plain seeds were still training and before either was scored, so the change was not blind to the data."
   },
   {
    "date": "26 Nov 2026",
    "what": "Free pedaling seed 2 was interrupted at 95.6M of 100M decisions and resumed from its 94M save with the trainer's own resume. Free e-bike seed 1 restarted from zero.",
-   "why": "The cloud machine ended the login session holding both runs. The simulated rides' random seeds restart at the resume point, so the run is not identical to an uninterrupted one. Kept as a resumed run."
+   "why": "The cloud machine ended the login session holding both runs. The simulated rides' random seeds restart at the resume point, so the run is not identical to an uninterrupted one. The run is kept and reported as resumed."
   }
  ],
  "open_items": [
