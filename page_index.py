@@ -782,7 +782,7 @@ def render(g):
 </section>
 
 <section class="sec" id="cost">
-  <h2>Cost: what each controller took</h2>
+  <h2>Cost</h2>
   <p>A Claude session took {cost_rng([x["wall_min"] for x in A2C], "{:.0f}")} minutes; at API list prices its tokens come to an estimated {cost_rng([x["cost_usd_estimate"] for x in A2C], "${:.0f}")}. A trained policy took {cost_rng([x["wall_h"] for x in COST["arm3"]["runs"]], "{:.0f}")} hours on a 64-vCPU cloud machine that ran two trainings at a time, at {cost_rng([x["cost_usd"] for x in COST["arm3"]["runs"]], "${:.0f}")} of list price. On the bolted e-bike a policy cost ${p_bolt:.0f} on average against ${c_bolt:.0f} for a session; on free pedaling a session cost ${c_ped:.0f} against ${p_ped:.0f} for a policy. The policies trained with the simulation on CPUs; a simulator that runs thousands of rides in parallel on one GPU would cut their hours and dollars, though not the decisions they need.</p>
   {table(["Setup", "Claude session · minutes", "Claude session · est. cost", "Trained policy · hours", "Trained policy · cost"], cost_rows, "Ranges over the three sessions or seeds of each setup. Claude's cost is Claude Code's estimate at API list prices; the policies' is the cloud machine's list price for the hours each run held.", num_cols=(1, 2, 3, 4))}
 </section>
