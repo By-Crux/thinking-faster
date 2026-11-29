@@ -35,19 +35,21 @@
 
 \begin{abstract}
 Two reasons are usually given for why large language models do not control machines at the level of motor commands.
-One is speed: a fast machine needs a new command every few tens of milliseconds, and a frontier model takes seconds to minutes to produce one.
+The first one is speed: a fast machine needs a new command every few tens of milliseconds, and a frontier model takes seconds to minutes to produce one.
 The other is grounding: the model may not know the dynamics well enough to choose those commands, however long it thinks.
-We test them apart on bicycle riding, a clear case of fast control that depends on the dynamics: the rider has to react quickly, and the bike stays up only through how the rider steers and shifts its weight.
-A simulated Unitree G1 humanoid rides a bicycle through a slalom in three setups, from a bike it is bolted to, to one it sits on freely and has to pedal.
-In the first arm, direct control, frontier models choose joint targets at every step, while we freeze the simulation 20 times per simulated second to give them unlimited time to think; the same rides are then run with three seconds per step and in real time.
-With time frozen, Claude Opus 5.5 finished 5 of 9 first-attempt rides; with three seconds per step or in real time it finished none of 18.
-With unlimited time it still fell on every free pedaling ride; one side-check model, Claude Fable 5.2, pedaled that course step by step and finished on its restart.
+We test these two reasons separately on bicycle riding, a clear case of fast control that depends on the dynamics: the rider has to react quickly, and the bike stays up only through how the rider steers and shifts its weight.
+A simulated Unitree G1 humanoid rides a bicycle through a slalom in three setups, from an e-bike it is bolted to, to one it sits on freely and has to pedal.
+In the first arm, direct control, frontier models choose joint targets at every step, while we freeze the simulation 20 times per simulation-second to give them unlimited time to think; the same rides are then run with three seconds per step and in real time.
+With time frozen, Claude Opus 5.5 finished 5 of 9 first-attempt rides, and the two side-check models, Claude Fable 5.2 and gpt-6.2-astra, with one ride per setup, each finished 2 of 3; with three seconds per step or in real time Opus finished none of 18.
+With unlimited time Opus still fell on all three free pedaling rides and on the restart after each, and Astra, run without the restart, fell on its one ride; Fable fell on its first ride and then pedaled that course step by step, finishing on its restart.
 In the second arm, code as policy, the same models write a controller and practice it on full rides, within a fixed range of sideways shoves, backpacks and tyre grips.
 In the third, PPO trains a policy on the same range.
 On the same 28 held-out rides per controller, code as policy finished 122 of 126 rides inside the practice range against 95 for PPO, and 67 against 55 beyond it.
 Its controllers pedal in full circles, while every PPO policy settled on ratcheting the cranks back and forth.
 Beyond the practice range both broke, in different places: the controllers on the hardest shoves, the PPO policies on low tyre grip.
 \end{abstract}
+% The abstract nearly fills the first column; end the column here so the space left sits below it, not inside it.
+\newpage
 
 \input{sections/01-introduction}
 \input{sections/02-related-work}
