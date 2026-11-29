@@ -9,7 +9,9 @@
 set -e
 cd "$(dirname "$0")/.."
 
-latexmk -pdf -interaction=nonstopmode -halt-on-error main.tex >/dev/null
+# A reflow of page 1 can leave a stale main.aux that makes latexmk give up; clean and build once more if so.
+latexmk -pdf -interaction=nonstopmode -halt-on-error main.tex >/dev/null 2>&1 ||
+    { latexmk -c >/dev/null 2>&1; rm -f main.aux main.bbl; latexmk -pdf -interaction=nonstopmode -halt-on-error main.tex >/dev/null; }
 # every figure and listing the paper reads in
 included=$(grep -ohE '\\(includegraphics|lstinputlisting)(\[[^]]*\])?\{[^}]+\}' main.tex sections/*.tex | sed -E 's/.*\{([^}]+)\}/\1/' | sort -u)
 
