@@ -36,7 +36,7 @@ The one thing we vary is the clock.
   \item \textbf{Three seconds per step.} If the model has not called \texttt{step} within three seconds, the step runs anyway with the targets it last set.
   \item \textbf{Real time.} The simulation advances 50 milliseconds every 50 milliseconds, whether or not the model has acted.
 \end{itemize}
-The prompt, the model and the bike are otherwise the same.
+The prompt, the model and the bike are otherwise the same; Appendix~\ref{app:prompts} gives the prompts.
 In frozen time, a ride that falls is restarted once in the same session, so the model's second ride can use what it saw in the first.
 The restart is a secondary measure and never replaces the first ride.
 

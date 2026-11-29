@@ -4,6 +4,10 @@
 %   Arm 2 arm2/solid-<setup>-<n>/prompt.md. I diffed all 27 Arm 1 files and all 9 Arm 2 files.
 %   Templates: prompts/arm1.1.md, arm1.2-course.md, arm1.4-course.md, arm2.md; the clock sentences are the
 %   constants FROZEN_TIME, DEADLINE_TIME and REALTIME_TIME in src/thinking_faster/arm1.py.
+%   Listing 1 is runs/solid-arm1/free-frozen-1/prompt.md; Listing 2 is runs/arm2/solid-free-1/prompt.md.
+%   Side checks: Opus low effort and Fable Arm 1 byte-identical; Fable Arm 2 differs only in line 44; Astra Arm 1
+%   (laptop, runs/solid-arm1/<setup>-astra-frozen) identical; Astra Arm 2 differs in line 44 plus one added line.
+%   The restart and shove texts are RESTARTED and SHOVED in ride_server.py.
 \lstdefinestyle{prompt}{
 basicstyle=\ttfamily\scriptsize, breaklines=true, breakatwhitespace=true, columns=fullflexible, keepspaces=true, showstringspaces=false, inputencoding=utf8, extendedchars=true, literate={°}{{$^\circ$}}1 {²}{{$^2$}}1 {·}{{$\cdot$}}1 {`}{{\textasciigrave}}1, xleftmargin=0pt, aboveskip=4pt, belowskip=4pt }
 \lstdefinestyle{promptnum}{style=prompt, numbers=left, numberstyle=\tiny\color{black!60}, numbersep=5pt, xleftmargin=14pt}
@@ -11,128 +15,43 @@ basicstyle=\ttfamily\scriptsize, breaklines=true, breakatwhitespace=true, column
 \section{Prompts}
 \label{app:prompts}
 
-This appendix gives the prompts as the scored runs received them.
+This appendix gives two prompts as the scored runs received them: Arm 1's for the free e-bike with time frozen (Listing~\ref{lst:arm1}) and Arm 2's for the free e-bike (Listing~\ref{lst:arm2}).
 Each is the \texttt{prompt.md} that the launcher wrote into the run folder, so the text is exactly what was sent.
-The templates are in the frozen \path{prompts/} folder.
 The prompt names neither the model nor its effort.
+The templates are in the frozen \path{prompts/} folder of the repository, and every run's own prompt is in its run folder in the released logs.
 
 \paragraph{What varies.}
-Within a cell, every run has the same prompt.
-All three Arm 1 runs of a setup and clock are byte-identical.
-The three Arm 2 sessions of a setup differ only in the folder name in one line (\texttt{solid-<setup>-1}, \texttt{-2} or \texttt{-3}).
-Across cells, the prompts differ only in the lines quoted in this appendix.
-The side checks of Opus at low effort and Fable in Arm 1 received these same prompts, byte for byte (checked for the three setups of each).
-The Fable Arm 2 and Astra Arm 2 sessions are covered at the end of this appendix.
+Within a cell every run has the same prompt: the three Arm 1 runs of a setup and clock are byte-identical, and the three Arm 2 sessions of a setup differ only in the folder name in line 44 of Listing~\ref{lst:arm2}.
+The other setups change only the description of the robot and the bike, the throttle, the start and the notes on the state.
+For the bolted e-bike, the pelvis is fixed to the frame, the feet to pedals that do not turn, and a motor drives the rear wheel.
+For free pedaling, the feet are clipped into the pedals, there is no motor or throttle, the chain, freewheel and slowing of the bike are described, and the state notes add the crank angle and cadence.
+The side checks received the same prompts.
+In Arm 1 they were byte-identical for Opus at low effort, Fable and GPT 6.2 Astra.
+In Arm 2, Fable's differ only in the folder name, and GPT 6.2 Astra's also have one line added at the end naming its working folder.
 
-\subsection{Arm 1}
-
-Listing~\ref{lst:arm1} is the prompt for the free e-bike with time frozen.
-It was copied from \path{runs/solid-arm1/free-frozen-1/prompt.md} on the Mini to \path{paper/prompts/arm1-free-frozen.md}.
-Line numbers refer to this listing.
-
-\lstinputlisting[style=promptnum, caption={Arm 1 prompt, free e-bike, time frozen (\texttt{arm1-free-frozen.md}).}, label={lst:arm1}]{prompts/arm1-free-frozen.md}
-
-\paragraph{Other clocks.}
-The clock changes one sentence in the \textit{Time} section (line 27), and, in real time only, one line in the tool list (line 23).
-Nothing else changes, in any setup.
-The frozen text is in the listing.
-The other two clocks replace line 27 with the following.
-
-\emph{Three seconds per step:}
+\paragraph{The clock.}
+In Arm 1 the clock changes one sentence, in the \textit{Time} section (line 27 of Listing~\ref{lst:arm1}), and in real time also the description of \texttt{step} (line 23).
+Nothing else changes.
+With three seconds per step, line 27 reads:
 \begin{lstlisting}[style=prompt]
 The simulation waits for you, but only for 3 s. Each `step` call moves it 50 ms right away. If 3 s pass after a reply without a new `step` call, the simulation moves 50 ms on its own with your last targets held, and again every 3 s until you call `step`. A reply tells you if any steps passed without you.
 \end{lstlisting}
-
-\emph{Real time:}
+In real time, it reads:
 \begin{lstlisting}[style=prompt]
 The simulation doesn't wait for you. It runs in real time: every 50 ms of real time is 50 ms of riding. The clock starts at your first call. While you think, the bike keeps moving and the joints hold the last targets you set.
 \end{lstlisting}
-In real time, line 23 also becomes:
+and line 23 becomes:
 \begin{lstlisting}[style=prompt]
 - `step` sets new targets for any joints you name and the throttle, right away, and returns the state at that moment. Joints you leave out keep their current targets. It doesn't move the simulation: the simulation moves on its own.
 \end{lstlisting}
-On free pedaling the same sentences stand at lines 29 and 25, because that prompt is two lines longer at the top.
-
-\paragraph{Other setups.}
-The other two setups change the robot section and the state notes.
-For the \emph{bolted e-bike}, lines 6 to 8 become:
-\begin{lstlisting}[style=prompt]
-- It sits on the saddle. Its pelvis is fixed to the bike's frame.
-- Its feet are fixed to the pedals. The pedals don't turn. A motor drives the rear wheel instead.
-- Its hands hold the handlebar grips. Each hand stays on its grip, but the bar can turn in the palm.
-\end{lstlisting}
-Line 43, the first of the three ways a ride ends, becomes the following, because a bolted robot cannot slide off the saddle:
-\begin{lstlisting}[style=prompt]
-- **You fall.** The bike leans past about 46°, or the robot touches the ground.
-\end{lstlisting}
-Line 52, the sentence about what the robot feels, is left out.
-
-For \emph{free pedaling}, line 7 becomes the three lines below.
-They describe clipped-in feet, the chain and freewheel, and the missing motor.
-\begin{lstlisting}[style=prompt]
-- Its feet are clipped into the pedals, like cycling shoes. A clip holds until the foot is pulled off its pedal harder than about 1000 N or twisted on it harder than about 55 N·m, and then that foot comes out. A loose foot clips back in if you bring it back into place on its pedal. Each pedal turns freely on its axle at the end of a crank arm, and the two cranks point opposite ways.
-- There's no motor. Pedaling drives the rear wheel through a chain: one turn of the cranks turns the wheel twice. A freewheel lets the wheel keep spinning when the cranks stop, so only turning the cranks forward faster than the wheel drives the bike.
-- The bike slows down on its own, from rolling resistance and air drag, so you have to pedal to keep going.
-\end{lstlisting}
-In line 9, the list of solid parts loses ``the motor'', so it reads ``(the frame, the fork and handlebar, the saddle, the cranks and pedals, or the wheels)''.
-Lines 17 and 18, the throttle and the start, become:
-\begin{lstlisting}[style=prompt]
-- There's no throttle on this bike. The `step` tool's throttle setting does nothing.
-- The ride starts upright, rolling straight at 3 m/s, in a riding pose, with the cranks level and the right pedal forward.
-\end{lstlisting}
-Line 52 becomes the first line below, and a second line follows it:
-\begin{lstlisting}[style=prompt]
-- The state also says what the robot feels: whether it's sitting on the saddle, whether each foot is clipped in, and whether each hand is holding its grip.
-- The crank angle is 0 with the cranks level and the right pedal forward, and it grows as the pedals turn forward (the front pedal going down). Cadence is how fast the cranks turn, in rad/s.
-\end{lstlisting}
-Free pedaling keeps the free e-bike's line 43 and keeps the saddle and grip wording of lines 6 and 8.
 
 \paragraph{Not in the prompt.}
 The restart after a fall in frozen time is not announced beforehand.
-When the first ride ends in a fall, the reply to that \texttt{step} carries this text between the fallen ride's last state and the new ride's start state: ``You fell.
+When the first ride ends in a fall, the reply to that \texttt{step} carries, between the fallen ride's last state and the new ride's start: ``You fell.
 The ride now starts again from the beginning, with everything as it was at the start.
-This happens once: there is no restart after this ride.'' In the announced-shove runs, the reply to the \texttt{step} in which the shove lands begins with the line ``You were just shoved sideways.'' The prompt of those runs is byte-identical to the prompt of the same setup with time frozen (checked for bolted and free, 150 and 300\N).
-Both texts are constants in \texttt{ride\_server.py} (\texttt{RESTARTED}, \texttt{SHOVED}), and each appears in the transcripts of the runs it applies to.
+This happens once: there is no restart after this ride.''
+In the announced-shove runs, whose prompt is otherwise the frozen-time prompt of the setup, the reply to the \texttt{step} in which the shove lands begins with ``You were just shoved sideways.''
 
-\subsection{Arm 2}
+\lstinputlisting[style=promptnum, caption={Arm 1 prompt, free e-bike, time frozen (\texttt{arm1-free-frozen.md}).}, label={lst:arm1}]{prompts/arm1-free-frozen.md}
 
-Listing~\ref{lst:arm2} is the prompt for the free e-bike.
-It was copied from \path{runs/arm2/solid-free-1/prompt.md} on the Mini to \path{paper/prompts/arm2-free.md}.
-Line 44 names the session's own folder; the other two sessions of the setup differ only there.
-Line numbers refer to this listing.
-
-\lstinputlisting[style=promptnum, caption={Arm 2 prompt, free e-bike (\texttt{arm2-free.md}).}, label={lst:arm2}]{prompts/arm2-free.md}
-
-\paragraph{Other setups.}
-The Arm 2 prompt has no clock.
-The setups change the same lines as in Arm 1, with the same new text, at different line numbers.
-\begin{itemize}
-  \item \emph{Bolted e-bike.} Lines 6 to 8 become the three bolted lines quoted above.
-    Line 72 (the first way a ride ends) becomes the bolted wording of Arm 1's line 43, quoted above.
-    Line 90, the sentence about what the robot feels, is left out.
-    Line 44 names \texttt{solid-bolted-<k>}.
-  \item \emph{Free pedaling.} Line 7 becomes the three free-pedaling lines quoted above, and the word ``motor'' leaves the list of solid parts in line 9.
-    Lines 17 and 18 become the following.
-    The sentence in line 90 becomes the two free-pedaling state lines quoted above.
-    Line 94, the first rule, loses ``and the throttle''.
-    Line 44 names \texttt{solid-free-pedal-<k>}.
-\end{itemize}
-\begin{lstlisting}[style=prompt]
-- There's no throttle on this bike. The throttle your controller returns does nothing.
-- The ride starts upright, rolling straight at 3 m/s, in a riding pose, with the cranks level and the right pedal forward.
-\end{lstlisting}
-The rule in line 94 then reads:
-\begin{lstlisting}[style=prompt]
-- Your controller drives the robot only through its joint targets.
-\end{lstlisting}
-
-\paragraph{The Astra side check.}
-The GPT 6.2 Astra sessions received the Arm 2 prompt of their setup, with the folder in line 44 changed to its own (\texttt{solid-<setup>-astra}) and one line added at the end, after a blank line:
-\begin{lstlisting}[style=prompt]
-Your working folder is `/Users/agent/arm2/solid-free-astra`. Paths you give the file tools can be relative to it.
-\end{lstlisting}
-The folder name in that line matches the session: \texttt{solid-\allowbreak bolted-\allowbreak astra}, \texttt{solid-\allowbreak free-\allowbreak astra} or \texttt{solid-\allowbreak free-\allowbreak pedal-\allowbreak astra}.
-Compared with the Opus prompt of the same setup, nothing else differs.
-The Fable sessions' prompts differ from Opus's only in the folder name in line 44 (checked for the three setups).
-The GPT 6.2 Astra rides in Arm 1 ran on the laptop rather than the Mini (Appendix~\ref{app:pilots}).
-Their prompts, in \path{runs/solid-arm1/<setup>-astra-frozen/prompt.md} on the laptop, are identical to the Opus prompt of the same setup and clock, checked for all three setups.
+\lstinputlisting[style=promptnum, caption={Arm 2 prompt, free e-bike (\texttt{arm2-free.md}). Line 44 names the session's own folder.}, label={lst:arm2}]{prompts/arm2-free.md}
