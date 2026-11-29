@@ -11,13 +11,15 @@ If speed is the obstacle, faster inference, or a slow model above a fast control
 If grounding is the obstacle, no amount of speed will help.
 The model then needs experience of the dynamics, either built in by training on robot data, as in robotics-first models such as $\pi_0$ \citep{black2025pi0}, or gathered by practicing on the machine itself.
 
-We test them apart on bicycle riding, a clear case of fast control that depends on the dynamics: the rider has to react quickly, and the bike stays up only through how the rider steers and shifts its weight.
-A simulated humanoid robot rides a bicycle through a slalom, and three riders take the same robot, bike and course.
-In the first, direct control, a language model chooses the robot's joint targets at every control step, and the only thing we change is the clock: time waits for the model, or the model has three seconds per step, or the simulation runs in real time.
-In the second, code as policy \citep{liang2022code}, the same model writes a controller and practices it on full rides.
-In the third, a small neural network is trained with PPO on the same range of practice conditions.
-The three setups matter as much as the three riders: the robot is bolted to an e-bike, or sits freely on it, or sits freely on a bike it has to pedal.
-The last two are scored on the same 28 held-out rides, half of them inside the conditions they practiced on and half beyond them.
+Simulation is a perfect environment to test both independently.
+We chose bicycle riding as clear case of fast control that depends on dynamics: the rider has to react quickly, and the bike stays up only through how the rider steers and shifts its weight.
+A simulated humanoid robot rides a bicycle through a slalom.
+We test three riders on three setups, and on each setup all three get the same robot, bike and course.
+The setups matter as much as the riders: the robot is bolted to an e-bike, or sits freely on it, or sits freely on a bike it has to pedal.
+The first rider, direct control, is a language model choosing the robot's joint targets at every control step, and the only thing we change is the clock: time waits for the model, or the model has three seconds per step, or the simulation runs in real time.
+The second, code as policy \citep{liang2022code}, is the same model writing a controller and practicing it on full rides.
+The third is a small neural network trained with PPO on the same range of practice conditions.
+The last two riders are scored on the same 28 held-out rides, half of them inside the conditions they practiced on and half beyond them.
 
 \begin{figure*}[t]
 \centering
