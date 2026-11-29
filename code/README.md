@@ -18,7 +18,7 @@ Project page: https://by-crux.github.io/thinking-faster/ · Paper source: [`../p
 - `prompts/`: the prompt for each arm.
 - `scripts/confirm`: one command per cell of the study.
 - `tests/`, `checks/`, `bench/`: tests, standalone checks, and the speed benchmark.
-- `side/arm2_astra.py`: the launcher for the gpt-6.2-astra code-as-policy side check. It was written after the freeze and is not part of the frozen code. Its test is `tests/test_arm2_astra.py`.
+- `side/arm2_astra.py`: the launcher for the GPT 6.2 Astra code-as-policy side check. It was written after the freeze and is not part of the frozen code. Its test is `tests/test_arm2_astra.py`.
 
 ## Running it
 
@@ -30,4 +30,4 @@ The study ran on two Macs. A Mac mini ran the rides and the sessions, and the sc
 
 ## Not included
 
-`src/thinking_faster/codex/models.json`, the model catalog the gpt-6.2-astra side checks passed to the Codex CLI. It is the catalog bundled with the Codex CLI, as printed by `codex debug models`, with one change to the `gpt-6.2-astra` entry, described in `arm1.py`. It contains the app's own instructions, so it is not redistributed here. Each Astra ride records the file's SHA-256 (`models_json_sha256`), so a regenerated copy can be checked against it.
+`src/thinking_faster/codex/models.json`, the model catalog the GPT 6.2 Astra side checks passed to the Codex CLI. It is the catalog bundled with the Codex CLI, as printed by `codex debug models`, with one change to the `gpt-6.2-astra` entry, described in `arm1.py`. It contains the app's own instructions, so it is not redistributed here. Each Astra ride records the file's SHA-256 (`models_json_sha256`), so a regenerated copy can be checked against it.
