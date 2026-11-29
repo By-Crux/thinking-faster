@@ -21,7 +21,8 @@ None of these holds the model fixed and changes only the time it is given.
 Deployed systems live with a slow model in several ways.
 SayCan has a language model choose among learned skills \citep{ahn2022can}.
 $\pi_0$ reaches 50\,Hz by emitting chunks of actions \citep{black2025pi0}.
-Hi Robot runs a high-level model less often than the low-level policy it instructs \citep{shi2025hirobot}, and GR00T N1 pairs a 10\,Hz vision-language model with a 120\,Hz action model \citep{nvidia2025gr00t}.
+Hi Robot runs a high-level model less often than the low-level policy it instructs \citep{shi2025hirobot}.
+GR00T 2 drives a humanoid through three levels: a model that predicts 1.6-second chunks of whole-body motion about once a second, a controller that turns them into joint position targets at 50\,Hz, and the robot's joint controllers at 1000\,Hz, with a frontier multimodal agent optionally above it that writes code and calls it as a tool \citep{nvidia2026gr00t2}.
 These systems accommodate inference latency through learned skills, action chunks or hierarchical control.
 Our first arm asks how much of the obstacle is speed by taking the clock away.
 

@@ -120,11 +120,16 @@
   year={2025}, eprint={2502.19417}, archivePrefix={arXiv}, url={https://arxiv.org/abs/2502.19417}
 }
 
-% arXiv API record and PDF. System 2 at 10 Hz, System 1 at 120 Hz.
-@misc{nvidia2025gr00t,
-  title={{GR00T N1}: An Open Foundation Model for Generalist Humanoid Robots},
-  author={{NVIDIA} and Bjorck, Johan and Casta{\~n}eda, Fernando and Cherniadev, Nikita and Da, Xingye and Ding, Runyu and Fan, Linxi and Fang, Yu and Fox, Dieter and others},
-  year={2025}, eprint={2503.14734}, archivePrefix={arXiv}, url={https://arxiv.org/abs/2503.14734}
+% The whitepaper PDF (dated November 2026, 135 pages), read in full text on 28 Nov 2026. Sec. 3.5, Fig. 9 (p. 13): S1 predicts
+% 1.6 s chunks of whole-body motion tokens at about 1 Hz, SONIC turns them into joint position targets at 50 Hz, the PD
+% controller tracks at 1000 Hz. Sec. 3.4, Fig. 6 (p. 10): a frontier multimodal agent as System 2 writes code and calls GR00T 2
+% as a tool. The project page lists the paper and its BibTeX as available in December 2026: swap to that when it is out.
+@techreport{nvidia2026gr00t2,
+  title={{GR00T 2}: Scaling Robot Foundation Models for Generalization, Dexterity, and Adaptation},
+  author={{NVIDIA}},
+  institution={NVIDIA}, type={Whitepaper},
+  year={2026}, month={November},
+  url={https://research.nvidia.com/labs/gear/gr00t-2/assets/gr00t2_whitepaper.pdf}
 }
 
 % arXiv API record and PDF (Sec. 5.3.4 for episode times).
