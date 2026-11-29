@@ -804,8 +804,8 @@ def render(g):
   </ul>
   <h3 class="sub">Limitations</h3>
   <ul class="plain">{"".join(f"<li>{e(x)}</li>" for x in REC["limitations"])}</ul>
-  <p class="small muted">Five predictions were fixed, and the code frozen, before any scored run. How each one turned out, and every change made after the freeze, are in the <a href="full-record.html#predictions">full record</a>.</p>
-  <p><a href="full-record.html">Full record</a> · <a href="videos.html">Every ride, on video</a> · <a href="data/results.csv">results.csv</a> · <a href="data/results.json">results.json</a></p>
+  <p class="small muted">Five predictions were fixed, and the code frozen, before any scored run. How each one turned out, and every change made after the freeze, are in the <a href="{REPO}/blob/main/paper/thinking-faster.pdf">paper</a>.</p>
+  <p><a href="videos.html">Every ride, on video</a> · <a href="data/results.csv">results.csv</a> · <a href="data/results.json">results.json</a></p>
 </section>
 
 <section class="sec">

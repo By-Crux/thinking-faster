@@ -94,48 +94,6 @@
   ],
   "claude_controllers": "All three of Claude's controllers pass: 9.0 to 10.3 forward turns on the plain ride and none backward."
  },
- "arm3_training": {
-  "free": [],
-  "free-pedal": []
- },
- "tests": [
-  [
-   "Shove",
-   "up to 150 N, either side, any time",
-   "50 N at 5 s; 100 and 150 N at 2 and 5 s",
-   "200 and 300 N at 2 and 5 s"
-  ],
-  [
-   "Backpack",
-   "0 to 8 kg",
-   "4 and 8 kg",
-   "12 and 16 kg"
-  ],
-  [
-   "Tyre grip",
-   "0.8 to 1.5 (1.5 is dry)",
-   "0.8",
-   "0.6 and 0.5"
-  ],
-  [
-   "Combined",
-   "any mix of the above",
-   "none",
-   "200 N, 12 kg and grip 0.6 together"
-  ],
-  [
-   "Plain ride",
-   "yes",
-   "1",
-   "none"
-  ],
-  [
-   "Rides",
-   "",
-   "14",
-   "14"
-  ]
- ],
  "predictions": [
   {
    "text": "With time frozen, Claude rides the bolted e-bike and falls on both free setups.",
@@ -162,45 +120,6 @@
    "status": "held under the tightened test",
    "detail": "Neither plain seed turns the cranks in full circles, nor does the seed trained with the pedaling hint (2.6 forward and 2.6 backward turns), while all three of Claude's controllers do. Under the test as frozen (only finishing the plain ride) it would have failed, because every policy finishes that ride."
   }
- ],
- "changes": [
-  {
-   "date": "After the freeze",
-   "what": "gpt-6.2-astra sessions added to Arm 2 as a side check.",
-   "why": "Launcher outside the frozen code; server, sandbox, limits and prompt frozen. One prompt line names the working folder, and file tools were provided under Claude's names and limits. It is a side check and is never pooled."
-  },
-  {
-   "date": "25 Nov 2026",
-   "what": "The ladder's learned-to-pedal test was tightened to require full crank turns. Prediction 5 is judged the same way.",
-   "why": "Made after watching a 44M-decision checkpoint of seed 1 move the bike by rocking the cranks, while both plain seeds were still training and before either was scored, so the change was not blind to the data."
-  },
-  {
-   "date": "26 Nov 2026",
-   "what": "Free pedaling seed 2 was interrupted at 95.6M of 100M decisions and resumed from its 94M save with the trainer's own resume. Free e-bike seed 1 restarted from zero.",
-   "why": "The cloud machine ended the login session holding both runs. The simulated rides' random seeds restart at the resume point, so the run is not identical to an uninterrupted one. The run is kept and reported as resumed."
-  }
- ],
- "open_items": [
-  [
-   "Side-by-side on all setups",
-   "Done",
-   "On every setup the policies ride out more 300 N shoves and Claude's controllers keep more low-grip rides"
-  ],
-  [
-   "Cost of each rider",
-   "Done",
-   "Per session: wall time, tokens and Claude Code's API-price estimate. Per policy: hours and the cloud machine's list price"
-  ],
-  [
-   "Paper",
-   "Written; not yet on arXiv",
-   "Source and PDF are in the public repository; posting to arXiv is next"
-  ],
-  [
-   "Release",
-   "Released",
-   "The code at the frozen tag, the prompts, the data and the paper source on GitHub; every transcript and ride log in the logs bucket; every ride on video"
-  ]
  ],
  "limitations": [
   "Simulation only, with one robot, one bicycle and one course.",
