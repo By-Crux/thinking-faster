@@ -24,16 +24,17 @@ The last two riders are scored on the same 28 held-out rides, half of them insid
 
 We find three things.
 \begin{enumerate}
-  \item \textbf{The clock is the first obstacle.} With time frozen between steps, Claude Opus 5.5 finished 5 of 9 first-attempt rides.
-    With three seconds per step it finished none of 9, and in real time none of 9: there it never got a single action in before the bike fell on its own (Figure~\ref{fig:arm1}).
+  \item \textbf{The clock is the first obvious reason for failure.} With time frozen between steps, Claude Opus 5.5 finished 5 of 9 first-attempt rides.
+    With three seconds per step it finished none of 9, and in real time none of 9. In the real time runs it never got a single action in before the bike fell on its own (Figure~\ref{fig:arm1}).
     With time frozen, Claude Fable 5.2 and GPT 6.2 Astra each finished both e-bikes too.
     On the e-bikes, then, these models know enough to remain balanced and ride, and only the clock stops them.
     All three fell on free pedaling, but Fable then finished it on its restart after working out why it had fallen.
     It was the only one to do so in the study.
   \item \textbf{Removing the clock is not enough on its own.} With unlimited time per step, Opus rode both e-bikes but fell within 4.5 seconds on every free pedaling ride, and again on each restart.
-    Writing a controller and practicing it fixed that: all three of its pedaling controllers finish the course and turn the cranks in full circles.
-    They place the feet on the crank circle by inverse kinematics, on the robot's link lengths, which the model recalled from the published G1 model with no model file to read.
-    What the model lacked on free pedaling looks less like lack of geospatial understanding or grounding in the bike's dynamics and more like experience of this bike, which a few dozen practice rides supplied.
+    Writing a controller and practicing it fixed that. All three of its pedaling controllers finish the course and turn the cranks in full circles.
+    They place the feet on the crank circle by inverse kinematics, on the robot's link lengths, which the model recalled from memory with no model file to read.
+    What the model lacked on free pedaling does not seem to be geospatial understanding, grounding in the bike's dynamics, or even understanding of the G1's kinematics.
+    Instead, it seems to be experience of the activity, which a few dozen practice rides supplied.
   \item \textbf{Code that practices holds up against a standard PPO baseline inside its range, on under a thousandth of the experience.} Inside the practice range the model's controllers finished 42, 39 and 41 of 42 test rides on the three setups, against 42, 12 and 41 for PPO, after 19 to 30 practice rides, about 5{,}200 to 8{,}000 decisions, where PPO trained on 12 to 100 million.
     Beyond the range both break, and the totals are closer, 67 against 55.
     Between rides the model read each one's log, failures included, and reasoned about it before the next.

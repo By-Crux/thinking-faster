@@ -258,9 +258,10 @@ def kin_table(table, setups):
             writer = f'Opus 5.5 · session {n}' if n.isdigit() else who[k["model"]] + ' <span class="tagx">side check</span>'
             use = ("at every step" if k["geometry_at_runtime"] else "offline, to fit arm angles") if k["uses_g1_geometry"] else "no"
             body.append([name if i == 0 else "", f'<a href="{REPO}/tree/main/controllers/{k["run"]}">{writer}</a>',
-                         f'{k["leg_links_matched"]} of 12', f'{k["arm_links_matched"]} of 14', use])
-    return table(["Setup", "Controller", "Leg links", "Arm links", "Uses the G1's geometry"], body,
-                 "Link offsets of the published Unitree G1 model (MuJoCo Menagerie) found among each controller's numbers, every nonzero component to 1e-9. Ten or more links counts as carrying the geometry; by chance a controller matches two at most. No controller carries the robot's masses or inertias. Each name links to the controller's code.", num_cols=(2, 3))
+                         f'{k["leg_links_matched"]} of 12', f'{k["arm_links_matched"]} of 14', use,
+                         f'ride {k["geometry_from_ride"]}' if k.get("geometry_from_ride") else ""])
+    return table(["Setup", "Controller", "Leg links", "Arm links", "Uses the G1's geometry", "Since practice"], body,
+                 "Link offsets of the published Unitree G1 model (MuJoCo Menagerie) found among each controller's numbers, every nonzero component to 1e-9. Ten or more links counts as carrying the geometry; by chance a controller matches two at most. No controller carries the robot's masses or inertias. Since practice: the first practice ride whose code carried the geometry. Each name links to the controller's code.", num_cols=(2, 3, 5))
 
 
 def arm3_table(cost, training, rows, table, setups):
@@ -558,6 +559,10 @@ def render(g):
     kin_ped = [k for k in KIN if k["model"] == "opus" and k["setup"] == "free-pedal"]
     assert all(k["uses_g1_geometry"] and k["geometry_at_runtime"] and k["leg_links_matched"] == 12 for k in kin_ped)
     assert not any(k["uses_g1_geometry"] for k in KIN if k["model"] != "opus")
+    assert all(k["geometry_from_ride"] == 1 for k in kin_ped)
+    ped_prac = [s["practice"] for s in RUNS["arm2"] if s["id"] in {k["run"] for k in kin_ped}]
+    assert len(ped_prac) == len(kin_ped) and all(p[0]["result"] != "finished" for p in ped_prac)
+    ped_first = (lambda xs: (min(xs), max(xs)))([next(a["n"] for a in p if a["result"] == "finished") for p in ped_prac])
     A2C = [x for x in COST["arm2"] if x["model"] == "claude-opus-5-5"]
     def cost_rng(xs, f):
         lo, hi = f.format(int(min(xs) + 0.5)), f.format(int(max(xs) + 0.5))
@@ -764,7 +769,7 @@ def render(g):
     <figcaption><b>Figure {next(F)}.</b> Claude's controllers, running with no model present. The count is test rides finished inside the practice range across the three sessions.</figcaption>
   </figure>
   <p>On free pedaling, where the same model riding step by step finished none of three rides, every controller pedals the course. On the plain ride they turned the cranks {crank_claude} times forward and never backward.</p>
-  <p>{WORDS[kin_opus].capitalize()} of the nine controllers, including all {WORDS[len(kin_ped)]} on free pedaling, compute where the robot's hands and feet are from its joint angles. Claude was given each joint's range and torque limit but no link lengths, and no session opened a model file. It wrote out the link offsets of the published Unitree G1 model from memory, and they match the model the simulator loads: the legs to the digit, the arms to within a centimetre. The pedaling controllers use them for inverse kinematics: the feet follow the crank circle a little ahead of the measured crank angle, and the hands follow the grips as the bar turns. None carries the robot's masses or inertias; gains and the bike's response came from practice rides. The prompt forbids simulators and rollouts of the bike's dynamics, not the robot's geometry. No side-check controller does this. <a href="{REPO}/tree/main/controllers">Every controller's code</a> is in the repository as it was submitted.</p>
+  <p>{WORDS[kin_opus].capitalize()} of the nine controllers, including all {WORDS[len(kin_ped)]} on free pedaling, compute where the robot's hands and feet are from its joint angles. Claude was given each joint's range and torque limit but no link lengths, and no session opened a model file. It wrote out the link offsets of the published Unitree G1 model from memory, and they match the model the simulator loads: the legs to the digit, the arms to within a centimetre. The pedaling controllers use them for inverse kinematics: the feet follow the crank circle a little ahead of the measured crank angle, and the hands follow the grips as the bar turns. Each had this geometry from its first practice ride, and all {WORDS[len(kin_ped)]} first rides failed; they first finished on rides {ped_first[0]} to {ped_first[1]}. None carries the robot's masses or inertias; gains and the bike's response came from practice rides. The prompt forbids simulators and rollouts of the bike's dynamics, not the robot's geometry. No side-check controller does this. <a href="{REPO}/tree/main/controllers">Every controller's code</a> is in the repository as it was submitted.</p>
   <p>The side checks wrote controllers the same way, one session per setup. <b>Claude Fable 5.2</b>'s finished {", ".join(str(r["in"]) for r in side2["fable"])} of 14 inside the practice range and {", ".join(str(r["out"]) for r in side2["fable"])} beyond it, on the three setups. <b>GPT 6.2 Astra</b>'s finished {", ".join(str(r["in"]) for r in side2["astra"])} and {", ".join(str(r["out"]) for r in side2["astra"])}. Across all fifteen sessions no controller lost more than {14 - worst_in} of the 14 rides inside the practice range. On the plain ride every free pedaling controller turns the cranks forward only, and across all 28 test rides none of their net forward shares fell below {side_min:.2f}.</p>
   <p class="small muted">Every Arm 2 session, with its practice rides and cost, and which controllers carry the robot's geometry, are in the <a href="appendix.html#all-arm2">appendix</a>.</p>
 </section>

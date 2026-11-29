@@ -16,10 +16,15 @@ a controller with none of the G1's geometry matches 0 to 2 by chance (0.038 and 
 Reads site/controllers/<run>/code/*.py (the code each session submitted, as released), and
 site/data/controller-lines.json for which files run during a ride. Writes site/data/kinematics.json and
 site/controllers/README.md. Not part of the frozen code; it only reads the controllers.
+
+geometry_from_ride: for each controller that carries the geometry, the first practice ride whose code already
+did, read on the Mini from runs/arm2/<run>/attempts/attempt-NN/code/ (ssh; the attempts are not released).
+If the Mini cannot be reached, the values already in kinematics.json are kept.
 """
 
 import json
 import re
+import subprocess
 import sys
 import xml.etree.ElementTree as ET
 from pathlib import Path
@@ -46,6 +51,36 @@ def runs():
 
 def offsets(xml):
     return {b.get("name"): [abs(float(x)) for x in b.get("pos", "0 0 0").split()] for b in ET.parse(xml).iter("body")}
+
+
+FIRST_RIDE = r'''
+import glob, json, re
+q = Q
+NUMBER = re.compile(q["number"])
+out = {}
+for run in q["runs"]:
+    out[run] = None
+    for a in sorted(glob.glob(f"runs/arm2/{run}/attempts/attempt-*/")):
+        vals = set()
+        for f in glob.glob(a + "code/*.py"):
+            vals |= {float(x) for x in NUMBER.findall(open(f).read())}
+        n = sum(all(any(abs(v - w) <= 1e-9 for w in vals) for v in off if v != 0) for off in q["pos"])
+        if n >= q["uses"]:
+            out[run] = int(a.rstrip("/").rsplit("-", 1)[1])
+            break
+print(json.dumps(out))
+'''
+
+
+def first_rides(runs_with, pos, links):
+    """First practice ride whose code carried the geometry, per run, from the Mini; None if unreachable."""
+    q = json.dumps({"runs": runs_with, "pos": [pos[l] for l in links], "uses": USES, "number": NUMBER.pattern})
+    cmd = ["ssh", "mini", "cd ~/Robotics/experiments/thinking-faster && python3 -"]
+    try:
+        r = subprocess.run(cmd, input=f"Q = {q}\n" + FIRST_RIDE, capture_output=True, text=True, timeout=300, check=True)
+        return json.loads(r.stdout)
+    except (subprocess.SubprocessError, OSError, json.JSONDecodeError):
+        return None
 
 
 def main():
@@ -76,6 +111,15 @@ def main():
                     "geometry_at_runtime": any(runtime.get(f) for f in geo_files),
                     "inside": sum(r["finished"] for r in rides if r["inside"]),
                     "beyond": sum(r["finished"] for r in rides if not r["inside"])})
+    with_geo = [r["run"] for r in out if r["uses_g1_geometry"]]
+    links = [f"{s}_{j}_link" for s in ("left", "right") for j in LEG + ARM]
+    fr = first_rides(with_geo, pos, links)
+    if fr is None:  # keep what the last run with the Mini recorded
+        old = {c["run"]: c.get("geometry_from_ride") for c in json.loads((DATA / "kinematics.json").read_text())["controllers"]}
+        fr = {r: old.get(r) for r in with_geo}
+        print("Mini not reachable: geometry_from_ride kept from the last run")
+    for r in out:
+        r["geometry_from_ride"] = fr.get(r["run"]) if r["uses_g1_geometry"] else None
     (DATA / "kinematics.json").write_text(json.dumps(
         {"source": "site/controllers/<run>/code against MuJoCo Menagerie unitree_g1/g1.xml, by paper/scripts/kinematics.py",
          "controllers": out}, indent=1) + "\n")

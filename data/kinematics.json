@@ -14,7 +14,8 @@
    ],
    "geometry_at_runtime": false,
    "inside": 14,
-   "beyond": 11
+   "beyond": 11,
+   "geometry_from_ride": 7
   },
   {
    "run": "solid-bolted-2",
@@ -27,7 +28,8 @@
    "geometry_files": [],
    "geometry_at_runtime": false,
    "inside": 14,
-   "beyond": 10
+   "beyond": 10,
+   "geometry_from_ride": null
   },
   {
    "run": "solid-bolted-3",
@@ -40,7 +42,8 @@
    "geometry_files": [],
    "geometry_at_runtime": false,
    "inside": 14,
-   "beyond": 11
+   "beyond": 11,
+   "geometry_from_ride": null
   },
   {
    "run": "solid-free-1",
@@ -53,7 +56,8 @@
    "geometry_files": [],
    "geometry_at_runtime": false,
    "inside": 12,
-   "beyond": 5
+   "beyond": 5,
+   "geometry_from_ride": null
   },
   {
    "run": "solid-free-2",
@@ -66,7 +70,8 @@
    "geometry_files": [],
    "geometry_at_runtime": false,
    "inside": 14,
-   "beyond": 4
+   "beyond": 4,
+   "geometry_from_ride": null
   },
   {
    "run": "solid-free-3",
@@ -81,7 +86,8 @@
    ],
    "geometry_at_runtime": false,
    "inside": 13,
-   "beyond": 4
+   "beyond": 4,
+   "geometry_from_ride": 30
   },
   {
    "run": "solid-free-pedal-1",
@@ -96,7 +102,8 @@
    ],
    "geometry_at_runtime": true,
    "inside": 13,
-   "beyond": 4
+   "beyond": 4,
+   "geometry_from_ride": 1
   },
   {
    "run": "solid-free-pedal-2",
@@ -111,7 +118,8 @@
    ],
    "geometry_at_runtime": true,
    "inside": 14,
-   "beyond": 8
+   "beyond": 8,
+   "geometry_from_ride": 1
   },
   {
    "run": "solid-free-pedal-3",
@@ -126,7 +134,8 @@
    ],
    "geometry_at_runtime": true,
    "inside": 14,
-   "beyond": 10
+   "beyond": 10,
+   "geometry_from_ride": 1
   },
   {
    "run": "solid-bolted-fable",
@@ -139,7 +148,8 @@
    "geometry_files": [],
    "geometry_at_runtime": false,
    "inside": 14,
-   "beyond": 12
+   "beyond": 12,
+   "geometry_from_ride": null
   },
   {
    "run": "solid-free-fable",
@@ -152,7 +162,8 @@
    "geometry_files": [],
    "geometry_at_runtime": false,
    "inside": 14,
-   "beyond": 8
+   "beyond": 8,
+   "geometry_from_ride": null
   },
   {
    "run": "solid-free-pedal-fable",
@@ -165,7 +176,8 @@
    "geometry_files": [],
    "geometry_at_runtime": false,
    "inside": 13,
-   "beyond": 10
+   "beyond": 10,
+   "geometry_from_ride": null
   },
   {
    "run": "solid-bolted-astra",
@@ -178,7 +190,8 @@
    "geometry_files": [],
    "geometry_at_runtime": false,
    "inside": 14,
-   "beyond": 12
+   "beyond": 12,
+   "geometry_from_ride": null
   },
   {
    "run": "solid-free-astra",
@@ -191,7 +204,8 @@
    "geometry_files": [],
    "geometry_at_runtime": false,
    "inside": 14,
-   "beyond": 6
+   "beyond": 6,
+   "geometry_from_ride": null
   },
   {
    "run": "solid-free-pedal-astra",
@@ -204,7 +218,8 @@
    "geometry_files": [],
    "geometry_at_runtime": false,
    "inside": 13,
-   "beyond": 9
+   "beyond": 9,
+   "geometry_from_ride": null
   }
  ]
 }

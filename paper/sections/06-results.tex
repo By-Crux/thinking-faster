@@ -121,6 +121,7 @@ Five of the nine controllers, including all three on free pedaling, compute wher
 The model was given each joint's range and torque limit but no link lengths, and no session opened a model file.
 It wrote out the link offsets of the published Unitree G1 model from memory, and they match the model the simulator loads: in the pedaling controllers every leg offset to the digit, and the arm offsets to within a centimetre.
 The pedaling controllers use them for inverse kinematics: the feet follow the crank circle a little ahead of the measured crank angle, and the hands follow the grips as the bar turns.
+Each had this geometry from its first practice ride, and all three first rides failed; they first finished on rides 2 to 4.
 The other two used them offline, to fit arm angles to each bar angle.
 None carries the robot's masses or inertias; gains and the bike's response came from practice rides.
 The prompt forbids simulators and rollouts of the bike's dynamics, not the robot's geometry.
@@ -264,20 +265,17 @@ And a shove lands at the same time for every rider but not at the same place: at
 \end{table*}
 
 Table~\ref{tab:cost} gives the cost of one ride step by step and of one controller of each kind.
-A Claude session took 41 to 75 minutes and 23 to 66 million input tokens, almost all of them its own earlier context read again from the cache, and wrote 257 to 446 thousand tokens, 65 to 76\% of them thinking.
-At API list prices that is an estimated 13 to 28 dollars, and 163 dollars for all nine sessions.
-A trained policy took 3.0 to 3.8 hours on the bolted e-bike, 17 to 18 on the free e-bike and 33 to 39 on free pedaling, on a 64-vCPU cloud machine that ran two trainings at a time; at its list price of 3.11 dollars an hour that is 5 to 6, 27 to 29 and 60 to 71 dollars, and 290 dollars for all nine.
+Almost all of a Claude session's input tokens were its own earlier context read again from the cache, and 65 to 76\% of its output was thinking.
+The policies trained on a 64-vCPU cloud machine that ran two trainings at a time, at a list price of 3.11 dollars an hour.
 
 So the cheaper rider depends on the setup.
 On the bolted e-bike a policy cost about two-fifths of a session.
 On free pedaling a session cost about a third of a policy.
 The comparison leaves out the practice rides themselves, which ran on a Mac mini for the sessions, and the human time spent on the reward and training setup for the policies, which the sessions did not need.
 
-Riding step by step is paid for on every ride instead.
-With time frozen, one of Opus's rides cost an estimated 18 to 63 dollars, while a whole session that wrote a controller cost 13 to 28, and the nine frozen rides came to 250 dollars against 163 for the nine sessions.
-Under the deadline and in real time a ride cost under 2 dollars, because each one was over within minutes.
-Of the side checks, Fable's frozen rides cost an estimated 39 to 93 dollars and its sessions 39 to 53.
-GPT 6.2 Astra's tool logs tokens but no dollars; at OpenAI's list price its frozen rides come to 1 to 8 dollars and its sessions to 5 to 7.
+Riding step by step is paid for on every ride instead: a frozen ride cost as much as a whole session or more, and the nine came to 250 dollars against 163 for the nine sessions.
+Clocked rides were cheap only because each was over within minutes.
+Of the side checks, Fable's frozen rides cost 39 to 93 dollars and its sessions 39 to 53; GPT 6.2 Astra's, its logged tokens at OpenAI's list price, 1 to 8 and 5 to 7.
 Wall time is not comparable either: a session is bound by the model's thinking, a training run by the cores it is given.
 
 \subsection{Side checks}

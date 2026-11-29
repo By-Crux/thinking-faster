@@ -35,11 +35,14 @@ The model was given no link lengths, and no session opened a model file. Still, 
 controllers, including all 3 on free pedaling, compute where the robot's hands and feet are from its
 joint angles, using the link offsets of the published Unitree G1 model written out from memory. Checked against
 the model the simulator loads (MuJoCo Menagerie's `unitree_g1/g1.xml`), every leg offset in the pedaling
-controllers matches to the digit; of the arm offsets, one controller has a shoulder 1 cm off, and two use the
-left shoulder's offset for the right, which differs by 0.01 mm. The pedaling controllers use the geometry for
-inverse kinematics during the ride, placing the feet on the crank circle and the hands on the grips as the bar
-turns; the other two used it offline, to build a table of arm angles for each bar angle. None of them carries
-the robot's masses or inertias. No side-check controller does this.
+controllers matches to the digit. So does every arm offset but the shoulder's: one controller puts both
+shoulders 1 cm low, and two use the left shoulder's sideways offset for the right, 0.01 mm off.
+
+The pedaling controllers use the geometry for inverse kinematics, solved during the ride or in tables built
+before it: the feet follow the crank circle a little ahead of the measured crank angle, and the hands follow
+the grips as the bar turns. The other two used it offline, to fit arm angles to each bar angle. None of them
+carries the robot's masses or inertias; gains and the bike's response come from practice rides.
+No side-check controller does this.
 
 The prompt forbids simulators, model predictive control and hand-written rollouts of the bike's dynamics, and
 says the simulator's model files are not available; it says nothing about the robot's geometry.
