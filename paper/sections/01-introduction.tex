@@ -26,13 +26,18 @@ We find five things.
 \begin{enumerate}
   \item \textbf{The clock is the first obstacle.} With time frozen between steps, Claude Opus 5.5 finished 5 of 9 first-attempt rides.
     With three seconds per step it finished none of 9, and in real time none of 9: there it never got a single action in before the bike fell on its own (Figure~\ref{fig:arm1}).
-    With time frozen, Claude Fable 5.2 and GPT 6.2 Astra each finished both e-bikes and fell on free pedaling, and Fable then finished free pedaling on its restart after working out why it had fallen: the only step-by-step free pedaling finish in the study.
-    Under the three-second deadline, Opus at low effort and Astra at low effort in its fast mode finished none of their rides.
+    With time frozen, Claude Fable 5.2 and GPT 6.2 Astra each finished both e-bikes too.
+    On the e-bikes, then, these models know enough to ride, and only the clock stops them.
+    All three fell on free pedaling, but Fable then finished it on its restart after working out why it had fallen.
+    It was the only one to do so in the study.
   \item \textbf{Removing the clock is not enough on its own.} With unlimited time per step, Opus rode both e-bikes but fell within 4.5 seconds on every free pedaling ride, and again on each restart.
     Writing a controller and practicing it fixed that: all three of its pedaling controllers finish the course and turn the cranks in full circles.
+    What the model lacked on free pedaling looks less like knowledge it cannot have and more like experience of this bike, which a few dozen practice rides supplied.
   \item \textbf{Code that practices holds up against a trained policy inside its range.} Inside the practice range the model's controllers finished 42, 39 and 41 of 42 test rides on the three setups, against 42, 12 and 41 for PPO; two of three PPO seeds never learned the middle setup in their budget.
     No trained policy learned to pedal: all three, including one given a hint toward a pedal stroke, settled on ratcheting, rocking the cranks back and forth so the freewheel passes each forward push to the wheel.
+    PPO's shortfalls look like search problems that a different reward, curriculum or budget might solve; the model's sessions needed none of that tuning.
   \item \textbf{Both break beyond the range, in different places.} The model's controllers lost 29 of the 36 rides with a 300\N{} shove; the trained policies lost 16 of the 18 rides on low tyre grip.
+    Each holds where the other breaks: the policies kept 17 of those 36 shoved rides, and the model's controllers 17 of the 18 on low grip.
   \item \textbf{Reasoning makes each attempt count.} Code as policy matched or beat PPO inside the practice range after 19 to 30 practice rides, about 5{,}200 to 8{,}000 decisions, where PPO trained on 12 to 100 million.
     Between rides the model read each one's log, failures included, and reasoned about it before the next.
 \end{enumerate}
