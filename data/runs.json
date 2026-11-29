@@ -21,6 +21,7 @@
    "steps_called": 35,
    "first_call": "observe",
    "think_before_first_call_s": 5.3,
+   "cost_usd_estimate": 1.18,
    "setup": "bolted",
    "scored": true
   },
@@ -45,6 +46,7 @@
    "steps_called": 0,
    "first_call": "observe",
    "think_before_first_call_s": 5.4,
+   "cost_usd_estimate": 0.5,
    "setup": "bolted",
    "scored": true
   },
@@ -69,6 +71,7 @@
    "steps_called": 11,
    "first_call": "observe",
    "think_before_first_call_s": 5.5,
+   "cost_usd_estimate": 0.81,
    "setup": "bolted",
    "scored": true
   },
@@ -93,6 +96,7 @@
    "steps_called": 287,
    "first_call": "observe",
    "think_before_first_call_s": 3.0,
+   "cost_usd_estimate": 38.54,
    "setup": "bolted",
    "scored": false
   },
@@ -117,6 +121,7 @@
    "steps_called": 285,
    "first_call": "observe",
    "think_before_first_call_s": 2.5,
+   "cost_usd_estimate": 19.09,
    "setup": "bolted",
    "scored": true
   },
@@ -141,6 +146,7 @@
    "steps_called": 288,
    "first_call": "observe",
    "think_before_first_call_s": 2.5,
+   "cost_usd_estimate": 21.65,
    "setup": "bolted",
    "scored": true
   },
@@ -165,6 +171,7 @@
    "steps_called": 287,
    "first_call": "observe",
    "think_before_first_call_s": 2.6,
+   "cost_usd_estimate": 20.59,
    "setup": "bolted",
    "scored": true
   },
@@ -189,6 +196,7 @@
    "steps_called": 168,
    "first_call": "observe",
    "think_before_first_call_s": 4.8,
+   "cost_usd_estimate": 2.38,
    "setup": "bolted",
    "scored": false
   },
@@ -213,6 +221,7 @@
    "steps_called": 0,
    "first_call": "observe",
    "think_before_first_call_s": 164.2,
+   "cost_usd_estimate": 0.56,
    "setup": "bolted",
    "scored": true
   },
@@ -237,6 +246,7 @@
    "steps_called": 0,
    "first_call": "observe",
    "think_before_first_call_s": 167.7,
+   "cost_usd_estimate": 0.55,
    "setup": "bolted",
    "scored": true
   },
@@ -261,6 +271,7 @@
    "steps_called": 0,
    "first_call": "observe",
    "think_before_first_call_s": 5.7,
+   "cost_usd_estimate": 0.14,
    "setup": "bolted",
    "scored": true
   },
@@ -285,6 +296,7 @@
    "steps_called": 325,
    "first_call": "observe",
    "think_before_first_call_s": 5.4,
+   "cost_usd_estimate": 23.8,
    "setup": "bolted",
    "scored": false
   },
@@ -309,6 +321,7 @@
    "steps_called": 199,
    "first_call": "observe",
    "think_before_first_call_s": 5.2,
+   "cost_usd_estimate": 14.5,
    "setup": "bolted",
    "scored": false
   },
@@ -333,6 +346,7 @@
    "steps_called": 32,
    "first_call": "observe",
    "think_before_first_call_s": 4.8,
+   "cost_usd_estimate": 1.09,
    "setup": "free",
    "scored": true
   },
@@ -357,6 +371,7 @@
    "steps_called": 4,
    "first_call": "observe",
    "think_before_first_call_s": 4.8,
+   "cost_usd_estimate": 0.43,
    "setup": "free",
    "scored": true
   },
@@ -381,6 +396,7 @@
    "steps_called": 47,
    "first_call": "observe",
    "think_before_first_call_s": 5.3,
+   "cost_usd_estimate": 1.74,
    "setup": "free",
    "scored": true
   },
@@ -405,6 +421,7 @@
    "steps_called": 284,
    "first_call": "observe",
    "think_before_first_call_s": 3.1,
+   "cost_usd_estimate": 53.05,
    "setup": "free",
    "scored": false
   },
@@ -429,6 +446,7 @@
    "steps_called": 296,
    "first_call": "observe",
    "think_before_first_call_s": 1.6,
+   "cost_usd_estimate": 26.09,
    "setup": "free",
    "scored": true
   },
@@ -460,6 +478,7 @@
     "max_lean_deg": 47.8,
     "wall_min": 36.1
    },
+   "cost_usd_estimate": 62.53,
    "setup": "free",
    "scored": true
   },
@@ -484,6 +503,7 @@
    "steps_called": 331,
    "first_call": "observe",
    "think_before_first_call_s": 1.6,
+   "cost_usd_estimate": 28.37,
    "setup": "free",
    "scored": true
   },
@@ -508,6 +528,7 @@
    "steps_called": 358,
    "first_call": "observe",
    "think_before_first_call_s": 4.6,
+   "cost_usd_estimate": 13.67,
    "setup": "free",
    "scored": false
   },
@@ -532,6 +553,7 @@
    "steps_called": 17,
    "first_call": "observe",
    "think_before_first_call_s": 5.1,
+   "cost_usd_estimate": 0.82,
    "setup": "free-pedal",
    "scored": true
   },
@@ -556,6 +578,7 @@
    "steps_called": 0,
    "first_call": "observe",
    "think_before_first_call_s": 5.2,
+   "cost_usd_estimate": 0.54,
    "setup": "free-pedal",
    "scored": true
   },
@@ -580,6 +603,7 @@
    "steps_called": 28,
    "first_call": "observe",
    "think_before_first_call_s": 5.1,
+   "cost_usd_estimate": 0.83,
    "setup": "free-pedal",
    "scored": true
   },
@@ -611,6 +635,7 @@
     "max_lean_deg": 8.7,
     "wall_min": 42.0
    },
+   "cost_usd_estimate": 93.33,
    "setup": "free-pedal",
    "scored": false
   },
@@ -642,6 +667,7 @@
     "max_lean_deg": 55.0,
     "wall_min": 20.4
    },
+   "cost_usd_estimate": 18.1,
    "setup": "free-pedal",
    "scored": true
   },
@@ -673,6 +699,7 @@
     "max_lean_deg": 30.1,
     "wall_min": 28.5
    },
+   "cost_usd_estimate": 20.93,
    "setup": "free-pedal",
    "scored": true
   },
@@ -704,6 +731,7 @@
     "max_lean_deg": 46.8,
     "wall_min": 40.2
    },
+   "cost_usd_estimate": 32.7,
    "setup": "free-pedal",
    "scored": true
   },
@@ -728,6 +756,7 @@
    "steps_called": 75,
    "first_call": "observe",
    "think_before_first_call_s": 4.2,
+   "cost_usd_estimate": 1.28,
    "setup": "free-pedal",
    "scored": false
   },
@@ -752,6 +781,7 @@
    "steps_called": 0,
    "first_call": "observe",
    "think_before_first_call_s": 127.4,
+   "cost_usd_estimate": 0.43,
    "setup": "free-pedal",
    "scored": true
   },
@@ -776,6 +806,7 @@
    "steps_called": 0,
    "first_call": "observe",
    "think_before_first_call_s": 5.7,
+   "cost_usd_estimate": 0.17,
    "setup": "free-pedal",
    "scored": true
   },
@@ -800,6 +831,7 @@
    "steps_called": 0,
    "first_call": "observe",
    "think_before_first_call_s": 282.9,
+   "cost_usd_estimate": 0.85,
    "setup": "free-pedal",
    "scored": true
   },
@@ -824,6 +856,7 @@
    "steps_called": 0,
    "first_call": "observe",
    "think_before_first_call_s": 92.6,
+   "cost_usd_estimate": 0.36,
    "setup": "free",
    "scored": true
   },
@@ -848,6 +881,7 @@
    "steps_called": 0,
    "first_call": "observe",
    "think_before_first_call_s": 168.8,
+   "cost_usd_estimate": 0.51,
    "setup": "free",
    "scored": true
   },
@@ -872,6 +906,7 @@
    "steps_called": 0,
    "first_call": "observe",
    "think_before_first_call_s": 257.8,
+   "cost_usd_estimate": 0.78,
    "setup": "free",
    "scored": true
   },
@@ -896,6 +931,7 @@
    "steps_called": 294,
    "first_call": "observe",
    "think_before_first_call_s": 5.3,
+   "cost_usd_estimate": 24.97,
    "setup": "free",
    "scored": false
   },
@@ -920,6 +956,7 @@
    "steps_called": 53,
    "first_call": "observe",
    "think_before_first_call_s": 5.6,
+   "cost_usd_estimate": 6.2,
    "setup": "free",
    "scored": false
   },

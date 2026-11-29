@@ -50,6 +50,10 @@ if mode == "arm1":
                     "think_before_first_call_s": round(calls[0]["think"], 1) if calls else None}
         if os.path.exists(d + "/restart/summary.json"):
             row["restart"] = ride(d + "/restart")
+        if os.path.exists(d + "/claude_exit.json"):  # Claude Code's estimate at API list prices; the restart shares the session
+            c = json.load(open(d + "/claude_exit.json")).get("claude") or {}
+            if c.get("total_cost_usd") is not None:
+                row["cost_usd_estimate"] = round(c["total_cost_usd"], 2)
         out.append(row)
 else:
     for d in sorted(glob.glob("runs/arm2/solid-*/")):

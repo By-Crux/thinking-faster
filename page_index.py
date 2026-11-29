@@ -548,6 +548,11 @@ def render(g):
         span = lambda xs, unit="", pre="": (lambda lo, hi: f"{pre}{lo}{unit}" if lo == hi else f"{pre}{lo}–{hi}{unit}")(int(min(xs) + 0.5), int(max(xs) + 0.5))
         cost_rows.append([name, span([x["wall_min"] for x in a], " min"), span([x["cost_usd_estimate"] for x in a], "", "$"),
                           span([x["wall_h"] for x in pp], " h"), span([x["cost_usd"] for x in pp], "", "$")])
+    A1S = [r for r in RUNS["arm1"] if r["scored"]]
+    a1_fz = [r["cost_usd_estimate"] for r in A1S if r["clock"] == "frozen"]
+    a1_fast = [r["cost_usd_estimate"] for r in A1S if r["clock"] != "frozen"]
+    assert len(a1_fz) == 9 and len(a1_fast) == 18 and max(a1_fast) < 2
+    a2c_cost = [x["cost_usd_estimate"] for x in A2C]
     RT = [r for r in RUNS["arm1"] if r["clock"] == "realtime"]
     rt_think = (min(r["think_before_first_call_s"] for r in RT), max(r["think_before_first_call_s"] for r in RT))
     rt_fall = (min(r["sim_time"] for r in RT), max(r["sim_time"] for r in RT))
@@ -785,6 +790,7 @@ def render(g):
   <h2>Cost</h2>
   <p>A Claude session took {cost_rng([x["wall_min"] for x in A2C], "{:.0f}")} minutes; at API list prices its tokens come to an estimated {cost_rng([x["cost_usd_estimate"] for x in A2C], "${:.0f}")}. A trained policy took {cost_rng([x["wall_h"] for x in COST["arm3"]["runs"]], "{:.0f}")} hours on a 64-vCPU cloud machine that ran two trainings at a time, at {cost_rng([x["cost_usd"] for x in COST["arm3"]["runs"]], "${:.0f}")} of list price. On the bolted e-bike a policy cost ${p_bolt:.0f} on average against ${c_bolt:.0f} for a session; on free pedaling a session cost ${c_ped:.0f} against ${p_ped:.0f} for a policy. The policies trained with the simulation on CPUs; a simulator that runs thousands of rides in parallel on one GPU would cut their hours and dollars, though not the decisions they need.</p>
   {table(["Setup", "Claude session · minutes", "Claude session · est. cost", "Trained policy · hours", "Trained policy · cost"], cost_rows, "Ranges over the three sessions or seeds of each setup. Claude's cost is Claude Code's estimate at API list prices; the policies' is the cloud machine's list price for the hours each run held.", num_cols=(1, 2, 3, 4))}
+  <p>Riding step by step is paid for on every ride. With time frozen, one of Opus's rides cost an estimated {cost_rng(a1_fz, "${:.0f}")}, while a whole session writing a controller cost {cost_rng(a2c_cost, "${:.0f}")}; the nine frozen rides came to ${sum(a1_fz):.0f}, against ${sum(a2c_cost):.0f} for the nine sessions, whose controllers then rode every test ride with no model. Under the deadline and in real time a ride cost under $2, because each one was over within minutes.</p>
 </section>
 
 <section class="sec" id="conclusions">
