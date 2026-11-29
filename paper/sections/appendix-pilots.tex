@@ -39,13 +39,16 @@ The pass marks are quoted from the plan, and the measured values are from the ru
 \paragraph{1. Machine and speed.}
 % Source: the benchmark output and test run are recorded only in the transcript of the session that ran them (24 Nov); the machine is deleted. The two training pilots below ran on this machine at the same time and give a working speed. Pilot 2 trained 12{,}001{,}280 decisions in 10{,}787.5 seconds, 1{,}113 decisions per second. Pilot 3 trained 5{,}005{,}312 in 5{,}894.1 seconds, 849 per second. Both numbers are for a machine shared by the two runs, so they understate a single run.
 The plan asked for a Google Cloud machine with at least 64 vCPUs for each training run, a speed measurement, and a new cost estimate.
-The machine was a GCP n2-standard-64 at \$3.11 an hour list price (from the handoff notes, not from a run folder).
-The benchmark (\path{bench/bench_g1.py 64 12}) ran on 24 November 2026 at 17:28 UTC, on the machine in us-central1-a under Ubuntu 24.04.
+The machine was a GCP n2-standard-64 at \$3.11 an hour list price, taken from the study's notes rather than a run folder.
+The benchmark (\path{bench/bench_g1.py 64 12}) ran on 24 November 2026 at 17:28 UTC, on the machine in us-central1-a.
 It simulated the G1 alone, without the bike, at its model's default physics step of 2\,ms: 15{,}886 steps a second on one process, and 606{,}411 a second in total across 64 processes.
 A ride steps at 1\,ms, 50 steps a decision, with the bike as well, so this is only an upper bound on simulation speed; training runs far slower.
 In the same session the test suite ran with 184 passing, 6 skipped and 2 failing.
 One failure was a rendering test that needs a display.
-The other was a five-start check of whether the free rider keeps its grip through the starting noise, whose third start differs by floating-point rounding on that processor; over 100 starts the rider kept its grip in 89 on both the Mac and the cloud machine.
+% 100-start rerun: transcript of the research session 5a46c640 (24 Nov, 17:29 UTC), lines 6450-6451; a one-off loop, noise seed 1.
+The other was a five-start check of whether the rider on the free e-bike keeps its grip through the starting noise.
+On the cloud machine it kept its grip in 3 of the 5 starts, against the 4 the test requires, because the third start differs by floating-point rounding on that processor.
+Over 100 starts, with a different noise seed from the test's, the rider kept its grip in 89 on both the laptop and the cloud machine, the first 20 starts identical one by one, and on free pedaling in 99 on both.
 
 \paragraph{2. 64 rides at once.}
 The training pilot was the bolted e-bike, seed 0, 64 rides at once with 128 decisions each per update, for 12 million decisions.
