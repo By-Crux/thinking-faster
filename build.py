@@ -5,7 +5,7 @@
 Reads site/data/scores.json (every scored controller's 28 test rides, exported from
 runs/arm2-eval/*/results.json) and site/data/record.json (Arm 1 rides, run identities,
 training state and everything that is not a per-ride score). Writes site/index.html (page_index.py),
-site/videos.html (videos_page.py), site/data/results.csv and site/data/results.json.
+site/videos.html (videos_page.py), site/appendix.html (appendix_page.py), site/data/results.csv and site/data/results.json.
 Numbers on the pages come from those files; nothing is typed into the HTML by hand.
 """
 
@@ -154,5 +154,6 @@ if __name__ == "__main__":
     import page_index
     (HERE / "index.html").write_text(page_index.render(globals()))
     import videos_page; (HERE / "videos.html").write_text(videos_page.render(globals()))
+    import appendix_page; (HERE / "appendix.html").write_text(appendix_page.render(globals()))
     downloads()
     print("built", HERE)

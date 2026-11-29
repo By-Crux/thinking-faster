@@ -184,6 +184,8 @@ def secs(t):
 def mins(m):
     if m is None:
         return "–"
+    if m < 0.5:
+        return "under 1 min"
     m = int(m + 0.5)  # whole minutes, halves up
     return f"{m} min" if m < 60 else f"{m // 60} h {m % 60:02d} min"
 
@@ -213,13 +215,14 @@ def arm1_table(runs, setup, name, table):
     mine = sorted([r for r in runs["arm1"] if r["setup"] == setup], key=arm1_order)
     body = []
     for r in mine:
-        body.append([rider_label(r), CLOCK[r["clock"]], res_pill(r["result"]), f'{r["gates"]} of 3', secs(r["sim_time"]), mins(r["wall_min"])])
+        cost = f'${r["cost_usd_estimate"]:.2f}' if r.get("cost_usd_estimate") is not None else ""
+        body.append([rider_label(r), CLOCK[r["clock"]], res_pill(r["result"]), f'{r["gates"]} of 3', secs(r["sim_time"]), mins(r["wall_min"]), cost])
         if r.get("restart"):
             x = r["restart"]
-            body.append(['<span class="subrow">restart after the fall</span>', "", res_pill(x["result"]), f'{x["gates"]} of 3', secs(x["sim_time"]), mins(x["wall_min"])])
+            body.append(['<span class="subrow">restart after the fall</span>', "", res_pill(x["result"]), f'{x["gates"]} of 3', secs(x["sim_time"]), mins(x["wall_min"]), ""])
     sc = [r for r in mine if r["scored"] and r["clock"] == "frozen"]
     head = f'<h4 class="tabhead">{name} <span>{sum(r["result"] == "finished" for r in sc)} of {len(sc)} scored frozen-time rides finished</span></h4>'
-    return head + table(["Rider", "Clock", "Result", "Gates", "Sim time", "Wall time"], body, "", num_cols=(3, 4, 5))
+    return head + table(["Rider", "Clock", "Result", "Gates", "Sim time", "Wall time", "Est. cost"], body, "", num_cols=(3, 4, 5, 6))
 
 
 def strip(atts):
@@ -229,6 +232,7 @@ def strip(atts):
 
 def arm2_table(runs, rows, table, setups):
     lines = {c["run"]: c for c in json.loads((HERE / "data/controller-lines.json").read_text())["controllers"]}
+    usd = {c["run"]: c["cost_usd_estimate"] for c in json.loads((HERE / "data/cost.json").read_text())["arm2"]}
     body = []
     for st, name in setups:
         sess = sorted([s for s in runs["arm2"] if s["setup"] == st], key=lambda s: (not s["id"][-1].isdigit(), s["id"]))
@@ -237,9 +241,26 @@ def arm2_table(runs, rows, table, setups):
             late = sum(x["late_steps"] or 0 for x in sc["rides"])
             writer = f'Opus 5.5 · session {s["id"].rsplit("-", 1)[1]}' if s["id"][-1].isdigit() else MODEL[s["model"]] + ' <span class="tagx">side check</span>'
             ended = "Submitted" if s["ended"] == "submitted" else "Used all 30 rides"
-            body.append([name if k == 0 else "", writer, ended, str(lines[s["id"]]["runtime_code_lines"]), strip(s["practice"]), mins(s["wall_min"]), f'{sc["in"]} of 14', f'{sc["out"]} of 14', secs(sc["plain_time"]), str(late)])
-    return table(["Setup", "Writer", "Ended", "Code lines", "Practice rides", "Session", "Inside", "Beyond", "Plain ride", "Late steps"], body,
-                 "Code lines: the code the controller runs during a ride, its controller.py and the modules it imports, not counting blank lines, comments and docstrings. Practice rides: one dot per ride in order, filled if it finished. The writer picks each practice ride's conditions, so these are not a score. Inside and beyond: the 28 test rides, run with no model present.", num_cols=(3, 5, 6, 7, 8, 9))
+            body.append([name if k == 0 else "", writer, ended, str(lines[s["id"]]["runtime_code_lines"]), strip(s["practice"]), mins(s["wall_min"]), f'${usd[s["id"]]:.0f}' if usd.get(s["id"]) is not None else "", f'{sc["in"]} of 14', f'{sc["out"]} of 14', secs(sc["plain_time"]), str(late)])
+    return table(["Setup", "Writer", "Ended", "Code lines", "Practice rides", "Session", "Est. cost", "Inside", "Beyond", "Plain ride", "Late steps"], body,
+                 "Code lines: the code the controller runs during a ride, its controller.py and the modules it imports, not counting blank lines, comments and docstrings. Practice rides: one dot per ride in order, filled if it finished. The writer picks each practice ride's conditions, so these are not a score. Est. cost: Claude Code's estimate at API list prices; GPT 6.2 Astra's tool reports tokens, not cost. Inside and beyond: the 28 test rides, run with no model present.", num_cols=(3, 5, 6, 7, 8, 9, 10))
+
+
+def kin_table(table, setups):
+    """Which controllers carry the G1's link offsets, from data/kinematics.json (paper/scripts/kinematics.py)."""
+    kin = json.loads((HERE / "data/kinematics.json").read_text())["controllers"]
+    who = {"opus": "Opus 5.5", "fable": "Fable 5.2", "astra": "GPT 6.2 Astra"}
+    body = []
+    for st, name in setups:
+        ks = sorted([k for k in kin if k["setup"] == st], key=lambda k: (k["model"] != "opus", k["run"]))
+        for i, k in enumerate(ks):
+            n = k["run"].rsplit("-", 1)[1]
+            writer = f'Opus 5.5 · session {n}' if n.isdigit() else who[k["model"]] + ' <span class="tagx">side check</span>'
+            use = ("at every step" if k["geometry_at_runtime"] else "offline, to fit arm angles") if k["uses_g1_geometry"] else "no"
+            body.append([name if i == 0 else "", f'<a href="{REPO}/tree/main/controllers/{k["run"]}">{writer}</a>',
+                         f'{k["leg_links_matched"]} of 12', f'{k["arm_links_matched"]} of 14', use])
+    return table(["Setup", "Controller", "Leg links", "Arm links", "Uses the G1's geometry"], body,
+                 "Link offsets of the published Unitree G1 model (MuJoCo Menagerie) found among each controller's numbers, every nonzero component to 1e-9. Ten or more links counts as carrying the geometry; by chance a controller matches two at most. No controller carries the robot's masses or inertias. Each name links to the controller's code.", num_cols=(2, 3))
 
 
 def arm3_table(cost, training, rows, table, setups):
@@ -720,12 +741,7 @@ def render(g):
     </div>
     <figcaption><b>Figure {next(F)}.</b> The only step-by-step free pedaling finish in the study. Both clips are re-simulated from the ride logs.</figcaption>
   </figure>
-  <details class="more"><summary>Every Arm 1 ride: {len(RUNS["arm1"])} rides and their restarts</summary>
-  {arm1_table(RUNS, "bolted", "Bolted e-bike", table)}
-  {arm1_table(RUNS, "free", "Free e-bike", table)}
-  {arm1_table(RUNS, "free-pedal", "Free pedaling", table)}
-  <p class="small muted">Sim time is how far into the 40 s limit the ride ended. Wall time is how long the model took. GPT 6.2 Astra ran through its own command-line tool, in a harness added after the freeze.</p>
-</details>
+  <p class="small muted">Every Arm 1 ride, with its restart and cost, is in the <a href="appendix.html#all-arm1">appendix</a>.</p>
 </section>
 
 <section class="sec" id="arm2">
@@ -743,9 +759,7 @@ def render(g):
   <p>On free pedaling, where the same model riding step by step finished none of three rides, every controller pedals the course. On the plain ride they turned the cranks {crank_claude} times forward and never backward.</p>
   <p>{WORDS[kin_opus].capitalize()} of the nine controllers, including all {WORDS[len(kin_ped)]} on free pedaling, compute where the robot's hands and feet are from its joint angles. Claude was given each joint's range and torque limit but no link lengths, and no session opened a model file. It wrote out the link offsets of the published Unitree G1 model from memory, and they match the model the simulator loads: the legs to the digit, the arms to within a centimetre. The pedaling controllers use them for inverse kinematics: the feet follow the crank circle a little ahead of the measured crank angle, and the hands follow the grips as the bar turns. None carries the robot's masses or inertias; gains and the bike's response came from practice rides. The prompt forbids simulators and rollouts of the bike's dynamics, not the robot's geometry. No side-check controller does this. <a href="{REPO}/tree/main/controllers">Every controller's code</a> is in the repository as it was submitted.</p>
   <p>The side checks wrote controllers the same way, one session per setup. <b>Claude Fable 5.2</b>'s finished {", ".join(str(r["in"]) for r in side2["fable"])} of 14 inside the practice range and {", ".join(str(r["out"]) for r in side2["fable"])} beyond it, on the three setups. <b>GPT 6.2 Astra</b>'s finished {", ".join(str(r["in"]) for r in side2["astra"])} and {", ".join(str(r["out"]) for r in side2["astra"])}. Across all fifteen sessions no controller lost more than {14 - worst_in} of the 14 rides inside the practice range. On the plain ride every free pedaling controller turns the cranks forward only, and across all 28 test rides none of their net forward shares fell below {side_min:.2f}.</p>
-  <details class="more"><summary>Every Arm 2 session: {len(RUNS["arm2"])} sessions and their practice rides</summary>
-  {arm2_table(RUNS, rows, table, SETS)}
-</details>
+  <p class="small muted">Every Arm 2 session, with its practice rides and cost, and which controllers carry the robot's geometry, are in the <a href="appendix.html#all-arm2">appendix</a>.</p>
 </section>
 
 <section class="sec" id="arm3">
@@ -781,9 +795,7 @@ def render(g):
   </figure>
   <p>The two kinds of controller lose different rides. On every setup the trained policies rode out more of the hardest shoves, and Claude's controllers kept more of the low-grip rides. On the e-bikes the policies that learned were also faster: about 7.6 s on the plain ride, against 12.0 to 14.7 s for Claude's controllers.</p>
   {table(["Setup", "300 N shoves · Claude", "300 N shoves · PPO", "Grip 0.5 and 0.6 · Claude", "Grip 0.5 and 0.6 · PPO"], profile_rows, "Rides finished across three sessions or three seeds: four 300 N shoves and two low-grip rides each, all beyond the practice range. On the free e-bike two of the three PPO seeds finished no test ride at all.")}
-  <details class="more"><summary>Every trained policy: training, cost and test rides</summary>
-  {arm3_table(COST, TRAIN, rows, table, SETS)}
-</details>
+  <p class="small muted">Every trained policy, with its training, cost and test rides, is in the <a href="appendix.html#all-arm3">appendix</a>.</p>
 </section>
 
 <section class="sec" id="cost">
@@ -796,11 +808,7 @@ def render(g):
 <section class="sec" id="conclusions">
   <h2>Conclusions and limitations</h2>
   <figure class="panel scroll">{scoreboard(g, RUNS)}<figcaption><b>Figure {next(F)}.</b> Every rider on every setup.</figcaption></figure>
-  <details class="more"><summary>Every test ride for every controller, by setup</summary>
-  <figure class="panel scroll">{ride_grid("bolted")}<figcaption><b>Figure {next(F)}.</b> Bolted e-bike: every test ride for every controller. Filled = finished.</figcaption></figure>
-  <figure class="panel scroll">{ride_grid("free")}<figcaption><b>Figure {next(F)}.</b> Free e-bike.</figcaption></figure>
-  <figure class="panel scroll">{ride_grid("free-pedal")}<figcaption><b>Figure {next(F)}.</b> Free pedaling. None of the three PPO policies pedals.</figcaption></figure>
-</details>
+  <p class="small muted">Every test ride of every controller, by setup, is in the <a href="appendix.html#all-grid">appendix</a>.</p>
   <h3 class="sub">Findings</h3>
   <ul class="plain findings">
     <li><b>The clock is the first obstacle.</b> The same model, prompt and bike went from {frozen} of 9 rides finished to {dead} of 9 when the clock ran. In real time it never got an action in. With time frozen, Fable 5.2 and GPT 6.2 Astra each finished both e-bikes too. On the e-bikes, then, these models know enough to ride, and only the clock stops them. All three fell on free pedaling, but Fable then finished it on its restart after working out why it had fallen, the only one to do so in the study.</li>
@@ -818,7 +826,7 @@ def render(g):
     <li>A robot whose geometry the model cannot recall, or the G1 with its links changed, to show how much of the controllers' efficiency comes from knowing the robot in advance.</li>
   </ul>
   <p class="small muted">Five predictions were fixed, and the code frozen, before any scored run. How each one turned out, and every change made after the freeze, are in the <a href="{REPO}/blob/main/paper/thinking-faster.pdf">paper</a>.</p>
-  <p><a href="videos.html">Every ride, on video</a> · <a href="data/results.csv">results.csv</a> · <a href="data/results.json">results.json</a></p>
+  <p><a href="appendix.html">Appendix</a> · <a href="videos.html">Every ride, on video</a> · <a href="data/results.csv">results.csv</a> · <a href="data/results.json">results.json</a></p>
 </section>
 
 <section class="sec">

@@ -147,7 +147,7 @@
    "Scored model for Arms 1 and 2, highest reasoning effort"
   ],
   [
-   "claude-fable-5-2 \u00b7 gpt-6.2-astra",
+   "claude-fable-5-2 · gpt-6.2-astra",
    "Side-check models, single runs"
   ],
   [
@@ -290,5 +290,78 @@
    }
   ],
   "waist_targets_after_replay": "constant: waist roll 0.00, pitch 0.25, yaw 0.00 rad from step 122 to the finish (paper/scripts/fable_waist.py); on the first ride waist roll ranged -0.30 to +0.05"
+ },
+ "appendix": {
+  "_source": "paper/sections/appendix-pilots.tex and appendix-first-study.tex, whose comments name each number's source",
+  "pilots": {
+   "intro": "Before the freeze we ran five pilots, each against a pass mark written into the build plan before it ran, where the plan gave one.",
+   "items": [
+    "A rented 64-vCPU cloud machine, to measure training speed and redo the cost estimate: two training pilots running on it at once trained 1,113 and 849 decisions a second.",
+    "PPO with 64 rides at once on the bolted e-bike, for 12 million decisions: 4,992 of its last 5,000 training rides finished, against a mark of 90%.",
+    "The pedaling hint on free pedaling, stopped at 5 million decisions: none of its last 2,000 training rides lasted 15 seconds, against a mark of half still riding at 15 seconds, so it failed. It changed nothing, because the hinted seed was already the ladder's single fallback.",
+    "The restart after a fall in Arm 1: in two forced runs, the model's second ride referred to how the first had fallen, as the mark required.",
+    "GPT 6.2 Astra through the Codex CLI: on the Mac mini the CLI refused the model for a ChatGPT account, so Astra's Arm 1 rides ran on a laptop, as the logged-in user."
+   ],
+   "outro": "The restart pilot ran on the final frozen code as the tag was made, and pilots 2 and 3 on 24 November, after it, on the frozen training code. No file under src/, prompts/ or scripts/ differs between the tag and the end of the branch, so no pilot led to a code change. The training pilots' runs are in the released logs."
+  },
+  "first_study": {
+   "what": [
+    "The first study ran from 24 October to 5 November 2026. It had the same three arms on four setups, the three here and bolted pedaling, with one to four rides per Arm 1 cell and one Arm 2 session and one PPO policy per setup. Its free pedaling policy was handed a pedal stroke to play ahead of the crank, which the confirmatory policies are not.",
+    "Its simulator had no contact between the robot and the bike's frame, fork, motor, cranks or wheels, or between the robot's own parts, so a limb could pass through them; on the free setups, contact boxes for the saddle and the pedals held the robot up."
+   ],
+   "check": [
+    "On the night of 22 to 23 November 2026 we replayed 74 of its rides, all 39 Arm 1 rides and five test rides for each of its seven final Arm 2 and Arm 3 controllers, and measured how far the robot's collision shapes went into the bike. The rule, set while the check was running and before its Arm 2 and Arm 3 results were in, was that more than 2 cm in a finished Arm 2 or Arm 3 ride meant the bike had to be made solid.",
+    "In finished rides, Claude's controllers went at most 0.1 cm into the bike, and Arm 1 up to 3.4 cm on the free e-bike, a wrist into the fork in 3 of its 10 finished rides. The trained policies went 8.1 cm on the bolted e-bike (a knee into the motor), 3.0 cm on the free e-bike (a hip into the frame) and 3.5 cm on free pedaling (a wrist into the fork; 3.6 cm in the later replay in the table below), the same at the same moment across test rides, so it was part of how they rode. The collision shapes are slightly larger than the drawn robot, which accounts for about a centimetre of any of these figures but not for eight.",
+    "Ridden again on a solid bike, the Arm 2 controllers rode identically and two of the policies still finished, but the free pedaling policy fell at 0.80 seconds. The bike was made solid. A similar check of the robot against itself found 6.5 and 4.1 cm of one limb passing through another in the trained policies' finished rides, against 0 to 1.8 cm for Arms 1 and 2, and the robot was made solid against itself too. The check's raw output was not kept; rerunning scripts/overlap_check.py on the first study's ride folders, which are kept, reproduces it."
+   ],
+   "table": {
+    "headers": [
+     "Controller",
+     "Deepest overlap",
+     "Plain ride, pass-through",
+     "Plain ride, solid"
+    ],
+    "rows": [
+     [
+      "Arm 3, bolted e-bike, 12M",
+      "8.1 cm, knee in motor",
+      "Finished, 7.65 s",
+      "Finished, 7.65 s"
+     ],
+     [
+      "Arm 3, free e-bike, 50M",
+      "3.0 cm, hip in frame",
+      "Finished, 7.70 s",
+      "Finished, 7.85 s"
+     ],
+     [
+      "Arm 3, free pedaling, 100M",
+      "3.6 cm, wrist in fork",
+      "Finished, 12.70 s",
+      "Fell at 0.80 s"
+     ],
+     [
+      "Arm 2, bolted e-bike",
+      "0.0 cm",
+      "Finished, 14.55 s",
+      "Finished, 14.55 s"
+     ],
+     [
+      "Arm 2, free e-bike",
+      "0.1 cm",
+      "Finished, 12.60 s",
+      "Finished, 12.60 s"
+     ],
+     [
+      "Arm 2, free pedaling",
+      "0.0 cm",
+      "Finished, 14.70 s",
+      "Finished, 14.70 s"
+     ]
+    ],
+    "caption": "The first study's final controllers, ridden again on the plain test ride on the pass-through bike and on a solid bike. The overlap is the deepest new overlap in the pass-through ride."
+   },
+   "rerun": "Arm 1 was rerun on the solid bike. Arms 2 and 3 were not rerun as such: all their confirmatory sessions and training runs started after the bike was solid and the code was frozen. The rerun also changed Arm 3's pedaling, so that the policy moves its own legs, and added Arm 1's restart after a fall, the shove notice and the side checks. None of the first study's results are used here."
+  }
  }
 }
