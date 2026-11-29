@@ -56,11 +56,9 @@ Free pedaling is the exception.
 With unlimited time per step, Opus fell or came off the bike within 4.5 seconds in all three rides and passed at most one gate.
 Each restart lasted longer than its first ride, 6.35 to 7.8 seconds, and passed one gate, and none finished.
 Removing the clock was not enough here.
-One side check went further, and it is the next section.
 
-\subsection{One model pedals the course, step by step}
+\paragraph{One model pedals the course, step by step.}
 \label{sec:res-fable}
-
 One side check went further.
 Claude Fable 5.2, with time frozen, is the only model that finished free pedaling while deciding every step.
 On its first ride it was already pedaling, 4.4 crank turns forward and 0.2 back, and it passed two gates before falling at 9.6 seconds.
@@ -70,11 +68,6 @@ In the summary of its reasoning that the transcript records:
 I'm reasoning about what actually caused the fall: the waist roll target moved from -0.12 to -0.16 in a single step, which pushed the torso left against the left arm.
 That loaded the grip past its limit, and the sudden torso jolt then twisted the left foot.
 So I'm going to keep the waist fixed and avoid any conflict between torso and arm targets.
-\end{quote}
-and then, starting the restart:
-\begin{quote}\small
-I fell at 9.6 s on the first try after leaning the torso with the waist, and the simulator has given one restart.
-I'm re-riding now, repeating the gate 1 and 2 commands and finishing without touching the waist.
 \end{quote}
 \begin{figure*}[t]
 \centering
@@ -204,7 +197,7 @@ Scored as they are, the three policies finished 41 of 42 inside and 21 of 42 bey
 
 Prediction 5 holds under the tightened test: no trained policy learned to pedal, even with the hint, and all three of Claude's controllers did.
 Under the test as frozen, which was only finishing the plain ride, it would have failed, because every policy finishes that ride.
-We tightened the test on 25 November, after watching a checkpoint of the first seed ratchet, while both plain seeds were still training (Section~\ref{sec:predictions}).
+The test was tightened after the freeze, as Section~\ref{sec:predictions} reports.
 
 \subsection{Side by side}
 \label{sec:res-compare}
@@ -217,18 +210,9 @@ We tightened the test on 25 November, after watching a checkpoint of the first s
 \label{fig:scores}
 \end{figure*}
 
-\begin{figure*}[tp]
-\centering
-\includegraphics[width=\linewidth]{figures/ride-grid.pdf}
-\caption{Every test ride for every scored controller, by setup.
-  Filled cells finished.
-  Rides left of the divider are inside the practice range.}
-\label{fig:ridegrid}
-\end{figure*}
-
 Inside the practice range, Claude's controllers finished 122 of 126 test rides across the three setups and the trained policies 95 (Figure~\ref{fig:scores}).
 Most of that gap is the two free e-bike seeds that never learned.
-Beyond the range the totals are close, 67 against 55, and hide a sharper difference: the two kinds of controller lose different rides (Table~\ref{tab:profile}, Figure~\ref{fig:ridegrid}).
+Beyond the range the totals are close, 67 against 55, and hide a sharper difference: the two kinds of controller lose different rides (Table~\ref{tab:profile}; every ride is in Figure~\ref{fig:ridegrid}, Appendix~\ref{app:all}).
 
 \begin{table*}[t]
 \centering
@@ -282,13 +266,14 @@ Wall time is not comparable either: a session is bound by the model's thinking, 
 These are single runs and are not pooled with the scored ones.
 
 \paragraph{Other models, step by step.}
-Claude Fable 5.2 with time frozen finished both e-bikes, in 14.35 and 14.2 seconds, and finished free pedaling on its restart (Section~\ref{sec:res-fable}, Figure~\ref{fig:strip-fable}). GPT 6.2 Astra with time frozen, without the restart, finished the bolted e-bike in 10.7 seconds and the free e-bike in 10.55 seconds, and fell at 1.5 seconds on free pedaling.
+Claude Fable 5.2 with time frozen finished both e-bikes, in 14.35 and 14.2 seconds; its free pedaling ride is in Section~\ref{sec:res-grounding}. GPT 6.2 Astra with time frozen, without the restart, finished the bolted e-bike in 10.7 seconds and the free e-bike in 10.55 seconds, and fell at 1.5 seconds on free pedaling.
 At low effort in its fast mode, under the deadline, it finished none of three.
 
 \paragraph{Thinking less under the deadline.}
 Opus at low effort, under the three-second deadline, passed all three gates on the free e-bike and fell at 19.1 seconds, short of the finish.
 At its highest effort no deadline ride passed a second gate.
 On the other two setups the low-effort rides hit a post, at 8.9 and 4.15 seconds.
+It is a single ride, a lead rather than a finding: under a deadline, a model that thinks less per step may ride better.
 
 \paragraph{Other models, writing a controller.}
 Fable's three sessions took 73 to 90 minutes.

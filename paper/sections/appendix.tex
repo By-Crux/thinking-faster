@@ -7,7 +7,7 @@
 \section{Every ride, session and policy}
 \label{app:all}
 
-Tables~\ref{tab:all-arm1} to~\ref{tab:all-arm3} list every scored run and every side check of the study, generated from the run folders.
+Tables~\ref{tab:all-arm1} to~\ref{tab:all-arm3} list every scored run and every side check of the study, and Figure~\ref{fig:ridegrid} every test ride of every scored controller, all generated from the run folders.
 A dagger marks a side check.
 
 \begin{table}[p]
@@ -45,3 +45,12 @@ A dagger marks a side check.
   The resumed seed's ride count includes the rides between its last save and the interruption, which were run twice.}
 \label{tab:all-arm3}
 \end{table}
+
+\begin{figure}[p]
+\centering
+\includegraphics[width=\linewidth]{figures/ride-grid.pdf}
+\caption{Every test ride for every scored controller, by setup.
+  Filled cells finished.
+  Rides left of the divider are inside the practice range.}
+\label{fig:ridegrid}
+\end{figure}

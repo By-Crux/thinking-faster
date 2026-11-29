@@ -1,8 +1,7 @@
 \section{Reproducibility}
 \label{sec:repro}
 
-The code and prompts are frozen at the git tag \texttt{confirm-freeze-2} (commit \texttt{93c8a857}, 23 November 2026).
-Each ride records the ride-code fingerprint \texttt{420728fb41a5} and each training run the training-code fingerprint \texttt{d8ff1c9b93c2}.
+The code and prompts are at the frozen tag of Section~\ref{sec:predictions}, and every ride and training run records the fingerprint given there.
 Training used MuJoCo 3.16.0, Stable-Baselines3 2.9.2, PyTorch 2.15.0, NumPy 2.5.4 and Gymnasium 1.4.0, as recorded in each run's configuration, and the G1 model from MuJoCo Menagerie at commit \texttt{cda5236}.
 
 Every figure and the tables of every ride, session and policy, the failure profile, the costs and the test rides are generated from data files exported from the run folders; the other tables and the numbers in the text were checked against the same files.
