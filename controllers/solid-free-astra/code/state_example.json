@@ -1,0 +1,187 @@
+{
+ "time": 0.0,
+ "speed": 3.0,
+ "lean": 0.0,
+ "lean_rate": 0.0,
+ "steer": -0.0,
+ "steer_rate": -0.0,
+ "waypoint_bearing": -0.24497866312686423,
+ "waypoint_distance": 10.307764064044152,
+ "gates_passed": 0,
+ "gates_total": 3,
+ "touching": [],
+ "seated": true,
+ "feet_on_pedals": {
+  "left": true,
+  "right": true
+ },
+ "grips": {
+  "left": true,
+  "right": true
+ },
+ "torso_tilt_right": -2.1313393804762466e-17,
+ "torso_tilt_forward": 0.25,
+ "torso_spin": [
+  0.0,
+  0.0,
+  0.0
+ ],
+ "joints": {
+  "left_hip_pitch_joint": [
+   -0.7398401022593868,
+   0.0
+  ],
+  "left_hip_roll_joint": [
+   -0.007258122513407079,
+   0.0
+  ],
+  "left_hip_yaw_joint": [
+   -0.021054528217903778,
+   0.0
+  ],
+  "left_knee_joint": [
+   1.6218741157166658,
+   0.0
+  ],
+  "left_ankle_pitch_joint": [
+   0.10602243982413594,
+   0.0
+  ],
+  "left_ankle_roll_joint": [
+   -0.02227028774763088,
+   0.0
+  ],
+  "right_hip_pitch_joint": [
+   -0.9845426593062134,
+   0.0
+  ],
+  "right_hip_roll_joint": [
+   -0.0007270393274999605,
+   0.0
+  ],
+  "right_hip_yaw_joint": [
+   0.015910740828634733,
+   0.0
+  ],
+  "right_knee_joint": [
+   1.24096254417112,
+   0.0
+  ],
+  "right_ankle_pitch_joint": [
+   0.10926875458758735,
+   0.0
+  ],
+  "right_ankle_roll_joint": [
+   0.015927341752307634,
+   0.0
+  ],
+  "waist_yaw_joint": [
+   9.420280869982707e-18,
+   0.0
+  ],
+  "waist_roll_joint": [
+   -1.890800118897931e-17,
+   0.0
+  ],
+  "waist_pitch_joint": [
+   0.24999999999999997,
+   0.0
+  ],
+  "left_shoulder_pitch_joint": [
+   0.09235230151106363,
+   0.0
+  ],
+  "left_shoulder_roll_joint": [
+   0.34558949170197567,
+   0.0
+  ],
+  "left_shoulder_yaw_joint": [
+   0.08805712993171519,
+   0.0
+  ],
+  "left_elbow_joint": [
+   -0.20568432276665932,
+   0.0
+  ],
+  "left_wrist_roll_joint": [
+   1.210228365282956,
+   0.0
+  ],
+  "left_wrist_pitch_joint": [
+   -0.03665795524529854,
+   0.0
+  ],
+  "left_wrist_yaw_joint": [
+   0.16821103209412927,
+   0.0
+  ],
+  "right_shoulder_pitch_joint": [
+   0.09235305532953138,
+   0.0
+  ],
+  "right_shoulder_roll_joint": [
+   -0.3456367358013273,
+   0.0
+  ],
+  "right_shoulder_yaw_joint": [
+   -0.08807105671044582,
+   0.0
+  ],
+  "right_elbow_joint": [
+   -0.20566406391978284,
+   0.0
+  ],
+  "right_wrist_roll_joint": [
+   -1.2101799245202698,
+   0.0
+  ],
+  "right_wrist_pitch_joint": [
+   -0.03666760645932498,
+   0.0
+  ],
+  "right_wrist_yaw_joint": [
+   -0.16821580294492075,
+   0.0
+  ]
+ },
+ "targets": {
+  "left_hip_pitch_joint": -0.7398401022593868,
+  "left_hip_roll_joint": -0.007258122513407079,
+  "left_hip_yaw_joint": -0.021054528217903778,
+  "left_knee_joint": 1.6218741157166658,
+  "left_ankle_pitch_joint": 0.10602243982413594,
+  "left_ankle_roll_joint": -0.02227028774763088,
+  "right_hip_pitch_joint": -0.9845426593062134,
+  "right_hip_roll_joint": -0.0007270393274999605,
+  "right_hip_yaw_joint": 0.015910740828634733,
+  "right_knee_joint": 1.24096254417112,
+  "right_ankle_pitch_joint": 0.10926875458758735,
+  "right_ankle_roll_joint": 0.015927341752307634,
+  "waist_yaw_joint": 9.420280869982707e-18,
+  "waist_roll_joint": -1.890800118897931e-17,
+  "waist_pitch_joint": 0.24999999999999997,
+  "left_shoulder_pitch_joint": 0.09235230151106363,
+  "left_shoulder_roll_joint": 0.34558949170197567,
+  "left_shoulder_yaw_joint": 0.08805712993171519,
+  "left_elbow_joint": -0.20568432276665932,
+  "left_wrist_roll_joint": 1.210228365282956,
+  "left_wrist_pitch_joint": -0.03665795524529854,
+  "left_wrist_yaw_joint": 0.16821103209412927,
+  "right_shoulder_pitch_joint": 0.09235305532953138,
+  "right_shoulder_roll_joint": -0.3456367358013273,
+  "right_shoulder_yaw_joint": -0.08807105671044582,
+  "right_elbow_joint": -0.20566406391978284,
+  "right_wrist_roll_joint": -1.2101799245202698,
+  "right_wrist_pitch_joint": -0.03666760645932498,
+  "right_wrist_yaw_joint": -0.16821580294492075
+ },
+ "throttle": 3.0,
+ "outcome": {
+  "done": false,
+  "fallen": false,
+  "reached": false,
+  "timed_out": false,
+  "hit_post": false,
+  "off_bike": false
+ }
+}

@@ -15,15 +15,23 @@ RAX reports the same shift as more of an agent's decisions move into code \citep
 Because our first two arms hold the model fixed, the gain from the move is measured directly: on free pedaling, none of three rides step by step, against 41 of 42 test rides inside the practice range for the controllers.
 
 \paragraph{Code as policy against PPO.}
-The policies' losses look like search problems: on the free e-bike two of three seeds settled in a stable but useless behaviour, circling the second gate, and on free pedaling none found a pedal stroke, even with a reward pointing at one.
-Their reward was tuned in the exploratory study; the model's sessions needed no such tuning.
+The policies' losses look like problems of reward and search: on the free e-bike two of three seeds settled in a stable but useless behaviour, circling the second gate, and on free pedaling every policy found ratcheting, which our reward never penalises.
+The model started with more: it knew the robot's geometry and turned the pedal stroke into inverse kinematics, which PPO had to find by search.
+The policies' reward was tuned in the exploratory study; the model's sessions needed no such tuning.
 Beyond the practice range the two lose different rides, a split that may come from the policies' higher speed (Section~\ref{sec:res-compare}).
-A combination, such as a model-written controller with a learned correction, is an obvious next question that this study does not answer.
 
 \paragraph{The grounding view.}
 \citet{weng2026steerable} argues that faster inference does not supply dynamics grounding.
 Free pedaling agrees: unlimited time per step was not enough there.
 But under an analogous restriction, with unlimited reasoning and code but practice limited to the task's own rides and no other simulator, a few dozen practice rides were enough for the model to write controllers that match a trained policy inside their range.
+The pedaling controllers split along the essay's line: where the robot's limbs are came from memory, as the link offsets of the published G1, and how the bike moves came from practice.
 The essay names Astra, the model line of our side-check model GPT 6.2 Astra, as lacking dynamics grounding.
 In single runs, Astra with time frozen rode both e-bikes, and its controllers finished 41 of 42 test rides inside the practice range.
 That does not settle the question for the essay's tasks, which are different from ours, but on this one the grounding a model lacks was supplied by a few dozen rides of its own.
+
+\paragraph{Follow-ups.}
+Several next steps follow from these results; we have not run them.
+A reward against ratcheting, such as one for net forward crank rotation, or a curriculum, would test whether PPO's misses here belong to our recipe.
+A model could write that reward after watching a policy ratchet, as Eureka has a model write rewards \citep{ma2024eureka}, or write a controller that a learned policy then corrects.
+A simulator that runs thousands of rides in parallel on a GPU \citep{zakka2025playground} would make many seeds and a sweep over rewards cheap.
+And a robot whose geometry the model cannot recall, or the G1 with its links changed, would show how much of the controllers' efficiency comes from knowing the robot in advance.

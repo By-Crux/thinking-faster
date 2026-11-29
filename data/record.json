@@ -123,6 +123,8 @@
  ],
  "limitations": [
   "Simulation only, with one robot, one bicycle and one course.",
+  "The G1 is a widely published robot, and Claude recalled its geometry; on a robot it does not know, its controllers would have had to measure it.",
+  "PPO is a standard baseline: one network, one reward, one set of hyperparameters and no curriculum, randomised only over the test's own disturbances, and trained with the simulation on CPUs.",
   "Each scored cell has three runs; side checks are single runs.",
   "At most one trained policy uses the pedaling hint, so that result has no seed-to-seed spread.",
   "The pedaling test was tightened after watching a checkpoint; the result under the frozen test is reported alongside."

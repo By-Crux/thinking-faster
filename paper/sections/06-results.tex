@@ -117,6 +117,15 @@ Inside the practice range the controllers finished 42, 39 and 41 of 42 rides on 
 Every controller finished the plain ride, and no control step ran late in any of the test rides.
 On free pedaling, where the same model riding step by step finished none of three rides, all three of its controllers pedal the course: on the plain ride they turned the cranks 9.8, 10.3 and 9.0 times forward and never backward, and across all 28 test rides their net forward share never fell below 0.68.
 
+Five of the nine controllers, including all three on free pedaling, compute where the robot's hands and feet are from its joint angles.
+The model was given each joint's range and torque limit but no link lengths, and no session opened a model file.
+It wrote out the link offsets of the published Unitree G1 model from memory, and they match the model the simulator loads: in the pedaling controllers every leg offset to the digit, and the arm offsets to within a centimetre.
+The pedaling controllers use them for inverse kinematics: the feet follow the crank circle a little ahead of the measured crank angle, and the hands follow the grips as the bar turns.
+The other two used them offline, to fit arm angles to each bar angle.
+None carries the robot's masses or inertias; gains and the bike's response came from practice rides.
+The prompt forbids simulators and rollouts of the bike's dynamics, not the robot's geometry.
+No side-check controller does this.
+
 Beyond the practice range the controllers break, and the free setups break hardest: 32, 13 and 22 of 42.
 The hardest shoves do the most damage: the controllers lost 29 of the 36 rides with a 300\N{} shove, and on the free e-bike 8 of the 12 with a 200\N{} shove.
 Sessions differ: on free pedaling the three scored 4, 8 and 10 of 14.
@@ -184,6 +193,7 @@ Neither plain seed learned to pedal.
 Both final policies finish the plain ride, in 11.9 and 23.5 seconds, but neither turns the cranks in full circles.
 On the plain ride the first seed made 4.0 crank turns forward and 4.1 backward, and the second 1.8 forward and 1.6 backward (Figure~\ref{fig:cranks}).
 Both move the bike by rocking the cranks back and forth: the freewheel passes each quick forward push to the wheel and lets each backward swing slip, like a ratchet.
+Our reward allows it: it pays for progress toward the next gate and never asks for full circles.
 Across all 28 test rides their net forward share stays between $-0.33$ and $0.34$, against the one half the ladder requires.
 In the last 5{,}000 training rides, 75.5\% and 52.5\% reached the finish.
 The second seed was interrupted and resumed late in training (Section~\ref{sec:predictions}).
@@ -191,6 +201,7 @@ The second seed was interrupted and resumed late in training (Section~\ref{sec:p
 Scored as they are, the two policies finished 14 and 13 of 14 rides inside the practice range and 8 and 2 of 14 beyond it.
 Because both failed the ladder's test, the third policy is seed 1 trained with the pedaling hint.
 It did not learn to pedal either.
+The hint is small: at most 0.1 per step, against about 0.15 for rolling at 3\,m/s.
 It reached the finish in 83.2\% of its last 5{,}000 training rides and rides better than either plain seed: 14 of 14 inside the practice range and 11 of 14 beyond, and the plain ride in 9.65 seconds.
 But on the plain ride it turned the cranks 2.6 times forward and 2.6 times backward, ratcheting like the plain seeds.
 Scored as they are, the three policies finished 41 of 42 inside and 21 of 42 beyond, against 41 and 22 for Claude's controllers, all three of which pedal.
@@ -198,6 +209,7 @@ Scored as they are, the three policies finished 41 of 42 inside and 21 of 42 bey
 Prediction 5 holds under the tightened test: no trained policy learned to pedal, even with the hint, and all three of Claude's controllers did.
 Under the test as frozen, which was only finishing the plain ride, it would have failed, because every policy finishes that ride.
 The test was tightened after the freeze, as Section~\ref{sec:predictions} reports.
+What the prediction shows is narrower than its wording: the policies found a solution our reward paid for, and the model's controllers pedal because they solve for the stroke directly, from the robot's geometry (Section~\ref{sec:res-arm2}).
 
 \subsection{Side by side}
 \label{sec:res-compare}

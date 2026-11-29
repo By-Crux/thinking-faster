@@ -1,0 +1,210 @@
+{
+ "source": "site/controllers/<run>/code against MuJoCo Menagerie unitree_g1/g1.xml, by paper/scripts/kinematics.py",
+ "controllers": [
+  {
+   "run": "solid-bolted-1",
+   "model": "opus",
+   "setup": "bolted",
+   "leg_links_matched": 0,
+   "arm_links_matched": 13,
+   "links": 26,
+   "uses_g1_geometry": true,
+   "geometry_files": [
+    "g1kin.py"
+   ],
+   "geometry_at_runtime": false,
+   "inside": 14,
+   "beyond": 11
+  },
+  {
+   "run": "solid-bolted-2",
+   "model": "opus",
+   "setup": "bolted",
+   "leg_links_matched": 0,
+   "arm_links_matched": 0,
+   "links": 26,
+   "uses_g1_geometry": false,
+   "geometry_files": [],
+   "geometry_at_runtime": false,
+   "inside": 14,
+   "beyond": 10
+  },
+  {
+   "run": "solid-bolted-3",
+   "model": "opus",
+   "setup": "bolted",
+   "leg_links_matched": 0,
+   "arm_links_matched": 0,
+   "links": 26,
+   "uses_g1_geometry": false,
+   "geometry_files": [],
+   "geometry_at_runtime": false,
+   "inside": 14,
+   "beyond": 11
+  },
+  {
+   "run": "solid-free-1",
+   "model": "opus",
+   "setup": "free",
+   "leg_links_matched": 0,
+   "arm_links_matched": 0,
+   "links": 26,
+   "uses_g1_geometry": false,
+   "geometry_files": [],
+   "geometry_at_runtime": false,
+   "inside": 12,
+   "beyond": 5
+  },
+  {
+   "run": "solid-free-2",
+   "model": "opus",
+   "setup": "free",
+   "leg_links_matched": 0,
+   "arm_links_matched": 0,
+   "links": 26,
+   "uses_g1_geometry": false,
+   "geometry_files": [],
+   "geometry_at_runtime": false,
+   "inside": 14,
+   "beyond": 4
+  },
+  {
+   "run": "solid-free-3",
+   "model": "opus",
+   "setup": "free",
+   "leg_links_matched": 0,
+   "arm_links_matched": 13,
+   "links": 26,
+   "uses_g1_geometry": true,
+   "geometry_files": [
+    "fit_arm_ik.py"
+   ],
+   "geometry_at_runtime": false,
+   "inside": 13,
+   "beyond": 4
+  },
+  {
+   "run": "solid-free-pedal-1",
+   "model": "opus",
+   "setup": "free-pedal",
+   "leg_links_matched": 12,
+   "arm_links_matched": 14,
+   "links": 26,
+   "uses_g1_geometry": true,
+   "geometry_files": [
+    "g1kin.py"
+   ],
+   "geometry_at_runtime": true,
+   "inside": 13,
+   "beyond": 4
+  },
+  {
+   "run": "solid-free-pedal-2",
+   "model": "opus",
+   "setup": "free-pedal",
+   "leg_links_matched": 12,
+   "arm_links_matched": 14,
+   "links": 26,
+   "uses_g1_geometry": true,
+   "geometry_files": [
+    "kin.py"
+   ],
+   "geometry_at_runtime": true,
+   "inside": 14,
+   "beyond": 8
+  },
+  {
+   "run": "solid-free-pedal-3",
+   "model": "opus",
+   "setup": "free-pedal",
+   "leg_links_matched": 12,
+   "arm_links_matched": 12,
+   "links": 26,
+   "uses_g1_geometry": true,
+   "geometry_files": [
+    "g1kin.py"
+   ],
+   "geometry_at_runtime": true,
+   "inside": 14,
+   "beyond": 10
+  },
+  {
+   "run": "solid-bolted-fable",
+   "model": "fable",
+   "setup": "bolted",
+   "leg_links_matched": 0,
+   "arm_links_matched": 0,
+   "links": 26,
+   "uses_g1_geometry": false,
+   "geometry_files": [],
+   "geometry_at_runtime": false,
+   "inside": 14,
+   "beyond": 12
+  },
+  {
+   "run": "solid-free-fable",
+   "model": "fable",
+   "setup": "free",
+   "leg_links_matched": 0,
+   "arm_links_matched": 0,
+   "links": 26,
+   "uses_g1_geometry": false,
+   "geometry_files": [],
+   "geometry_at_runtime": false,
+   "inside": 14,
+   "beyond": 8
+  },
+  {
+   "run": "solid-free-pedal-fable",
+   "model": "fable",
+   "setup": "free-pedal",
+   "leg_links_matched": 0,
+   "arm_links_matched": 0,
+   "links": 26,
+   "uses_g1_geometry": false,
+   "geometry_files": [],
+   "geometry_at_runtime": false,
+   "inside": 13,
+   "beyond": 10
+  },
+  {
+   "run": "solid-bolted-astra",
+   "model": "astra",
+   "setup": "bolted",
+   "leg_links_matched": 0,
+   "arm_links_matched": 0,
+   "links": 26,
+   "uses_g1_geometry": false,
+   "geometry_files": [],
+   "geometry_at_runtime": false,
+   "inside": 14,
+   "beyond": 12
+  },
+  {
+   "run": "solid-free-astra",
+   "model": "astra",
+   "setup": "free",
+   "leg_links_matched": 0,
+   "arm_links_matched": 0,
+   "links": 26,
+   "uses_g1_geometry": false,
+   "geometry_files": [],
+   "geometry_at_runtime": false,
+   "inside": 14,
+   "beyond": 6
+  },
+  {
+   "run": "solid-free-pedal-astra",
+   "model": "astra",
+   "setup": "free-pedal",
+   "leg_links_matched": 0,
+   "arm_links_matched": 2,
+   "links": 26,
+   "uses_g1_geometry": false,
+   "geometry_files": [],
+   "geometry_at_runtime": false,
+   "inside": 13,
+   "beyond": 9
+  }
+ ]
+}
