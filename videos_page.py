@@ -19,7 +19,7 @@ SETUPS = ["bolted", "free", "free-pedal"]
 SETUP_NAME = {"bolted": "Bolted e-bike", "free": "Free e-bike", "free-pedal": "Free pedaling"}
 CLOCKS = ["frozen", "deadline", "realtime"]
 CLOCK_NAME = {"frozen": "Frozen clock", "deadline": "Step deadline", "realtime": "Real time"}
-RIDERS = {"claude-opus-5-5": "Opus 5.5", "claude-fable-5-2": "Fable 5.2", "gpt-6.2-astra": "gpt-6.2-astra"}
+RIDERS = {"claude-opus-5-5": "Opus 5.5", "claude-fable-5-2": "Fable 5.2", "gpt-6.2-astra": "GPT 6.2 Astra"}
 OUTCOME = {"finished": "Finished in", "fell": "Fell at", "hit_post": "Hit a post at", "off_bike": "Came off at",
            "timed_out": "Out of time at"}
 SCORE_WORD = {"FINISHED in": "Finished in", "FELL at": "Fell at", "OUT OF TIME at": "Out of time at",
@@ -83,7 +83,7 @@ def build_clips():
     for s in runs["arm2"]:
         sid, st = s["id"], s["setup"]
         who = sid.rsplit("-", 1)[1]
-        rider = {"astra": "gpt-6.2-astra", "fable": "Fable 5.2"}.get(who, "Opus 5.5")
+        rider = {"astra": "GPT 6.2 Astra", "fable": "Fable 5.2"}.get(who, "Opus 5.5")
         title = f"{rider}" + ("" if who in ("astra", "fable") else f", session {who}")
         fin = sum(1 for p in s["practice"] if p["result"] == "finished")
         order = (1, SETUPS.index(st), 1 if who in ("astra", "fable") else 0, who)
@@ -105,7 +105,7 @@ def build_clips():
             local = f"site/assets/video/{run}.mp4"
         else:
             who = run.rsplit("-", 1)[1]
-            rider = {"astra": "gpt-6.2-astra", "fable": "Fable 5.2"}.get(who, f"Opus 5.5, session {who}")
+            rider = {"astra": "GPT 6.2 Astra", "fable": "Fable 5.2"}.get(who, f"Opus 5.5, session {who}")
             side = who in ("astra", "fable")
             order = (2, SETUPS.index(st), 0, who in ("astra", "fable"), who)
             local = f"site/assets/video/arm2-{run}.mp4"

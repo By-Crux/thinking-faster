@@ -19,7 +19,7 @@ _CR = json.loads((HERE / "data/record.json").read_text())["cranks"]["runs"]
 CRANKS = [(lab, _CR[run]["fwd"], _CR[run]["back"], kind) for lab, run, kind in (
     ("Opus 5.5, session 1", "solid-free-pedal-1", "claude"), ("Opus 5.5, session 2", "solid-free-pedal-2", "claude"),
     ("Opus 5.5, session 3", "solid-free-pedal-3", "claude"), ("Fable 5.2 · side check", "solid-free-pedal-fable", "fable"),
-    ("gpt-6.2-astra · side check", "solid-free-pedal-astra", "astra"), ("PPO seed 1", "arm3-solid-free-pedal-s1", "ppo"),
+    ("GPT 6.2 Astra · side check", "solid-free-pedal-astra", "astra"), ("PPO seed 1", "arm3-solid-free-pedal-s1", "ppo"),
     ("PPO seed 2", "arm3-solid-free-pedal-s2", "ppo"), ("PPO seed 1, hinted", "arm3-solid-free-pedal-s1-reference", "ppo"))]
 
 
@@ -57,7 +57,7 @@ def score_figure(g):
     and the Fable and Astra side-check sessions (one each, of 14). Bars are shares so they compare; labels are counts."""
     rows, SETUP_NAME = g["rows"], g["SETUP_NAME"]
     kinds = [("opus", "Claude Opus 5.5", C_CLAUDE, True), ("fable", "Fable 5.2 · side check", "#d9822b", False),
-             ("astra", "gpt-6.2-astra · side check", "#2a9d8f", False), ("ppo", "Trained policy (PPO)", C_PPO, False)]
+             ("astra", "GPT 6.2 Astra · side check", "#2a9d8f", False), ("ppo", "Trained policy (PPO)", C_PPO, False)]
     out = []
     for key, lab in (("in", "Inside the practice range"), ("out", "Beyond it")):
         groups = []
@@ -115,7 +115,7 @@ def training_figure(g):
         s.append("</svg>")
         out.append(f'<div class="fig-col">{"".join(s)}</div>')
     legend = (f'<div class="fig-note"><span style="color:{C_CLAUDE};font-weight:600">● Code as policy</span>, one dot per session '
-              f'(<span style="color:#d9822b;font-weight:600">●</span> Fable and <span style="color:#2a9d8f;font-weight:600">●</span> gpt-6.2-astra side checks): '
+              f'(<span style="color:#d9822b;font-weight:600">●</span> Fable and <span style="color:#2a9d8f;font-weight:600">●</span> GPT 6.2 Astra side checks): '
               f'test rides finished inside the range, placed at the decisions it practiced on. '
               f'<span style="color:#2e2e38;font-weight:600">━ PPO</span>, one line per seed: training rides finished (last 5,000), the hinted seed dashed, '
               f'and <span style="color:#8a8a99;font-weight:600">●</span> its test rides finished inside the range at the end of its budget.</div>')
@@ -169,7 +169,7 @@ def vid(src, poster, title, pct=None, status=None, ok=True, desc=""):
 RES = {"finished": ("Finished", "ok"), "fell": ("Fell", "bad"), "hit_post": ("Hit a post", "bad"),
        "off_bike": ("Came off", "bad"), "timed_out": ("Out of time", "bad")}
 CLOCK = {"frozen": "Frozen", "deadline": "3 s per step", "realtime": "Real time"}
-MODEL = {"claude-opus-5-5": "Opus 5.5", "claude-fable-5-2": "Fable 5.2", "gpt-6.2-astra": "gpt-6.2-astra"}
+MODEL = {"claude-opus-5-5": "Opus 5.5", "claude-fable-5-2": "Fable 5.2", "gpt-6.2-astra": "GPT 6.2 Astra"}
 
 
 def res_pill(r):
@@ -319,8 +319,8 @@ def arm1_dots(runs):
     """Every first-attempt Arm 1 ride by clock and setup: the three scored Opus rides, then the side checks."""
     R = {r["id"]: r for r in runs["arm1"]}
     SET = (("bolted", "Bolted e-bike"), ("free", "Free e-bike"), ("free-pedal", "Free pedaling"))
-    CLK = (("frozen", "Frozen", [("fable-frozen", "fable", "Fable 5.2"), ("astra-frozen", "astra", "gpt-6.2-astra")]),
-           ("deadline", "3 s per step", [("opus-low-deadline", "opus-low", "Opus 5.5, low effort"), ("astra-fast-deadline", "astra", "gpt-6.2-astra, low effort, fast")]),
+    CLK = (("frozen", "Frozen", [("fable-frozen", "fable", "Fable 5.2"), ("astra-frozen", "astra", "GPT 6.2 Astra")]),
+           ("deadline", "3 s per step", [("opus-low-deadline", "opus-low", "Opus 5.5, low effort"), ("astra-fast-deadline", "astra", "GPT 6.2 Astra, low effort, fast")]),
            ("realtime", "Real time", []))
     W, left, top, cw, rh, gap = 760, 130, 44, 210, 50, 25
     H = top + len(CLK) * rh + 64
@@ -348,7 +348,7 @@ def arm1_dots(runs):
                 if rs and rs["result"] == "finished":
                     s.append(f'<circle cx="{cx}" cy="{y}" r="4" fill="{col}"><title>{e(tip)}</title></circle>')
     ly = top + len(CLK) * rh + 22
-    items = [("opus", "Opus 5.5, scored"), ("opus-low", "Opus 5.5, low effort"), ("fable", "Fable 5.2"), ("astra", "gpt-6.2-astra")]
+    items = [("opus", "Opus 5.5, scored"), ("opus-low", "Opus 5.5, low effort"), ("fable", "Fable 5.2"), ("astra", "GPT 6.2 Astra")]
     x = 0
     for hue, lab in items:
         s.append(f'<circle cx="{x + 8}" cy="{ly - 4}" r="6" fill="{HUE[hue]}"/>')
@@ -445,10 +445,10 @@ def scoreboard(g, runs):
         ("Opus 5.5, 3 s per step", "Direct control", True, lambda st, c: a1(st, [f"{st}-deadline-{n}" for n in (1, 2, 3)]) if c == "plain" else None),
         ("Opus 5.5, real time", "Direct control", True, lambda st, c: a1(st, [f"{st}-realtime-{n}" for n in (1, 2, 3)]) if c == "plain" else None),
         ("Fable 5.2, time frozen", "Direct control", False, lambda st, c: a1(st, [f"{st}-fable-frozen"]) if c == "plain" else None),
-        ("gpt-6.2-astra, time frozen", "Direct control", False, lambda st, c: a1(st, [f"{st}-astra-frozen"]) if c == "plain" else None),
+        ("GPT 6.2 Astra, time frozen", "Direct control", False, lambda st, c: a1(st, [f"{st}-astra-frozen"]) if c == "plain" else None),
         ("Opus 5.5", "Code as policy", True, lambda st, c: a23(st, "opus", c)),
         ("Fable 5.2", "Code as policy", False, lambda st, c: a23(st, "fable", c)),
-        ("gpt-6.2-astra", "Code as policy", False, lambda st, c: a23(st, "astra", c)),
+        ("GPT 6.2 Astra", "Code as policy", False, lambda st, c: a23(st, "astra", c)),
         ("PPO, three seeds", "PPO", True, lambda st, c: a23(st, "ppo", c)),
     ]
     COLS = [("plain", "Plain ride"), ("in", "Inside"), ("out", "Beyond")]
@@ -701,7 +701,7 @@ def render(g):
   <p>Free pedaling is the exception. With unlimited time per step, Opus fell or came off within 4.5 s on all three rides. Removing the clock was not enough there.</p>
   <h3 class="sub">Restarts and side checks</h3>
   <p>In frozen time a ride that fell was restarted once in the same session, without warning, so the model's second ride could use what it saw in the first. The restart is a secondary measure and never replaces the first ride. Opus's three free pedaling restarts each lasted longer than the first try, but none passed a second gate, and all ended by {max(x["sim_time"] for x in ped_restarts):.1f} s.</p>
-  <p>Alongside the scored rides we ran single side checks, never pooled with them. <b>Claude Fable 5.2</b>, with time frozen, finished both e-bikes, in {secs(fab("bolted")["sim_time"])} and {secs(fab("free")["sim_time"])}. On free pedaling it passed {fab("free-pedal")["gates"]} gates and fell at {secs(fab("free-pedal")["sim_time"])}, then finished on its one restart in {secs(fab("free-pedal")["restart"]["sim_time"])}: the only free pedaling finish by any model riding step by step. <b>gpt-6.2-astra</b>, with time frozen and no restart, finished both e-bikes in {secs(ast("bolted")["sim_time"])} and {secs(ast("free")["sim_time"])} and fell at {secs(ast("free-pedal")["sim_time"])} on free pedaling; on its fastest setting under the deadline it finished {astra_fast_fin} of 3. <b>Opus at low effort</b>, under the deadline, passed all {low_free["gates"]} gates on the free e-bike before falling at {secs(low_free["sim_time"])}, further than any deadline ride at its highest effort. Told that a shove was coming, Opus in frozen time finished after a 150 N shove on both e-bikes; at 300 N it hit a post on the bolted e-bike, and its free e-bike ride came off before the shove landed.</p>
+  <p>Alongside the scored rides we ran single side checks, never pooled with them. <b>Claude Fable 5.2</b>, with time frozen, finished both e-bikes, in {secs(fab("bolted")["sim_time"])} and {secs(fab("free")["sim_time"])}. On free pedaling it passed {fab("free-pedal")["gates"]} gates and fell at {secs(fab("free-pedal")["sim_time"])}, then finished on its one restart in {secs(fab("free-pedal")["restart"]["sim_time"])}: the only free pedaling finish by any model riding step by step. <b>GPT 6.2 Astra</b>, with time frozen and no restart, finished both e-bikes in {secs(ast("bolted")["sim_time"])} and {secs(ast("free")["sim_time"])} and fell at {secs(ast("free-pedal")["sim_time"])} on free pedaling; on its fastest setting under the deadline it finished {astra_fast_fin} of 3. <b>Opus at low effort</b>, under the deadline, passed all {low_free["gates"]} gates on the free e-bike before falling at {secs(low_free["sim_time"])}, further than any deadline ride at its highest effort. Told that a shove was coming, Opus in frozen time finished after a 150 N shove on both e-bikes; at 300 N it hit a post on the bolted e-bike, and its free e-bike ride came off before the shove landed.</p>
   <h3 class="sub">Fable 5.2 pedals the course</h3>
   <p>Claude Fable 5.2 is the only model that finished free pedaling while deciding every step. On its first ride it was already pedaling, {FP["first"]["crank_fwd"]:.1f} crank turns forward and {FP["first"]["crank_back"]:.1f} back, and it passed two gates before falling at {secs(FP["first"]["end_s"])}. Between the fall and the restart it worked out the cause from its record of the ride. Because the simulation is deterministic, it replayed its first ride's commands exactly for {FP["replayed_steps"]} steps, to {FP["replayed_s"]:.1f} s, then rode the rest without touching its waist, and finished in {secs(FP["restart"]["end_s"])}, pedaling {FP["restart"]["crank_fwd"]:.1f} turns forward and none back. It is a single side-check run. Opus's three restarts on the same setup each fell within {max(x["sim_time"] for x in ped_restarts):.0f} s.</p>
   <figure class="panel">
@@ -719,7 +719,7 @@ def render(g):
   {arm1_table(RUNS, "bolted", "Bolted e-bike", table)}
   {arm1_table(RUNS, "free", "Free e-bike", table)}
   {arm1_table(RUNS, "free-pedal", "Free pedaling", table)}
-  <p class="small muted">Sim time is how far into the 40 s limit the ride ended. Wall time is how long the model took. gpt-6.2-astra ran through its own command-line tool, in a harness added after the freeze.</p>
+  <p class="small muted">Sim time is how far into the 40 s limit the ride ended. Wall time is how long the model took. GPT 6.2 Astra ran through its own command-line tool, in a harness added after the freeze.</p>
 </details>
 </section>
 
@@ -736,7 +736,7 @@ def render(g):
     <figcaption><b>Figure {next(F)}.</b> Claude's controllers, running with no model present. The count is test rides finished inside the practice range across the three sessions.</figcaption>
   </figure>
   <p>On free pedaling, where the same model riding step by step finished none of three rides, every controller pedals the course. On the plain ride they turned the cranks {crank_claude} times forward and never backward.</p>
-  <p>The side checks wrote controllers the same way, one session per setup. <b>Claude Fable 5.2</b>'s finished {", ".join(str(r["in"]) for r in side2["fable"])} of 14 inside the practice range and {", ".join(str(r["out"]) for r in side2["fable"])} beyond it, on the three setups. <b>gpt-6.2-astra</b>'s finished {", ".join(str(r["in"]) for r in side2["astra"])} and {", ".join(str(r["out"]) for r in side2["astra"])}. Across all fifteen sessions no controller lost more than {14 - worst_in} of the 14 rides inside the practice range. On the plain ride every free pedaling controller turns the cranks forward only, and across all 28 test rides none of their net forward shares fell below {side_min:.2f}.</p>
+  <p>The side checks wrote controllers the same way, one session per setup. <b>Claude Fable 5.2</b>'s finished {", ".join(str(r["in"]) for r in side2["fable"])} of 14 inside the practice range and {", ".join(str(r["out"]) for r in side2["fable"])} beyond it, on the three setups. <b>GPT 6.2 Astra</b>'s finished {", ".join(str(r["in"]) for r in side2["astra"])} and {", ".join(str(r["out"]) for r in side2["astra"])}. Across all fifteen sessions no controller lost more than {14 - worst_in} of the 14 rides inside the practice range. On the plain ride every free pedaling controller turns the cranks forward only, and across all 28 test rides none of their net forward shares fell below {side_min:.2f}.</p>
   <details class="more"><summary>Every Arm 2 session: {len(RUNS["arm2"])} sessions and their practice rides</summary>
   {arm2_table(RUNS, rows, table, SETS)}
 </details>
@@ -756,7 +756,7 @@ def render(g):
   <p>The first two PPO seeds, trained plainly, both ratcheted. We set the test after watching the first of them do it at 44M decisions, while both were still training; under the test as first frozen, which was only finishing the ride, they would have counted as pedaling. Following the ladder fixed in advance, a third seed was trained with a small reward for following a hand-solved pedal stroke. It ratcheted too. On the plain ride all of Claude's controllers turn the cranks forward only, and across all 28 test rides their net forward share never fell below {cl_min:.2f}, while the policies' stayed between {ppo_min:.2f} and {ppo_max:.2f}.</p>
   <figure class="panel">
     {crank_figure()}
-    <figcaption><b>Figure {next(F)}.</b> Crank turns on the plain test ride. Every code-as-policy controller, Opus's three and the Fable and gpt-6.2-astra side checks, turns the cranks forward only; all three PPO policies turn them about as far backward as forward.</figcaption>
+    <figcaption><b>Figure {next(F)}.</b> Crank turns on the plain test ride. Every code-as-policy controller, Opus's three and the Fable and GPT 6.2 Astra side checks, turns the cranks forward only; all three PPO policies turn them about as far backward as forward.</figcaption>
   </figure>
   <figure class="panel">
     <div class="vgrid three">
@@ -771,7 +771,7 @@ def render(g):
   <p>Every controller rides the same 28 test rides, 14 inside the practice range and 14 beyond it.</p>
   <figure class="panel">
     {score_figure(g)}
-    <figcaption><b>Figure {next(F)}.</b> Share of the test rides finished, 14 per controller. Claude Opus 5.5 and PPO have three sessions or seeds each (of 42 rides); the Fable 5.2 and gpt-6.2-astra side checks one session each (of 14). Bars are shares so the two compare; the labels give the counts.</figcaption>
+    <figcaption><b>Figure {next(F)}.</b> Share of the test rides finished, 14 per controller. Claude Opus 5.5 and PPO have three sessions or seeds each (of 42 rides); the Fable 5.2 and GPT 6.2 Astra side checks one session each (of 14). Bars are shares so the two compare; the labels give the counts.</figcaption>
   </figure>
   <p>The two kinds of controller lose different rides. On every setup the trained policies rode out more of the hardest shoves, and Claude's controllers kept more of the low-grip rides. On the e-bikes the policies that learned were also faster: about 7.6 s on the plain ride, against 12.0 to 14.7 s for Claude's controllers.</p>
   {table(["Setup", "300 N shoves · Claude", "300 N shoves · PPO", "Grip 0.5 and 0.6 · Claude", "Grip 0.5 and 0.6 · PPO"], profile_rows, "Rides finished across three sessions or three seeds: four 300 N shoves and two low-grip rides each, all beyond the practice range. On the free e-bike two of the three PPO seeds finished no test ride at all.")}

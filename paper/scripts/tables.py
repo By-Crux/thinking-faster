@@ -17,7 +17,7 @@ COST = json.loads((D / "cost.json").read_text())
 TRAIN = json.loads((D / "training.json").read_text())
 LINES = {c["run"]: c for c in json.loads((D / "controller-lines.json").read_text())["controllers"]}
 SETS = [("bolted", "Bolted e-bike"), ("free", "Free e-bike"), ("free-pedal", "Free pedaling")]
-MODEL = {"claude-opus-5-5": "Opus 5.5", "claude-fable-5-2": "Fable 5.2", "gpt-6.2-astra": "gpt-6.2-astra"}
+MODEL = {"claude-opus-5-5": "Opus 5.5", "claude-fable-5-2": "Fable 5.2", "gpt-6.2-astra": "GPT 6.2 Astra"}
 RES = {"finished": "finished", "fell": "fell", "hit_post": "hit a post", "off_bike": "came off", "timed_out": "out of time"}
 CLOCK = {"frozen": "frozen", "deadline": "3\\,s per step", "realtime": "real time"}
 

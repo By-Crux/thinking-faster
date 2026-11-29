@@ -129,7 +129,7 @@ def fig_arm1():
         if i:
             ax.plot([-1.4, 3 * cw], [i - 0.5] * 2, color=GRID, lw=0.5)
     x = -1.4
-    for h, lab in (("opus", "Opus 5.5, scored"), ("opus-low", "Opus 5.5, low effort"), ("fable", "Fable 5.2"), ("astra", "gpt-6.2-astra")):
+    for h, lab in (("opus", "Opus 5.5, scored"), ("opus-low", "Opus 5.5, low effort"), ("fable", "Fable 5.2"), ("astra", "GPT 6.2 Astra")):
         ax.plot(x + 0.06, 2.95, "o", ms=6, mfc=HUE[h], mec=HUE[h])
         ax.text(x + 0.17, 2.95, lab, va="center", fontsize=7, color=INK)
         x += 0.32 + 0.085 * len(lab)
@@ -228,7 +228,7 @@ def fig_scores():
          Line2D([], [], marker="o", ls="", ms=5.6, mfc=PPO, mec="white", label="PPO (per seed)"),
          Line2D([], [], marker="D", ls="", ms=5.2, mfc="white", mec=PPO, mew=1.3, label="PPO seed 1, hinted"),
          Line2D([], [], marker="^", ls="", ms=5.2, mfc="#d9822b", mec="white", label="Fable 5.2 (side check)"),
-         Line2D([], [], marker="s", ls="", ms=5.2, mfc="#2a9d8f", mec="white", label="gpt-6.2-astra (side check)")]
+         Line2D([], [], marker="s", ls="", ms=5.2, mfc="#2a9d8f", mec="white", label="GPT 6.2 Astra (side check)")]
     fig.legend(handles=h, loc="upper center", ncol=5, frameon=False, bbox_to_anchor=(0.53, 1.0), handletextpad=0.1, columnspacing=1.0, fontsize=6.8)
     save(fig, "scores.pdf")
 
@@ -446,10 +446,10 @@ def fig_scoreboard():
           ("", "Opus 5.5, 3 s per step", True, lambda st, c: a1([f"{st}-deadline-{n}" for n in (1, 2, 3)], c)),
           ("", "Opus 5.5, real time", True, lambda st, c: a1([f"{st}-realtime-{n}" for n in (1, 2, 3)], c)),
           ("", "Fable 5.2, time frozen", False, lambda st, c: a1([f"{st}-fable-frozen"], c)),
-          ("", "gpt-6.2-astra, time frozen", False, lambda st, c: a1([f"{st}-astra-frozen"], c)),
+          ("", "GPT 6.2 Astra, time frozen", False, lambda st, c: a1([f"{st}-astra-frozen"], c)),
           ("Code as policy", "Opus 5.5", True, lambda st, c: a23([f"solid-{st}-{n}" for n in (1, 2, 3)], c)),
           ("", "Fable 5.2", False, lambda st, c: a23([f"solid-{st}-fable"], c)),
-          ("", "gpt-6.2-astra", False, lambda st, c: a23([f"solid-{st}-astra"], c)),
+          ("", "GPT 6.2 Astra", False, lambda st, c: a23([f"solid-{st}-astra"], c)),
           ("PPO", "three seeds", True, lambda st, c: a23([r["run"] for r in rows(st, "ppo")], c))]
     COLS = [("plain", "Plain"), ("in", "Inside"), ("out", "Beyond")]
     fig, ax = plt.subplots(figsize=(6.5, 3.5))

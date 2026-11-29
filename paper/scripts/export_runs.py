@@ -3,7 +3,7 @@
     python3 paper/scripts/export_runs.py      # writes site/data/runs.json
 
 Arm 1: runs/solid-arm1/<ride>/{run.json,summary.json,restart/summary.json}. Rides by Claude ran on the Mini;
-gpt-6.2-astra's ran on the laptop through the Codex CLI and are read from the laptop's runs/solid-arm1.
+GPT 6.2 Astra's ran on the laptop through the Codex CLI and are read from the laptop's runs/solid-arm1.
 Arm 2: runs/arm2/solid-<setup>-<n|fable|astra>/ on the Mini: run.json, claude_exit.json and each practice
 ride's attempts/attempt-NN/summary.json. Test scores are in site/data/scores.json and are not repeated here.
 Not part of the frozen code; it only reads run folders.

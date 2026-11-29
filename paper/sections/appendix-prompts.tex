@@ -127,12 +127,12 @@ The rule in line 94 then reads:
 \end{lstlisting}
 
 \paragraph{The Astra side check.}
-The gpt-6.2-astra sessions received the Arm 2 prompt of their setup, with the folder in line 44 changed to its own (\texttt{solid-<setup>-astra}) and one line added at the end, after a blank line:
+The GPT 6.2 Astra sessions received the Arm 2 prompt of their setup, with the folder in line 44 changed to its own (\texttt{solid-<setup>-astra}) and one line added at the end, after a blank line:
 \begin{lstlisting}[style=prompt]
 Your working folder is `/Users/agent/arm2/solid-free-astra`. Paths you give the file tools can be relative to it.
 \end{lstlisting}
 The folder name in that line matches the session: \texttt{solid-\allowbreak bolted-\allowbreak astra}, \texttt{solid-\allowbreak free-\allowbreak astra} or \texttt{solid-\allowbreak free-\allowbreak pedal-\allowbreak astra}.
 Compared with the Opus prompt of the same setup, nothing else differs.
 The Fable sessions' prompts differ from Opus's only in the folder name in line 44 (checked for the three setups).
-The gpt-6.2-astra rides in Arm 1 ran on the laptop rather than the Mini (Appendix~\ref{app:pilots}).
+The GPT 6.2 Astra rides in Arm 1 ran on the laptop rather than the Mini (Appendix~\ref{app:pilots}).
 Their prompts, in \path{runs/solid-arm1/<setup>-astra-frozen/prompt.md} on the laptop, are identical to the Opus prompt of the same setup and clock, checked for all three setups.

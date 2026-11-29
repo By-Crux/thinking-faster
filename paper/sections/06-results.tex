@@ -147,7 +147,7 @@ Figure~\ref{fig:training} shows how training went, and Table~\ref{tab:all-arm3} 
 \centering
 \includegraphics[width=\linewidth]{figures/training.pdf}
 \caption{How many decisions each method rode to get its controller, and how good the controller was, on a log scale.
-  Each dot is a controller's score on the 14 test rides inside the practice range: a code-as-policy session (purple; Fable 5.2 orange, gpt-6.2-astra teal) placed at the decisions it practiced on, a few thousand over 19 to 30 rides; a PPO seed (grey) at the end of its budget of 12 to 100 million.
+  Each dot is a controller's score on the 14 test rides inside the practice range: a code-as-policy session (purple; Fable 5.2 orange, GPT 6.2 Astra teal) placed at the decisions it practiced on, a few thousand over 19 to 30 rides; a PPO seed (grey) at the end of its budget of 12 to 100 million.
   The grey lines are PPO's training: the share of its last 5{,}000 training rides that finished, the hinted seed dashed.
   On the free e-bike two of three seeds stay near zero throughout.}
 \label{fig:training}
@@ -216,7 +216,7 @@ We tightened the test on 25 November, after watching a checkpoint of the first s
 \begin{figure*}[t]
 \centering
 \includegraphics[width=\linewidth]{figures/scores.pdf}
-\caption{Test rides finished of 14, inside and beyond the practice range: one mark per Claude Opus 5.5 session and per PPO seed, and, in the middle, the one Fable 5.2 and one gpt-6.2-astra session of the side checks.
+\caption{Test rides finished of 14, inside and beyond the practice range: one mark per Claude Opus 5.5 session and per PPO seed, and, in the middle, the one Fable 5.2 and one GPT 6.2 Astra session of the side checks.
   The hinted free pedaling seed is drawn hollow.}
 \label{fig:scores}
 \end{figure*}
@@ -286,7 +286,7 @@ Wall time is not comparable either: a session is bound by the model's thinking, 
 These are single runs and are not pooled with the scored ones.
 
 \paragraph{Other models, step by step.}
-Claude Fable 5.2 with time frozen finished both e-bikes, in 14.35 and 14.2 seconds, and finished free pedaling on its restart (Section~\ref{sec:res-fable}, Figure~\ref{fig:strip-fable}). gpt-6.2-astra with time frozen, without the restart, finished the bolted e-bike in 10.7 seconds and the free e-bike in 10.55 seconds, and fell at 1.5 seconds on free pedaling.
+Claude Fable 5.2 with time frozen finished both e-bikes, in 14.35 and 14.2 seconds, and finished free pedaling on its restart (Section~\ref{sec:res-fable}, Figure~\ref{fig:strip-fable}). GPT 6.2 Astra with time frozen, without the restart, finished the bolted e-bike in 10.7 seconds and the free e-bike in 10.55 seconds, and fell at 1.5 seconds on free pedaling.
 At low effort in its fast mode, under the deadline, it finished none of three.
 
 \paragraph{Thinking less under the deadline.}
