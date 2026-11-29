@@ -7,7 +7,8 @@ and token use and Claude Code's cost estimate from the `result` record that ends
 transcript.jsonl. That record is the session total. The per-message `usage` fields in the transcript
 are snapshots taken when a streamed reply starts, so their output tokens undercount and are not used.
 total_cost_usd is Claude Code's estimate at API list prices; the sessions ran on a subscription, so
-it is a measure of size, not a bill. Astra's sessions (Codex CLI) report tokens but no dollars.
+it is a measure of size, not a bill. Astra's sessions (Codex CLI) report tokens but no dollars, so their
+estimate is those tokens at OpenAI's list price (ASTRA below).
 
 Arm 3 (laptop archive of the cloud machine): each run's start and end from runs/arm3-vm-archive/arm3/
 queue.log. The machine (GCP n2-standard-64, 64 vCPUs) ran two trainings at once, so each run is charged
@@ -27,6 +28,18 @@ OUT = ROOT / "site/data/cost.json"
 RATE = 3.11  # USD per hour, GCP list price for n2-standard-64 on demand
 VCPUS = 64
 BUDGET = {"bolted": 12, "free": 50, "free-pedal": 100}  # millions of decisions
+ASTRA = (8.00, 0.40, 40.00)  # USD per 1M tokens: input, cached input, output. OpenAI list price for gpt-6.2-astra,
+# Standard tier, short context, https://developers.openai.com/api/docs/pricing, read 29 Nov 2026
+
+
+def price_astra(rows):
+    for r in rows:
+        if r["model"] == "gpt-6.2-astra" and r["cost_usd_estimate"] is None:
+            r["cost_usd_estimate"] = (r["input_tokens"] * ASTRA[0] + r["cache_read_tokens"] * ASTRA[1] + r["output_tokens"] * ASTRA[2]) / 1e6
+            r["cost_basis"] = "openai-list-price"
+        elif r["cost_usd_estimate"] is not None:
+            r["cost_basis"] = "claude-code"
+    return rows
 
 REMOTE = r'''
 import json, glob, os
@@ -49,11 +62,12 @@ for s in sorted(glob.glob("runs/arm2/solid-*")):
         "run": os.path.basename(s), "model": run.get("model"), "effort": run.get("effort"), "setup": run.get("setup"),
         "ended": ex.get("ended"), "practice_rides": ex.get("attempts"), "wall_min": round(ex["wall_time"] / 60, 1),
         "usage_from": "transcript result record" if res is not None else "claude_exit.json",
-        "input_tokens": u.get("input_tokens", 0) or 0,
+        # Codex (Astra) counts cached input inside input_tokens and reasoning inside output_tokens; Claude Code does not
+        "input_tokens": (u.get("input_tokens", 0) or 0) - (u.get("cached_input_tokens", 0) or 0),
         "cache_write_tokens": u.get("cache_creation_input_tokens", 0) or 0,
-        "cache_read_tokens": u.get("cache_read_input_tokens", 0) or 0,
+        "cache_read_tokens": u.get("cache_read_input_tokens", u.get("cached_input_tokens", 0)) or 0,
         "output_tokens": u.get("output_tokens", 0) or 0,
-        "thinking_tokens": (u.get("output_tokens_details") or {}).get("thinking_tokens"),
+        "thinking_tokens": (u.get("output_tokens_details") or {}).get("thinking_tokens", u.get("reasoning_output_tokens")),
         "turns": src.get("num_turns"),
         "cost_usd_estimate": src.get("total_cost_usd"),
     })
@@ -112,5 +126,7 @@ def arm3():
 
 
 if __name__ == "__main__":
-    OUT.write_text(json.dumps({"as_of": datetime.now().strftime("%d %B %Y"), "arm2": arm2(), "arm3": arm3()}, indent=1))
+    OUT.write_text(json.dumps({"as_of": datetime.now().strftime("%d %B %Y"), "arm2": price_astra(arm2()), "arm3": arm3(),
+                               "astra_price_usd_per_m": {"input": ASTRA[0], "cached_input": ASTRA[1], "output": ASTRA[2],
+                                                         "source": "https://developers.openai.com/api/docs/pricing", "tier": "Standard, short context"}}, indent=1))
     print("wrote", OUT)

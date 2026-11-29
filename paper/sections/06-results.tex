@@ -252,8 +252,10 @@ And a shove lands at the same time for every rider but not at the same place: at
 \begin{table*}[t]
 \centering
 \small
+\setlength{\tabcolsep}{4pt}
 \input{generated/cost}
-\caption{What one controller cost, as ranges over the three sessions or seeds of each setup.
+\caption{What one ride step by step and one controller cost, as ranges over the three sessions or seeds of each setup, and over its three frozen rides and six clocked ones, with three seconds per step or in real time.
+  A ride's cost is its whole session's, a restart included.
   Claude's tokens in include cached input read again on each turn; tokens out include thinking.
   Its dollars are Claude Code's estimate at API list prices.
   The policies' dollars are the cloud machine's list price for the hours each run held, shared between the runs live at the time: two, except for the hinted seed's last 12 hours alone.
@@ -261,7 +263,7 @@ And a shove lands at the same time for every rider but not at the same place: at
 \label{tab:cost}
 \end{table*}
 
-Table~\ref{tab:cost} gives the cost of one controller of each kind.
+Table~\ref{tab:cost} gives the cost of one ride step by step and of one controller of each kind.
 A Claude session took 41 to 75 minutes and 23 to 66 million input tokens, almost all of them its own earlier context read again from the cache, and wrote 257 to 446 thousand tokens, 65 to 76\% of them thinking.
 At API list prices that is an estimated 13 to 28 dollars, and 163 dollars for all nine sessions.
 A trained policy took 3.0 to 3.8 hours on the bolted e-bike, 17 to 18 on the free e-bike and 33 to 39 on free pedaling, on a 64-vCPU cloud machine that ran two trainings at a time; at its list price of 3.11 dollars an hour that is 5 to 6, 27 to 29 and 60 to 71 dollars, and 290 dollars for all nine.
@@ -274,6 +276,8 @@ The comparison leaves out the practice rides themselves, which ran on a Mac mini
 Riding step by step is paid for on every ride instead.
 With time frozen, one of Opus's rides cost an estimated 18 to 63 dollars, while a whole session that wrote a controller cost 13 to 28, and the nine frozen rides came to 250 dollars against 163 for the nine sessions.
 Under the deadline and in real time a ride cost under 2 dollars, because each one was over within minutes.
+Of the side checks, Fable's frozen rides cost an estimated 39 to 93 dollars and its sessions 39 to 53.
+GPT 6.2 Astra's tool logs tokens but no dollars; at OpenAI's list price its frozen rides come to 1 to 8 dollars and its sessions to 5 to 7.
 Wall time is not comparable either: a session is bound by the model's thinking, a training run by the cores it is given.
 
 \subsection{Side checks}

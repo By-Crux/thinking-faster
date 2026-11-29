@@ -65,9 +65,12 @@ def render(g):
     deadline = C["DEADLINE_TIME"].format(s=3)
 
     # D. Every ride, session and policy.
+    ap = COST["astra_price_usd_per_m"]
     arm1_note = ("Sim time is how far into the 40 s limit the ride ended. Wall time is how long the model took. "
-                 "Est. cost is Claude Code's estimate at API list prices for the whole ride, a restart included; "
-                 "GPT 6.2 Astra ran through its own command-line tool, which reports tokens, not cost, in a harness added after the freeze.")
+                 "Est. cost is the whole session's, a restart included: for Claude, Claude Code's estimate at API list prices; "
+                 "for GPT 6.2 Astra, whose command-line tool logs tokens but no dollars, its tokens at OpenAI's list price "
+                 f"(${ap['input']:.2f} per million input tokens, ${ap['cached_input']:.2f} cached, ${ap['output']:.2f} output). "
+                 "Astra ran in a harness added after the freeze.")
     fig = iter(range(1, 10))
     KIN = json.loads((HERE / "data/kinematics.json").read_text())["controllers"]
     opus = [k for k in KIN if k["model"] == "opus"]

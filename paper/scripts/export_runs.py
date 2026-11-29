@@ -4,6 +4,8 @@
 
 Arm 1: runs/solid-arm1/<ride>/{run.json,summary.json,restart/summary.json}. Rides by Claude ran on the Mini;
 GPT 6.2 Astra's ran on the laptop through the Codex CLI and are read from the laptop's runs/solid-arm1.
+Cost: Claude Code's estimate at API list prices (total_cost_usd in claude_exit.json) for Claude's rides; the Codex CLI
+logs tokens but no dollars, so Astra's are its logged tokens at OpenAI's list price (ASTRA below).
 Arm 2: runs/arm2/solid-<setup>-<n|fable|astra>/ on the Mini: run.json, claude_exit.json and each practice
 ride's attempts/attempt-NN/summary.json. Test scores are in site/data/scores.json and are not repeated here.
 Not part of the frozen code; it only reads run folders.
@@ -18,6 +20,8 @@ OUT = ROOT / "site/data/runs.json"
 
 READ = r'''
 import json, glob, os, sys, math
+ASTRA = (8.00, 0.40, 40.00)  # USD per 1M tokens: input, cached input, output (reasoning is part of output). OpenAI's list
+# price for gpt-6.2-astra, Standard tier, short context, https://developers.openai.com/api/docs/pricing, read 29 Nov 2026
 def outcome(s):
     o = s.get("outcome", {})
     for k in ("reached", "hit_post", "off_bike", "timed_out", "fallen"):
@@ -50,10 +54,15 @@ if mode == "arm1":
                     "think_before_first_call_s": round(calls[0]["think"], 1) if calls else None}
         if os.path.exists(d + "/restart/summary.json"):
             row["restart"] = ride(d + "/restart")
-        if os.path.exists(d + "/claude_exit.json"):  # Claude Code's estimate at API list prices; the restart shares the session
+        if os.path.exists(d + "/claude_exit.json"):  # the whole session's cost; a restart is in the same session
             c = json.load(open(d + "/claude_exit.json")).get("claude") or {}
-            if c.get("total_cost_usd") is not None:
-                row["cost_usd_estimate"] = round(c["total_cost_usd"], 2)
+            u = c.get("usage") or {}
+            if c.get("total_cost_usd") is not None:  # Claude Code's estimate at API list prices
+                row["cost_usd_estimate"], row["cost_basis"] = round(c["total_cost_usd"], 2), "claude-code"
+            elif r.get("model") == "gpt-6.2-astra" and "cached_input_tokens" in u:  # Codex logs tokens only: price them
+                cached = u["cached_input_tokens"]
+                row["cost_usd_estimate"] = round(((u["input_tokens"] - cached) * ASTRA[0] + cached * ASTRA[1] + u["output_tokens"] * ASTRA[2]) / 1e6, 2)
+                row["cost_basis"] = "openai-list-price"
         out.append(row)
 else:
     for d in sorted(glob.glob("runs/arm2/solid-*/")):

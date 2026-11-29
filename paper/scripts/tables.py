@@ -124,22 +124,28 @@ def profile():
 def cost():
     A2 = {r["run"]: r for r in COST["arm2"]}
     C = {r["run"]: r for r in COST["arm3"]["runs"]}
-    L = ["\\begin{tabular}{@{}lrrrrrrr@{}}", "\\toprule",
-         " & \\multicolumn{4}{c}{Claude's controller (per session)} & \\multicolumn{3}{c}{Trained policy (per seed)} \\\\",
-         "\\cmidrule(lr){2-5}\\cmidrule(lr){6-8}",
-         "Setup & Minutes & Tokens in (M) & Tokens out (k) & US\\$ (est.) & Hours & vCPU-hours & US\\$ \\\\", "\\midrule"]
+    A1 = [r for r in RUNS["arm1"] if r["scored"]]
+    L = ["\\begin{tabular}{@{}lrrrrrrrrr@{}}", "\\toprule",
+         " & \\multicolumn{2}{c}{Opus step by step (per ride)} & \\multicolumn{4}{c}{Claude's controller (per session)} & \\multicolumn{3}{c}{Trained policy (per seed)} \\\\",
+         "\\cmidrule(lr){2-3}\\cmidrule(lr){4-7}\\cmidrule(lr){8-10}",
+         "Setup & Frozen US\\$ & Clocked US\\$ & Minutes & Tokens in (M) & Tokens out (k) & US\\$ (est.) & Hours & vCPU-hours & US\\$ \\\\", "\\midrule"]
     rng = lambda xs, f: f(min(xs)) if f(min(xs)) == f(max(xs)) else f"{f(min(xs))}--{f(max(xs))}"
     for st, name in SETS:
         a = [A2[f"solid-{st}-{i}"] for i in (1, 2, 3)]
         p = [C[r["run"].removeprefix("arm3-")] for r in rows(st, "ppo")]
         tin = [x["input_tokens"] + x["cache_write_tokens"] + x["cache_read_tokens"] for x in a]
-        L.append(f"{name} & {rng([x['wall_min'] for x in a], lambda v: str(half_up(v)))} & {rng([v / 1e6 for v in tin], lambda v: f'{v:.0f}')} & "
+        fz = [r["cost_usd_estimate"] for r in A1 if r["setup"] == st and r["clock"] == "frozen"]
+        ck = [r["cost_usd_estimate"] for r in A1 if r["setup"] == st and r["clock"] != "frozen"]
+        assert len(fz) == 3 and len(ck) == 6
+        L.append(f"{name} & {rng(fz, lambda v: f'{v:.0f}')} & {rng(ck, lambda v: f'{v:.2f}')} & {rng([x['wall_min'] for x in a], lambda v: str(half_up(v)))} & {rng([v / 1e6 for v in tin], lambda v: f'{v:.0f}')} & "
                  f"{rng([x['output_tokens'] / 1e3 for x in a], lambda v: f'{v:.0f}')} & {rng([x['cost_usd_estimate'] for x in a], lambda v: f'{v:.0f}')} & "
                  f"{rng([x['wall_h'] for x in p], half1)} & {rng([x['vcpu_h'] for x in p], lambda v: f'{v:,}'.replace(',', '{,}'))} & "
                  f"{rng([x['cost_usd'] for x in p], lambda v: f'{v:.0f}')} \\\\")
     tot2 = sum(A2[f"solid-{st}-{i}"]["cost_usd_estimate"] for st, _ in SETS for i in (1, 2, 3))
     tot3 = sum(x["cost_usd"] for x in COST["arm3"]["runs"])
-    L += ["\\midrule", f"All nine & & & & {tot2:.0f} & & & {tot3:.0f} \\\\", "\\bottomrule", "\\end{tabular}"]
+    tot1f = sum(r["cost_usd_estimate"] for r in A1 if r["clock"] == "frozen")
+    tot1c = sum(r["cost_usd_estimate"] for r in A1 if r["clock"] != "frozen")
+    L += ["\\midrule", f"Total & {tot1f:.0f} & {tot1c:.0f} & & & & {tot2:.0f} & & & {tot3:.0f} \\\\", "\\bottomrule", "\\end{tabular}"]
     write("cost.tex", "\n".join(L) + "\n")
 
 

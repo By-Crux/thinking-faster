@@ -243,7 +243,7 @@ def arm2_table(runs, rows, table, setups):
             ended = "Submitted" if s["ended"] == "submitted" else "Used all 30 rides"
             body.append([name if k == 0 else "", writer, ended, str(lines[s["id"]]["runtime_code_lines"]), strip(s["practice"]), mins(s["wall_min"]), f'${usd[s["id"]]:.0f}' if usd.get(s["id"]) is not None else "", f'{sc["in"]} of 14', f'{sc["out"]} of 14', secs(sc["plain_time"]), str(late)])
     return table(["Setup", "Writer", "Ended", "Code lines", "Practice rides", "Session", "Est. cost", "Inside", "Beyond", "Plain ride", "Late steps"], body,
-                 "Code lines: the code the controller runs during a ride, its controller.py and the modules it imports, not counting blank lines, comments and docstrings. Practice rides: one dot per ride in order, filled if it finished. The writer picks each practice ride's conditions, so these are not a score. Est. cost: Claude Code's estimate at API list prices; GPT 6.2 Astra's tool reports tokens, not cost. Inside and beyond: the 28 test rides, run with no model present.", num_cols=(3, 5, 6, 7, 8, 9, 10))
+                 "Code lines: the code the controller runs during a ride, its controller.py and the modules it imports, not counting blank lines, comments and docstrings. Practice rides: one dot per ride in order, filled if it finished. The writer picks each practice ride's conditions, so these are not a score. Est. cost: Claude Code's estimate at API list prices; for GPT 6.2 Astra, whose tool logs tokens but no dollars, its tokens at OpenAI's list price. Inside and beyond: the 28 test rides, run with no model present.", num_cols=(3, 5, 6, 7, 8, 9, 10))
 
 
 def kin_table(table, setups):
@@ -563,17 +563,24 @@ def render(g):
         lo, hi = f.format(int(min(xs) + 0.5)), f.format(int(max(xs) + 0.5))
         return lo if lo == hi else f"{lo} to {hi}"
     cost_rows = []
+    A1S = [r for r in RUNS["arm1"] if r["scored"]]
+    usd2 = lambda xs: f"${min(xs):.2f}–{max(xs):.2f}"
     for st, name in SETS:
         a = [x for x in A2C if x["setup"] == st]
         pp = [x for x in COST["arm3"]["runs"] if x["setup"] == st]
         span = lambda xs, unit="", pre="": (lambda lo, hi: f"{pre}{lo}{unit}" if lo == hi else f"{pre}{lo}–{hi}{unit}")(int(min(xs) + 0.5), int(max(xs) + 0.5))
-        cost_rows.append([name, span([x["wall_min"] for x in a], " min"), span([x["cost_usd_estimate"] for x in a], "", "$"),
+        fz = [r["cost_usd_estimate"] for r in A1S if r["setup"] == st and r["clock"] == "frozen"]
+        ck = [r["cost_usd_estimate"] for r in A1S if r["setup"] == st and r["clock"] != "frozen"]
+        assert len(fz) == 3 and len(ck) == 6
+        cost_rows.append([name, span(fz, "", "$"), usd2(ck), span([x["wall_min"] for x in a], " min"), span([x["cost_usd_estimate"] for x in a], "", "$"),
                           span([x["wall_h"] for x in pp], " h"), span([x["cost_usd"] for x in pp], "", "$")])
-    A1S = [r for r in RUNS["arm1"] if r["scored"]]
     a1_fz = [r["cost_usd_estimate"] for r in A1S if r["clock"] == "frozen"]
     a1_fast = [r["cost_usd_estimate"] for r in A1S if r["clock"] != "frozen"]
     assert len(a1_fz) == 9 and len(a1_fast) == 18 and max(a1_fast) < 2
     a2c_cost = [x["cost_usd_estimate"] for x in A2C]
+    side_cost = lambda m: ([r["cost_usd_estimate"] for r in RUNS["arm1"] if r["model"] == m and r["clock"] == "frozen"],
+                           [x["cost_usd_estimate"] for x in COST["arm2"] if x["model"] == m])
+    assert all(len(v) == 3 for m in ("claude-fable-5-2", "gpt-6.2-astra") for v in side_cost(m))
     RT = [r for r in RUNS["arm1"] if r["clock"] == "realtime"]
     rt_think = (min(r["think_before_first_call_s"] for r in RT), max(r["think_before_first_call_s"] for r in RT))
     rt_fall = (min(r["sim_time"] for r in RT), max(r["sim_time"] for r in RT))
@@ -801,8 +808,9 @@ def render(g):
 <section class="sec" id="cost">
   <h2>Cost</h2>
   <p>A Claude session took {cost_rng([x["wall_min"] for x in A2C], "{:.0f}")} minutes; at API list prices its tokens come to an estimated {cost_rng([x["cost_usd_estimate"] for x in A2C], "${:.0f}")}. A trained policy took {cost_rng([x["wall_h"] for x in COST["arm3"]["runs"]], "{:.0f}")} hours on a 64-vCPU cloud machine that ran two trainings at a time, at {cost_rng([x["cost_usd"] for x in COST["arm3"]["runs"]], "${:.0f}")} of list price. On the bolted e-bike a policy cost ${p_bolt:.0f} on average against ${c_bolt:.0f} for a session; on free pedaling a session cost ${c_ped:.0f} against ${p_ped:.0f} for a policy. The policies trained with the simulation on CPUs; a simulator that runs thousands of rides in parallel on one GPU would cut their hours and dollars, though not the decisions they need.</p>
-  {table(["Setup", "Claude session · minutes", "Claude session · est. cost", "Trained policy · hours", "Trained policy · cost"], cost_rows, "Ranges over the three sessions or seeds of each setup. Claude's cost is Claude Code's estimate at API list prices; the policies' is the cloud machine's list price for the hours each run held.", num_cols=(1, 2, 3, 4))}
+  {table(["Setup", "Frozen ride", "Clocked ride", "Claude session", "Session cost", "PPO training", "Training cost"], cost_rows, "Ranges over the three sessions or seeds of each setup, and over Opus's three frozen and six clocked rides on it, riding step by step; clocked is three seconds per step or real time. A ride's cost is its whole session's, a restart included. Claude's cost is Claude Code's estimate at API list prices; the policies' is the cloud machine's list price for the hours each run held.", num_cols=(1, 2, 3, 4, 5, 6))}
   <p>Riding step by step is paid for on every ride. With time frozen, one of Opus's rides cost an estimated {cost_rng(a1_fz, "${:.0f}")}, while a whole session writing a controller cost {cost_rng(a2c_cost, "${:.0f}")}; the nine frozen rides came to ${sum(a1_fz):.0f}, against ${sum(a2c_cost):.0f} for the nine sessions, whose controllers then rode every test ride with no model. Under the deadline and in real time a ride cost under $2, because each one was over within minutes.</p>
+  <p>Of the side checks, Fable's frozen rides cost an estimated {cost_rng(side_cost("claude-fable-5-2")[0], "${:.0f}")} and its sessions {cost_rng(side_cost("claude-fable-5-2")[1], "${:.0f}")}. GPT 6.2 Astra's tool logs tokens but no dollars; at OpenAI's list price its frozen rides come to {cost_rng(side_cost("gpt-6.2-astra")[0], "${:.0f}")} and its sessions to {cost_rng(side_cost("gpt-6.2-astra")[1], "${:.0f}")}.</p>
 </section>
 
 <section class="sec" id="conclusions">

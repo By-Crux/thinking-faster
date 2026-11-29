@@ -1,5 +1,5 @@
 {
- "as_of": "28 November 2026",
+ "as_of": "29 November 2026",
  "arm2": [
   {
    "run": "solid-bolted-1",
@@ -16,7 +16,8 @@
    "output_tokens": 271067,
    "thinking_tokens": 200207,
    "turns": 115,
-   "cost_usd_estimate": 13.636606200000005
+   "cost_usd_estimate": 13.636606200000005,
+   "cost_basis": "claude-code"
   },
   {
    "run": "solid-bolted-2",
@@ -33,7 +34,8 @@
    "output_tokens": 281165,
    "thinking_tokens": 196086,
    "turns": 163,
-   "cost_usd_estimate": 14.394368199999995
+   "cost_usd_estimate": 14.394368199999995,
+   "cost_basis": "claude-code"
   },
   {
    "run": "solid-bolted-3",
@@ -50,7 +52,8 @@
    "output_tokens": 256731,
    "thinking_tokens": 185045,
    "turns": 143,
-   "cost_usd_estimate": 12.601729599999999
+   "cost_usd_estimate": 12.601729599999999,
+   "cost_basis": "claude-code"
   },
   {
    "run": "solid-bolted-astra",
@@ -61,13 +64,14 @@
    "practice_rides": 29,
    "wall_min": 23.1,
    "usage_from": "claude_exit.json",
-   "input_tokens": 6845391,
+   "input_tokens": 79055,
    "cache_write_tokens": 0,
-   "cache_read_tokens": 0,
+   "cache_read_tokens": 6766336,
    "output_tokens": 42896,
-   "thinking_tokens": null,
+   "thinking_tokens": 26657,
    "turns": null,
-   "cost_usd_estimate": null
+   "cost_usd_estimate": 5.054814400000001,
+   "cost_basis": "openai-list-price"
   },
   {
    "run": "solid-bolted-fable",
@@ -84,7 +88,8 @@
    "output_tokens": 418440,
    "thinking_tokens": 315536,
    "turns": 138,
-   "cost_usd_estimate": 44.160771399999994
+   "cost_usd_estimate": 44.160771399999994,
+   "cost_basis": "claude-code"
   },
   {
    "run": "solid-free-1",
@@ -101,7 +106,8 @@
    "output_tokens": 268258,
    "thinking_tokens": 194003,
    "turns": 142,
-   "cost_usd_estimate": 15.873864399999999
+   "cost_usd_estimate": 15.873864399999999,
+   "cost_basis": "claude-code"
   },
   {
    "run": "solid-free-2",
@@ -118,7 +124,8 @@
    "output_tokens": 318294,
    "thinking_tokens": 241210,
    "turns": 158,
-   "cost_usd_estimate": 21.535858400000002
+   "cost_usd_estimate": 21.535858400000002,
+   "cost_basis": "claude-code"
   },
   {
    "run": "solid-free-3",
@@ -135,7 +142,8 @@
    "output_tokens": 339338,
    "thinking_tokens": 219822,
    "turns": 204,
-   "cost_usd_estimate": 20.684660799999996
+   "cost_usd_estimate": 20.684660799999996,
+   "cost_basis": "claude-code"
   },
   {
    "run": "solid-free-astra",
@@ -146,13 +154,14 @@
    "practice_rides": 29,
    "wall_min": 27.5,
    "usage_from": "claude_exit.json",
-   "input_tokens": 9578800,
+   "input_tokens": 109488,
    "cache_write_tokens": 0,
-   "cache_read_tokens": 0,
+   "cache_read_tokens": 9469312,
    "output_tokens": 53295,
-   "thinking_tokens": null,
+   "thinking_tokens": 37506,
    "turns": null,
-   "cost_usd_estimate": null
+   "cost_usd_estimate": 6.795428800000001,
+   "cost_basis": "openai-list-price"
   },
   {
    "run": "solid-free-fable",
@@ -169,7 +178,8 @@
    "output_tokens": 491681,
    "thinking_tokens": 379758,
    "turns": 150,
-   "cost_usd_estimate": 53.4791824
+   "cost_usd_estimate": 53.4791824,
+   "cost_basis": "claude-code"
   },
   {
    "run": "solid-free-pedal-1",
@@ -186,7 +196,8 @@
    "output_tokens": 341128,
    "thinking_tokens": 237085,
    "turns": 195,
-   "cost_usd_estimate": 19.764801799999997
+   "cost_usd_estimate": 19.764801799999997,
+   "cost_basis": "claude-code"
   },
   {
    "run": "solid-free-pedal-2",
@@ -203,7 +214,8 @@
    "output_tokens": 300360,
    "thinking_tokens": 205395,
    "turns": 172,
-   "cost_usd_estimate": 16.7015164
+   "cost_usd_estimate": 16.7015164,
+   "cost_basis": "claude-code"
   },
   {
    "run": "solid-free-pedal-3",
@@ -220,7 +232,8 @@
    "output_tokens": 446048,
    "thinking_tokens": 320366,
    "turns": 197,
-   "cost_usd_estimate": 27.580315799999987
+   "cost_usd_estimate": 27.580315799999987,
+   "cost_basis": "claude-code"
   },
   {
    "run": "solid-free-pedal-astra",
@@ -231,13 +244,14 @@
    "practice_rides": 29,
    "wall_min": 27.3,
    "usage_from": "claude_exit.json",
-   "input_tokens": 9003289,
+   "input_tokens": 166425,
    "cache_write_tokens": 0,
-   "cache_read_tokens": 0,
+   "cache_read_tokens": 8836864,
    "output_tokens": 51077,
-   "thinking_tokens": null,
+   "thinking_tokens": 33772,
    "turns": null,
-   "cost_usd_estimate": null
+   "cost_usd_estimate": 6.909225599999999,
+   "cost_basis": "openai-list-price"
   },
   {
    "run": "solid-free-pedal-fable",
@@ -254,7 +268,8 @@
    "output_tokens": 432785,
    "thinking_tokens": 337969,
    "turns": 132,
-   "cost_usd_estimate": 38.640749799999966
+   "cost_usd_estimate": 38.640749799999966,
+   "cost_basis": "claude-code"
   }
  ],
  "arm3": {
@@ -380,5 +395,12 @@
     "cost_usd": 1.0
    }
   ]
+ },
+ "astra_price_usd_per_m": {
+  "input": 8.0,
+  "cached_input": 0.4,
+  "output": 40.0,
+  "source": "https://developers.openai.com/api/docs/pricing",
+  "tier": "Standard, short context"
  }
 }
