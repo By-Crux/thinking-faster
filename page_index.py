@@ -508,8 +508,6 @@ def render(g):
     dead = sum(sum(A1["clocks"][1]["rides"][s]) for s in ("bolted", "free", "free-pedal"))
     real = sum(sum(A1["clocks"][2]["rides"][s]) for s in ("bolted", "free", "free-pedal"))
     ped_frozen = sum(A1["clocks"][0]["rides"]["free-pedal"])
-    n_claude_pedal = sum(1 for _, f, b, k in CRANKS if k == "claude" and f > 0 and (f - b) >= 0.5 * (f + b))
-    n_ppo = len(REC["pedal_ladder"]["seeds"])
     RUNS = json.loads((HERE / "data/runs.json").read_text())
     COST = json.loads((HERE / "data/cost.json").read_text())
     TRAIN = json.loads((HERE / "data/training.json").read_text())
@@ -640,15 +638,6 @@ def render(g):
 <section class="sec">
   <h2>Abstract</h2>
   <p>Two reasons are usually given for why large language models do not control machines at the level of motor commands. The first is speed: a fast machine needs a new command every few tens of milliseconds, and a frontier model takes seconds to minutes to produce one. The other is grounding: the model may not know the dynamics well enough to choose those commands, however long it thinks. We test them separately on bicycle riding, a clear case of fast control that depends on the dynamics: the rider has to react quickly, and the bike stays up only through how the rider steers and shifts its weight. A simulated Unitree G1 humanoid rides a bicycle through a slalom in three setups. In the first arm, frontier models choose joint targets at every step, while we freeze the simulation between steps to give them unlimited time to think; the same rides then run with three seconds per step and in real time. In the second, the same models write a controller in code and practice it on full rides, within a fixed range of sideways shoves, backpacks and tyre grips. In the third, a neural network is trained with reinforcement learning on the same range. The last two are scored on the same 28 held-out rides, half inside the conditions they practiced on and half beyond them.</p>
-  <div class="highlights">
-    <h3>Highlights</h3>
-    <ul>
-      <li><b>The clock decides whether the model can ride at all.</b> Deciding every step, Opus finished {frozen} of 9 first-attempt rides when the simulation waited for it, and {dead + real} of 18 with three seconds per step or in real time. In real time it never got an action in before the bike fell. Same model, prompt and bike.</li>
-      <li><b>One frontier model pedaled the course deciding every step.</b> With time frozen, Claude Fable 5.2 pedaled past two gates and fell at {secs(fab("free-pedal")["sim_time"])}. It worked out why from the state, and on its one restart it finished in {secs(fab("free-pedal")["restart"]["sim_time"])}. No other model finished free pedaling step by step. A single side-check run.</li>
-      <li><b>Code as policy matched or beat a standard PPO baseline on every setup.</b> The controllers Claude wrote and practiced finished as many test rides as the trained policies or more on all three setups: {sum(c_in.values())} of 126 inside the practice range against {sum(p_in[x][0] for x in c_in)}, and {sum(c_out.values())} against {sum(p_out[x][0] for x in c_out)} beyond it.</li>
-      <li><b>PPO found a way around pedaling.</b> All {WORDS[n_ppo]} PPO policies, including one given a pedaling hint, finish free pedaling by ratcheting: rocking the cranks back and forth so the freewheel catches each forward push. Our reward allowed it, since it never asked for full circles. All {WORDS[n_claude_pedal]} of Claude's controllers pedal in full circles, by inverse kinematics on the robot's link lengths, which Claude recalled from the published G1 model.</li>
-    </ul>
-  </div>
 </section>
 
 <section class="sec" id="method">
