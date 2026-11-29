@@ -20,7 +20,7 @@ None of these holds the model fixed and changes only the time it is given.
 \paragraph{A slow model above a fast controller.}
 Deployed systems live with a slow model in several ways.
 SayCan has a language model choose among learned skills \citep{ahn2022can}.
-RT-2 outputs actions directly, at 1 to 3\,Hz for its largest model and about 5\,Hz for a smaller one \citep{brohan2023rt2}. $\pi_0$ reaches 50\,Hz by emitting chunks of actions \citep{black2025pi0}.
+$\pi_0$ reaches 50\,Hz by emitting chunks of actions \citep{black2025pi0}.
 Hi Robot runs a high-level model less often than the low-level policy it instructs \citep{shi2025hirobot}, and GR00T N1 pairs a 10\,Hz vision-language model with a 120\,Hz action model \citep{nvidia2025gr00t}.
 These systems accommodate inference latency through learned skills, action chunks or hierarchical control.
 Our first arm asks how much of the obstacle is speed by taking the clock away.

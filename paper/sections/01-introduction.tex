@@ -3,7 +3,7 @@
 
 Two reasons are usually given for why large language models do not control machines at the motor command level.
 The first is speed: a fast machine needs a new command several times per second, while a frontier model takes seconds to minutes to produce one.
-Run in a closed loop on manipulation, a frontier model takes minutes per episode \citep{zhou2026gpt6}, and even a model trained for robot control, the largest RT-2, acts at 1 to 3\,Hz \citep{brohan2023rt2}.
+Run in a closed loop on manipulation, a frontier model takes minutes per episode \citep{zhou2026gpt6}.
 The second is grounding: the model may not know the dynamics well enough to choose motor commands, however long it thinks \citep{weng2026steerable}.
 The two reasons call for different remedies.
 If speed is the obstacle, faster inference, or a slow model above a fast controller \citep{shi2025hirobot,nvidia2025gr00t}, is enough.
