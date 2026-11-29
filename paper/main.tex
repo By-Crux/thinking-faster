@@ -13,6 +13,8 @@
 \usepackage[font=small,labelfont=bf,labelsep=period]{caption}
 \usepackage[numbers,sort&compress]{natbib}
 \usepackage[colorlinks=true,linkcolor=blue!75!black,citecolor=blue!75!black,urlcolor=blue!75!black]{hyperref}
+% DOIs in the bibliography as links (the .bbl only provides \doi if it is not defined).
+\newcommand{\doi}[1]{doi: \href{https://doi.org/#1}{#1}}
 
 % IEEE-style headings: "I. Introduction" centred in small caps, "A. Subsection" in italics, so references read Section V and Section VI-B.
 \makeatletter
