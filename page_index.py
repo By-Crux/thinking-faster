@@ -519,6 +519,10 @@ def render(g):
     fab, ast = (lambda st: R1[f"{st}-fable-frozen"]), (lambda st: R1[f"{st}-astra-frozen"])
     low_free = R1["free-opus-low-deadline"]
     astra_fast_fin = sum(R1[f"{st}-astra-fast-deadline"]["result"] == "finished" for st, _ in SETS)
+    # Finding 1's side-check sentence is prose; these keep it true to the runs.
+    assert all(f(st)["result"] == "finished" for f in (fab, ast) for st in ("bolted", "free"))
+    assert all(f("free-pedal")["result"] != "finished" for f in (fab, ast)) and fab("free-pedal")["restart"]["result"] == "finished"
+    assert not any(R1[f"{st}-{k}"]["result"] == "finished" for st, _ in SETS for k in ("opus-low-deadline", "astra-fast-deadline"))
     side2 = {w: [rows(st, w)[0] for st, _ in SETS] for w in ("fable", "astra")}
     worst_in = min(r["in"] for st, _ in SETS for w in ("opus", "fable", "astra") for r in rows(st, w))
     C3 = {r["run"]: r for r in COST["arm3"]["runs"]}
@@ -796,7 +800,7 @@ def render(g):
 </details>
   <h3 class="sub">Findings</h3>
   <ul class="plain findings">
-    <li><b>The clock is the first obstacle.</b> The same model, prompt and bike went from {frozen} of 9 rides finished to {dead} of 9 when the clock ran. In real time it never got an action in.</li>
+    <li><b>The clock is the first obstacle.</b> The same model, prompt and bike went from {frozen} of 9 rides finished to {dead} of 9 when the clock ran. In real time it never got an action in. The side checks agree: with time frozen, Fable 5.2 and GPT 6.2 Astra each finished both e-bikes and fell on free pedaling, and Fable then finished free pedaling on its restart. Under the deadline, Opus at low effort and Astra in its fast mode finished none of their rides.</li>
     <li><b>Removing the clock is not enough on its own.</b> With unlimited time per step the model rode both e-bikes but fell on every free pedaling ride. Writing a controller and practicing it fixed that: every controller pedals.</li>
     <li><b>Code that practices holds up against a trained policy inside its range.</b> Claude's controllers finished {c_in['bolted']}, {c_in['free']} and {c_in['free-pedal']} of 42 test rides inside the practice range, against {p_in['bolted'][0]}, {p_in['free'][0]} and {p_in['free-pedal'][0]} for PPO, and no trained policy learned to pedal.</li>
     <li><b>Both break beyond the range, in different places.</b> Claude's controllers fall to the hardest shoves. The policies fall on low grip.</li>
