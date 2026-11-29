@@ -3,14 +3,32 @@
 \usepackage[margin=0.75in,columnsep=0.25in]{geometry}
 \usepackage[T1]{fontenc}
 \usepackage[utf8]{inputenc}
-\usepackage{lmodern}
+\usepackage{lmodern}   % for the typewriter face of the listings
+\usepackage{newtxtext,newtxmath}  % Times for text and maths, as in IEEE conference papers
 \usepackage{microtype}
 \usepackage{booktabs}
 \usepackage{graphicx}
 \usepackage{xcolor}
 \usepackage{listings}
+\usepackage[font=small,labelfont=bf,labelsep=period]{caption}
 \usepackage[numbers,sort&compress]{natbib}
-\usepackage[colorlinks=true,linkcolor=black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+\usepackage[colorlinks=true,linkcolor=blue!75!black,citecolor=blue!75!black,urlcolor=blue!75!black]{hyperref}
+
+% IEEE-style headings: "I. Introduction" centred in small caps, "A. Subsection" in italics, so references read Section V and Section VI-B.
+\makeatletter
+\renewcommand\thesection{\Roman{section}}
+\renewcommand\thesubsection{\thesection-\Alph{subsection}}
+\renewcommand\section{\@startsection{section}{1}{\z@}{2.2ex plus 1ex minus .3ex}{1.1ex plus .3ex}{\normalfont\normalsize\centering\scshape}}
+\renewcommand\subsection{\@startsection{subsection}{2}{\z@}{1.8ex plus 1ex minus .3ex}{0.8ex plus .3ex}{\normalfont\normalsize\itshape}}
+\renewcommand\paragraph{\@startsection{paragraph}{4}{\z@}{1.2ex plus .5ex minus .2ex}{-0.6em}{\normalfont\normalsize\bfseries}}
+\renewcommand\@seccntformat[1]{\csname #1@label\endcsname}
+\newcommand\section@label{\thesection.\enskip}
+\newcommand\subsection@label{\Alph{subsection}.\enskip}
+\newcommand\subsubsection@label{\arabic{subsubsection})\enskip}
+% The abstract as a run-in paragraph, "Abstract—" then the text in bold.
+\renewenvironment{abstract}{\noindent\bfseries\textit{Abstract}---\ignorespaces}{\par\vspace{1.5ex}}
+\makeatother
+\renewcommand\labelenumi{\theenumi)}
 % Two columns: let up to three full-width floats share a page, so figures stay near their text.
 \setcounter{dbltopnumber}{3}
 \renewcommand{\dbltopfraction}{0.85}
@@ -26,9 +44,9 @@
 
 \lstset{basicstyle=\ttfamily\scriptsize, breaklines=true, columns=fullflexible, frame=single, framerule=0.3pt, rulecolor=\color{black!25}, xleftmargin=2pt, xrightmargin=2pt}
 
-\title{Thinking Faster: Direct Control vs Code as Policy vs PPO in Fast Dynamics}
-\author{Sam Padilla\\ By Crux}
-\date{November 2026}
+\title{\fontsize{22}{27}\selectfont Thinking Faster: Direct Control vs Code as Policy vs PPO in Fast Dynamics}
+\author{\large Sam Padilla\\ \large By Crux}
+\date{}  % arXiv stamps the date in the margin
 
 \begin{document}
 \maketitle
@@ -46,7 +64,7 @@ In the second arm, code as policy, the same models write a controller and practi
 In the third, PPO trains a policy on the same range.
 On the same 28 held-out rides per controller, Opus's controllers finished 122 of 126 rides inside the practice range against 95 for PPO, and 67 against 55 beyond it.
 They pedal in full circles, while every PPO policy settled on ratcheting the cranks back and forth.
-We show that the clock, not missing knowledge, is what stops direct control on two of three setups, and that writing and practicing code supplies what is still missing on the third, matching or beating PPO on every setup with under a thousandth of its experience.
+We show that the clock, not missing knowledge, is what stops direct control on two of the three setups, and that writing and practicing code is a promising approach to supply what is still missing on the third, matching or beating PPO on every setup with under a thousandth of its experience.
 \end{abstract}
 
 \input{sections/01-introduction}
