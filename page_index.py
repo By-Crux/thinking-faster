@@ -530,6 +530,7 @@ def render(g):
     _dec = [sum(round(a["sim_time"] * 20) for a in x["practice"]) for x in OP]
     prac_dec = (int(min(_dec) / 100) * 100, int(-(-max(_dec) // 100)) * 100)  # rounded outward to hundreds
     BUDGETS = sorted({r["decisions_m"] for r in COST["arm3"]["runs"]})
+    assert max(_dec) * 1000 < min(BUDGETS) * 1e6  # findings: "under a thousandth of the experience"
     FP = REC["fable_pedal"]
     A2C = [x for x in COST["arm2"] if x["model"] == "claude-opus-5-5"]
     def cost_rng(xs, f):
@@ -801,9 +802,7 @@ def render(g):
   <ul class="plain findings">
     <li><b>The clock is the first obstacle.</b> The same model, prompt and bike went from {frozen} of 9 rides finished to {dead} of 9 when the clock ran. In real time it never got an action in. With time frozen, Fable 5.2 and GPT 6.2 Astra each finished both e-bikes too. On the e-bikes, then, these models know enough to ride, and only the clock stops them. All three fell on free pedaling, but Fable then finished it on its restart after working out why it had fallen, the only one to do so in the study.</li>
     <li><b>Removing the clock is not enough on its own.</b> With unlimited time per step the model rode both e-bikes but fell on every free pedaling ride. Writing a controller and practicing it fixed that: every controller pedals. What the model lacked on free pedaling looks less like knowledge it cannot have and more like experience of this bike, which a few dozen practice rides supplied.</li>
-    <li><b>Code that practices holds up against a trained policy inside its range.</b> Claude's controllers finished {c_in['bolted']}, {c_in['free']} and {c_in['free-pedal']} of 42 test rides inside the practice range, against {p_in['bolted'][0]}, {p_in['free'][0]} and {p_in['free-pedal'][0]} for PPO, and no trained policy learned to pedal. PPO's shortfalls look like search problems that a different reward, curriculum or budget might solve; the model's sessions needed none of that tuning.</li>
-    <li><b>Both break beyond the range, in different places.</b> Claude's controllers fall to the hardest shoves. The policies fall on low grip. Each holds where the other breaks.</li>
-    <li><b>Reasoning makes each attempt count.</b> Code as policy matched or beat PPO inside the practice range after {prac_rides[0]} to {prac_rides[1]} practice rides, about {prac_dec[0]:,} to {prac_dec[1]:,} decisions, where PPO trained on {min(BUDGETS)} to {max(BUDGETS)} million. Between rides the model read each one's log, failures included, and reasoned about it before the next.</li>
+    <li><b>Code that practices holds up against a trained policy inside its range, on under a thousandth of the experience.</b> Claude's controllers finished {c_in['bolted']}, {c_in['free']} and {c_in['free-pedal']} of 42 test rides inside the practice range, against {p_in['bolted'][0]}, {p_in['free'][0]} and {p_in['free-pedal'][0]} for PPO, after {prac_rides[0]} to {prac_rides[1]} practice rides, about {prac_dec[0]:,} to {prac_dec[1]:,} decisions, where PPO trained on {min(BUDGETS)} to {max(BUDGETS)} million. Beyond the range both break, and the totals are closer, {sum(c_out.values())} against {sum(p_out[x][0] for x in c_out)}. Between rides the model read each one's log, failures included, and reasoned about it before the next. No trained policy learned to pedal. PPO's shortfalls look like search problems that a different reward, curriculum or budget might solve; the model's sessions needed none of that tuning.</li>
   </ul>
   <h3 class="sub">Limitations</h3>
   <ul class="plain">{"".join(f"<li>{e(x)}</li>" for x in REC["limitations"])}</ul>
