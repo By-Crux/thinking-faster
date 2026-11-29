@@ -198,8 +198,8 @@
   ],
   [
    "Release",
-   "Partly released",
-   "Out: the code at the frozen tag, the prompts, the data and the paper source, and the PPO training logs and gpt-6.2-astra's rides. Still to come: Claude's transcripts, the test-ride logs and the ride videos"
+   "Released",
+   "The code at the frozen tag, the prompts, the data and the paper source on GitHub; every transcript and ride log in the logs bucket; every ride on video"
   ]
  ],
  "limitations": [
@@ -352,7 +352,7 @@
    "crank_back": 0.0,
    "mean_speed": 2.76
   },
-  "replayed_steps": 122,
+  "replayed_steps": 121,
   "replayed_s": 6.1,
   "quotes": [
    {

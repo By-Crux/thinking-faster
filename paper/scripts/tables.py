@@ -2,7 +2,7 @@
 
     python3 paper/scripts/tables.py      # writes paper/generated/*.tex
 
-Reads site/data/{scores,record,runs,cost,training}.json. Not part of the frozen code.
+Reads site/data/{scores,record,runs,cost,training,controller-lines}.json. Not part of the frozen code.
 """
 
 import json
@@ -15,6 +15,7 @@ SCORES = json.loads((D / "scores.json").read_text())
 RUNS = json.loads((D / "runs.json").read_text())
 COST = json.loads((D / "cost.json").read_text())
 TRAIN = json.loads((D / "training.json").read_text())
+LINES = {c["run"]: c for c in json.loads((D / "controller-lines.json").read_text())["controllers"]}
 SETS = [("bolted", "Bolted e-bike"), ("free", "Free e-bike"), ("free-pedal", "Free pedaling")]
 MODEL = {"claude-opus-5-5": "Opus 5.5", "claude-fable-5-2": "Fable 5.2", "gpt-6.2-astra": "gpt-6.2-astra"}
 RES = {"finished": "finished", "fell": "fell", "hit_post": "hit a post", "off_bike": "came off", "timed_out": "out of time"}
@@ -65,8 +66,8 @@ def write(name, body):
 
 
 def arm2_sessions():
-    L = ["\\begin{tabular}{@{}llllrrrrr@{}}", "\\toprule",
-         "Setup & Writer & Ended & Practice & Minutes & Inside & Beyond & Plain ride & Late \\\\", "\\midrule"]
+    L = ["\\begin{tabular}{@{}lllrlrrrrr@{}}", "\\toprule",
+         "Setup & Writer & Ended & Lines & Practice & Minutes & Inside & Beyond & Plain ride & Late \\\\", "\\midrule"]
     for k, (st, name) in enumerate(SETS):
         sess = sorted([s for s in RUNS["arm2"] if s["setup"] == st], key=lambda s: (not s["id"][-1].isdigit(), s["id"]))
         for i, s in enumerate(sess):
@@ -74,7 +75,7 @@ def arm2_sessions():
             writer = f"Opus 5.5, session {s['id'][-1]}" if s["id"][-1].isdigit() else MODEL[s["model"]] + "$^\\dagger$"
             ended = "submitted" if s["ended"] == "submitted" else "all 30 used"
             fin = sum(a["result"] == "finished" for a in s["practice"])
-            L.append(f"{name if i == 0 else ''} & {writer} & {ended} & {fin} of {len(s['practice'])} & {mins(s['wall_min'])} & {sc['in']} & {sc['out']} & {t(sc['plain'])} & {sc['late']} \\\\")
+            L.append(f"{name if i == 0 else ''} & {writer} & {ended} & {LINES[s['id']]['runtime_code_lines']} & {fin} of {len(s['practice'])} & {mins(s['wall_min'])} & {sc['in']} & {sc['out']} & {t(sc['plain'])} & {sc['late']} \\\\")
         if k < 2:
             L.append("\\addlinespace")
     L += ["\\bottomrule", "\\end{tabular}"]

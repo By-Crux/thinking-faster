@@ -27,8 +27,9 @@ Real time & 0 of 3 & 0 of 3 & 0 of 3 & 0 of 9 \\
 \end{table*}
 
 In real time the model never got an action in.
-In all nine rides it made one call, to observe, and no step.
+In all nine rides its first call was to observe.
 It thought for 5.7 to 283 seconds before that call; the call started the clock, and the bike fell on its own 2.2 to 2.55 seconds later, depending on the setup, while the model was still thinking.
+Its one step arrived after the fall.
 The three rides in each setup are identical for that reason.
 
 \begin{figure*}[t]
@@ -67,8 +68,8 @@ One side check went further, and it is the next section.
 One side check went further.
 Claude Fable 5.2, with time frozen, is the only model that finished free pedaling while deciding every step.
 On its first ride it was already pedaling, 4.4 crank turns forward and 0.2 back, and it passed two gates before falling at 9.6 seconds.
-Between the fall and the restart it worked out the cause from the last state it saw.
-In its reasoning, as recorded in the transcript:
+Between the fall and the restart it worked out the cause from its record of the ride.
+In the summary of its reasoning that the transcript records:
 \begin{quote}\small
 I'm reasoning about what actually caused the fall: the waist roll target moved from -0.12 to -0.16 in a single step, which pushed the torso left against the left arm.
 That loaded the grip past its limit, and the sudden torso jolt then twisted the left foot.
@@ -89,7 +90,7 @@ I'm re-riding now, repeating the gate 1 and 2 commands and finishing without tou
 \label{fig:strip-fable}
 \end{figure*}
 
-Because the simulation is deterministic, it replayed its first ride's commands exactly for 122 steps, 6.1 seconds, which is before its first ride had moved the waist at all (7.45 seconds).
+Because the simulation is deterministic, it replayed its first ride's commands exactly for 121 steps, to 6.1 seconds, which is before its first ride had moved the waist at all (7.45 seconds).
 From there it held its waist targets constant to the finish, where on the first ride waist roll had ranged from $-0.30$ to $+0.05$.
 It finished in 15.55 seconds, pedaling 8.1 turns forward and none back (Figure~\ref{fig:strip-fable}).
 The restart was therefore not an independent second try: it began by reproducing the first ride, and changed what came after.
@@ -101,6 +102,7 @@ It is a single run, and Opus's three restarts on the same setup each fell within
 All nine Opus sessions produced a controller.
 Six submitted one and three used all 30 practice rides without submitting, so the code their last ride ran was scored.
 Sessions took 41 to 75 minutes of the six hours allowed.
+Counting only the code that runs during a ride, without blank lines, comments or docstrings, the controllers are 165 to 314 lines on the e-bikes and 372 to 592 on free pedaling (Table~\ref{tab:all-arm2}).
 
 \begin{table*}[t]
 \centering

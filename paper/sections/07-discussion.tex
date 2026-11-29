@@ -26,7 +26,7 @@ What the models lacked on free pedaling looks less like knowledge they cannot ha
 
 \paragraph{Why writing code works.}
 Writing a controller moves the model's thinking out of the control loop.
-In Arm 2 the model still does all the thinking, about an hour of it, but between rides; the loop itself runs the model's code 20 times a second, and no step ran late.
+In Arm 2 the model still does all the thinking, about an hour of it, but between rides; the loop itself runs the model's code 20 times a second, and no step ran late on any test ride.
 Practice also becomes something the model can inspect: it reads each ride's log and frames and runs its own analysis before changing the code.
 RAX reports the same shift as more of an agent's decisions move into code \citep{huang2026rax}.
 Each attempt also counts for far more when a model reasons about it: code as policy matched or beat PPO inside the practice range after 19 to 30 practice rides, about 5{,}200 to 8{,}000 decisions, where PPO trained on 12 to 100 million.
@@ -55,6 +55,6 @@ The miss strengthens the main result rather than weakening it.
 \citet{weng2026steerable} argues that faster inference does not supply dynamics grounding.
 Free pedaling agrees: unlimited time per step was not enough there.
 But under the essay's own restriction, unlimited reasoning and code and no simulator, practice on real rides was enough for the model to write controllers that match a trained policy inside their range.
-The essay names gpt-6.2-astra as lacking dynamics grounding.
+The essay names Astra, the model line of our side-check model gpt-6.2-astra, as lacking dynamics grounding.
 In single runs, Astra with time frozen rode both e-bikes, and its controllers finished 41 of 42 test rides inside the practice range.
 That does not settle the question for the essay's tasks, which are different from ours, but on this one the grounding a model lacks was supplied by a few dozen rides of its own.

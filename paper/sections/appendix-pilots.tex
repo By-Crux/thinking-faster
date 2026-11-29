@@ -41,8 +41,8 @@ The pass marks are quoted from the plan, and the measured values are from the ru
 The plan asked for a Google Cloud machine with at least 64 vCPUs for each training run, a speed measurement, and a new cost estimate.
 The machine was a GCP n2-standard-64 at \$3.11 an hour list price (from the handoff notes, not from a run folder).
 The benchmark (\path{bench/bench_g1.py 64 12}) ran on 24 November 2026 at 17:28 UTC, on the machine in us-central1-a under Ubuntu 24.04.
-It reported physics steps of 2\,ms: 15{,}886 a second on one process, and 606{,}411 a second in total across 64 processes.
-A decision is 50\,ms, or 25 steps, so 64 processes simulate about 24{,}300 decisions a second before any learning; training runs far slower.
+It simulated the G1 alone, without the bike, at its model's default physics step of 2\,ms: 15{,}886 steps a second on one process, and 606{,}411 a second in total across 64 processes.
+A ride steps at 1\,ms, 50 steps a decision, with the bike as well, so this is only an upper bound on simulation speed; training runs far slower.
 In the same session the test suite ran with 184 passing, 6 skipped and 2 failing.
 One failure was a rendering test that needs a display.
 The other was a five-start check of whether the free rider keeps its grip through the starting noise, whose third start differs by floating-point rounding on that processor; over 100 starts the rider kept its grip in 89 on both the Mac and the cloud machine.

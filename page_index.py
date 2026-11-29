@@ -228,6 +228,7 @@ def strip(atts):
 
 
 def arm2_table(runs, rows, table, setups):
+    lines = {c["run"]: c for c in json.loads((HERE / "data/controller-lines.json").read_text())["controllers"]}
     body = []
     for st, name in setups:
         sess = sorted([s for s in runs["arm2"] if s["setup"] == st], key=lambda s: (not s["id"][-1].isdigit(), s["id"]))
@@ -236,9 +237,9 @@ def arm2_table(runs, rows, table, setups):
             late = sum(x["late_steps"] or 0 for x in sc["rides"])
             writer = f'Opus 5.5 · session {s["id"].rsplit("-", 1)[1]}' if s["id"][-1].isdigit() else MODEL[s["model"]] + ' <span class="tagx">side check</span>'
             ended = "Submitted" if s["ended"] == "submitted" else "Used all 30 rides"
-            body.append([name if k == 0 else "", writer, ended, strip(s["practice"]), mins(s["wall_min"]), f'{sc["in"]} of 14', f'{sc["out"]} of 14', secs(sc["plain_time"]), str(late)])
-    return table(["Setup", "Writer", "Ended", "Practice rides", "Session", "Inside", "Beyond", "Plain ride", "Late steps"], body,
-                 "Practice rides: one dot per ride in order, filled if it finished. The writer picks each practice ride's conditions, so these are not a score. Inside and beyond: the 28 test rides, run with no model present.", num_cols=(4, 5, 6, 7, 8))
+            body.append([name if k == 0 else "", writer, ended, str(lines[s["id"]]["runtime_code_lines"]), strip(s["practice"]), mins(s["wall_min"]), f'{sc["in"]} of 14', f'{sc["out"]} of 14', secs(sc["plain_time"]), str(late)])
+    return table(["Setup", "Writer", "Ended", "Code lines", "Practice rides", "Session", "Inside", "Beyond", "Plain ride", "Late steps"], body,
+                 "Code lines: the code the controller runs during a ride, its controller.py and the modules it imports, not counting blank lines, comments and docstrings. Practice rides: one dot per ride in order, filled if it finished. The writer picks each practice ride's conditions, so these are not a score. Inside and beyond: the 28 test rides, run with no model present.", num_cols=(3, 5, 6, 7, 8, 9))
 
 
 def arm3_table(cost, training, rows, table, setups):
@@ -684,7 +685,7 @@ def render(g):
 
 <section class="sec" id="results">
   <h2>Arm 1 · Direct control: the model decides every step</h2>
-  <p>With time frozen between steps, Opus finished {frozen} of 9 first-attempt rides. With three seconds per step it finished {dead}, and in real time {real}. In all nine real-time rides it made one call, to observe, and never a step. It thought for {rt_think[0]:.1f} to {rt_think[1]:.0f} s before that call; the call started the clock, and the bike fell on its own {rt_fall[0]:.1f} to {rt_fall[1]:.2f} s later while the model was still thinking. Under the deadline it rode a little and fell: the best of nine rides passed one gate.</p>
+  <p>With time frozen between steps, Opus finished {frozen} of 9 first-attempt rides. With three seconds per step it finished {dead}, and in real time {real}. In all nine real-time rides its first call was to observe. It thought for {rt_think[0]:.1f} to {rt_think[1]:.0f} s before that call; the call started the clock, and the bike fell on its own {rt_fall[0]:.1f} to {rt_fall[1]:.2f} s later while the model was still thinking. Its one step arrived after the fall. Under the deadline it rode a little and fell: the best of nine rides passed one gate.</p>
   <figure class="panel">
     {arm1_dots(RUNS)}
     <figcaption><b>Figure {next(F)}.</b> Every first ride in Arm 1, by clock and setup. The three scored rides per cell are Claude Opus 5.5 at its highest effort; only the clock changes between rows. The side checks beside them are single rides; under the deadline they ran at low effort. Real time had no side checks. Hover a dot for the ride.</figcaption>
@@ -702,14 +703,14 @@ def render(g):
   <p>In frozen time a ride that fell was restarted once in the same session, without warning, so the model's second ride could use what it saw in the first. The restart is a secondary measure and never replaces the first ride. Opus's three free pedaling restarts each lasted longer than the first try, but none passed a second gate, and all ended by {max(x["sim_time"] for x in ped_restarts):.1f} s.</p>
   <p>Alongside the scored rides we ran single side checks, never pooled with them. <b>Claude Fable 5.2</b>, with time frozen, finished both e-bikes, in {secs(fab("bolted")["sim_time"])} and {secs(fab("free")["sim_time"])}. On free pedaling it passed {fab("free-pedal")["gates"]} gates and fell at {secs(fab("free-pedal")["sim_time"])}, then finished on its one restart in {secs(fab("free-pedal")["restart"]["sim_time"])}: the only free pedaling finish by any model riding step by step. <b>gpt-6.2-astra</b>, with time frozen and no restart, finished both e-bikes in {secs(ast("bolted")["sim_time"])} and {secs(ast("free")["sim_time"])} and fell at {secs(ast("free-pedal")["sim_time"])} on free pedaling; on its fastest setting under the deadline it finished {astra_fast_fin} of 3. <b>Opus at low effort</b>, under the deadline, passed all {low_free["gates"]} gates on the free e-bike before falling at {secs(low_free["sim_time"])}, further than any deadline ride at its highest effort. Told that a shove was coming, Opus in frozen time finished after a 150 N shove on both e-bikes; at 300 N it hit a post on the bolted e-bike, and its free e-bike ride came off before the shove landed.</p>
   <h3 class="sub">Fable 5.2 pedals the course</h3>
-  <p>Claude Fable 5.2 is the only model that finished free pedaling while deciding every step. On its first ride it was already pedaling, {FP["first"]["crank_fwd"]:.1f} crank turns forward and {FP["first"]["crank_back"]:.1f} back, and it passed two gates before falling at {secs(FP["first"]["end_s"])}. Between the fall and the restart it worked out the cause from the last state it saw. Because the simulation is deterministic, it replayed its first ride's commands exactly for {FP["replayed_steps"]} steps ({FP["replayed_s"]:.1f} s), then rode the rest without touching its waist, and finished in {secs(FP["restart"]["end_s"])}, pedaling {FP["restart"]["crank_fwd"]:.1f} turns forward and none back. It is a single side-check run. Opus's three restarts on the same setup each fell within {max(x["sim_time"] for x in ped_restarts):.0f} s.</p>
+  <p>Claude Fable 5.2 is the only model that finished free pedaling while deciding every step. On its first ride it was already pedaling, {FP["first"]["crank_fwd"]:.1f} crank turns forward and {FP["first"]["crank_back"]:.1f} back, and it passed two gates before falling at {secs(FP["first"]["end_s"])}. Between the fall and the restart it worked out the cause from its record of the ride. Because the simulation is deterministic, it replayed its first ride's commands exactly for {FP["replayed_steps"]} steps, to {FP["replayed_s"]:.1f} s, then rode the rest without touching its waist, and finished in {secs(FP["restart"]["end_s"])}, pedaling {FP["restart"]["crank_fwd"]:.1f} turns forward and none back. It is a single side-check run. Opus's three restarts on the same setup each fell within {max(x["sim_time"] for x in ped_restarts):.0f} s.</p>
   <figure class="panel">
     <div class="vgrid two">
       {vid(V + "arm1-free-pedal-fable.mp4", V + "arm1-free-pedal-fable.jpg", "First ride", None, f"Fell at {secs(FP['first']['end_s'])}", False, "Fable 5.2, free pedaling, time frozen. Labels mark the waist commands it later blamed for the fall.")}
       {vid(V + "arm1-free-pedal-fable-restart.mp4", V + "arm1-free-pedal-fable-restart.jpg", "Restart, same session", None, f"Finished in {secs(FP['restart']['end_s'])}", True, "Labels mark the replay of the first ride and the moment it ends, at 6.1 s; after that it holds its waist still.")}
     </div>
     <div class="quotes">
-      <div class="quotes-head">From Fable's reasoning between the fall and the restart, as recorded in its transcript</div>
+      <div class="quotes-head">From the summary of Fable's reasoning between the fall and the restart, as its transcript records it</div>
       {"".join(f'<blockquote>{e(q["text"])}</blockquote>' for q in FP["quotes"])}
     </div>
     <figcaption><b>Figure {next(F)}.</b> The only step-by-step free pedaling finish in the study. Both clips are re-simulated from the ride logs.</figcaption>
@@ -804,7 +805,7 @@ def render(g):
   <h3 class="sub">Limitations</h3>
   <ul class="plain">{"".join(f"<li>{e(x)}</li>" for x in REC["limitations"])}</ul>
   <p class="small muted">Five predictions were fixed, and the code frozen, before any scored run. How each one turned out, and every change made after the freeze, are in the <a href="full-record.html#predictions">full record</a>.</p>
-  <p><a href="full-record.html">Full record</a> · <a href="data/results.csv">results.csv</a> · <a href="data/results.json">results.json</a></p>
+  <p><a href="full-record.html">Full record</a> · <a href="videos.html">Every ride, on video</a> · <a href="data/results.csv">results.csv</a> · <a href="data/results.json">results.json</a></p>
 </section>
 
 <section class="sec">

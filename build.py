@@ -280,7 +280,7 @@ def index():
       f"Same prompt, model and bike: {dead_n} of 9 with three seconds per step, {real_n} of 9 in real time. With unlimited time per step it finished all three bolted rides and two of three on the free e-bike.",
       "Measured · 3 rides per cell")}
 {card("In real time, it never gets a move in.", "2.5 s", "until the bike falls on its own",
-      f"In all nine real-time rides the model made one call, to observe, which started the clock, and never a step. Before that call it thought for 5.7 to 283 s.",
+      f"In all nine real-time rides the model's first call was to observe, which started the clock. Before that call it thought for 5.7 to 283 s, and its one step arrived after the fall.",
       "Measured · 9 rides")}
 {card("Pedaling is where knowing the bike still matters.", "0 of 3", "frozen-time rides on free pedaling",
       "With all the time it wanted, the model fell or came off within 4.5 s every time. The same model, writing and practicing a controller, pedaled the course in every session.",

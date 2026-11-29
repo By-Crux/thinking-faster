@@ -60,7 +60,7 @@ Later, we made the robot's own parts solid as well.
 The check itself ran on the night of 22 to 23 November 2026 with \path{scripts/overlap_check.py}.
 It replayed each ride from its logged trajectory and recorded the deepest point at which the robot's collision shapes went into the bike's frame, fork, motor or wheels, and where and when.
 It covered 74 rides: all 39 of the first study's Arm 1 rides, and five of the 28 test rides for each of its seven final Arm 2 and Arm 3 controllers.
-The rule, fixed before the check, was that more than 2\,cm in a finished Arm 2 or Arm 3 ride meant the bike had to be made solid.
+The rule, set while the check was running and before its Arm 2 and Arm 3 results were in, was that more than 2\,cm in a finished Arm 2 or Arm 3 ride meant the bike had to be made solid.
 In finished rides, Claude's controllers went at most 0.1\,cm into the bike.
 The trained policies went 8.1\,cm on the bolted e-bike (a knee into the motor), 3.0\,cm on the free e-bike (a hip into the frame) and 3.5\,cm on free pedaling (a wrist into the fork), the same to the millimetre across test rides and at the same moment, so it was part of how they had learned to ride.
 Arm 1 went up to 3.4\,cm on the free e-bike, a wrist into the fork in 3 of its 10 finished rides, and not at all on the bolted e-bike.

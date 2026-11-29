@@ -2,7 +2,8 @@
 \label{sec:intro}
 
 Two reasons are usually given for why large language models do not control machines at the level of motor commands.
-The first is speed: a fast machine needs a new command every few tens of milliseconds, and a frontier model takes seconds to minutes to produce one \citep{brohan2023rt2,zhou2026gpt6}.
+The first is speed: a fast machine needs a new command every few tens of milliseconds, and a frontier model takes seconds to minutes to produce one.
+Run in a closed loop on manipulation, a frontier model takes minutes per episode \citep{zhou2026gpt6}, and even a model trained for robot control, the largest RT-2, acts at 1 to 3\,Hz \citep{brohan2023rt2}.
 The second is grounding: the model may not know the dynamics well enough to choose motor commands, however long it thinks \citep{weng2026steerable}.
 The two reasons call for different remedies.
 If speed is the obstacle, faster inference, or a slow model above a fast controller \citep{shi2025hirobot,nvidia2025gr00t}, is enough.
@@ -20,7 +21,7 @@ The last two are scored on the same 28 held-out rides, half of them inside the c
 \begin{figure*}[t]
 \centering
 \includegraphics[width=\linewidth]{figures/arm1-grid.pdf}
-\caption{Arm 1: every first ride, by clock and setup, the model choosing joint targets every 50\,ms.
+\caption{Arm 1: every first ride except the shove checks, by clock and setup, the model choosing joint targets every 50\,ms.
   The three scored rides per cell are Claude Opus 5.5 at its highest reasoning effort; only the clock changes between rows.
   The side checks beside them are single rides, at low effort under the deadline; real time had none.
   Filled: finished.

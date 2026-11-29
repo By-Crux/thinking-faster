@@ -1,0 +1,464 @@
+{
+ "source": "runs/arm2/<run>/submitted/code, exported by paper/scripts/controller_lines.py",
+ "controllers": [
+  {
+   "run": "solid-bolted-1",
+   "model": "opus",
+   "setup": "bolted",
+   "controller_lines": 289,
+   "controller_code_lines": 213,
+   "runtime_files": 1,
+   "runtime_lines": 289,
+   "runtime_code_lines": 213,
+   "python_files": 3,
+   "total_lines": 468,
+   "total_code_lines": 350,
+   "python": [
+    {
+     "file": "build_steer_table.py",
+     "lines": 155,
+     "code_lines": 114,
+     "runtime": false
+    },
+    {
+     "file": "controller.py",
+     "lines": 289,
+     "code_lines": 213,
+     "runtime": true
+    },
+    {
+     "file": "g1kin.py",
+     "lines": 24,
+     "code_lines": 23,
+     "runtime": false
+    }
+   ],
+   "other_files": [
+    {
+     "file": "arm_fit.json",
+     "bytes": 1527
+    },
+    {
+     "file": "steer_fit.npy",
+     "bytes": 232
+    },
+    {
+     "file": "steer_table.json",
+     "bytes": 14335
+    }
+   ]
+  },
+  {
+   "run": "solid-bolted-2",
+   "model": "opus",
+   "setup": "bolted",
+   "controller_lines": 304,
+   "controller_code_lines": 222,
+   "runtime_files": 1,
+   "runtime_lines": 304,
+   "runtime_code_lines": 222,
+   "python_files": 1,
+   "total_lines": 304,
+   "total_code_lines": 222,
+   "python": [
+    {
+     "file": "controller.py",
+     "lines": 304,
+     "code_lines": 222,
+     "runtime": true
+    }
+   ],
+   "other_files": []
+  },
+  {
+   "run": "solid-bolted-3",
+   "model": "opus",
+   "setup": "bolted",
+   "controller_lines": 195,
+   "controller_code_lines": 137,
+   "runtime_files": 3,
+   "runtime_lines": 366,
+   "runtime_code_lines": 265,
+   "python_files": 4,
+   "total_lines": 409,
+   "total_code_lines": 307,
+   "python": [
+    {
+     "file": "anal.py",
+     "lines": 43,
+     "code_lines": 42,
+     "runtime": false
+    },
+    {
+     "file": "controller.py",
+     "lines": 195,
+     "code_lines": 137,
+     "runtime": true
+    },
+    {
+     "file": "estimator.py",
+     "lines": 65,
+     "code_lines": 45,
+     "runtime": true
+    },
+    {
+     "file": "path.py",
+     "lines": 106,
+     "code_lines": 83,
+     "runtime": true
+    }
+   ],
+   "other_files": []
+  },
+  {
+   "run": "solid-free-1",
+   "model": "opus",
+   "setup": "free",
+   "controller_lines": 404,
+   "controller_code_lines": 314,
+   "runtime_files": 1,
+   "runtime_lines": 404,
+   "runtime_code_lines": 314,
+   "python_files": 1,
+   "total_lines": 404,
+   "total_code_lines": 314,
+   "python": [
+    {
+     "file": "controller.py",
+     "lines": 404,
+     "code_lines": 314,
+     "runtime": true
+    }
+   ],
+   "other_files": [
+    {
+     "file": "armfit_v1.json",
+     "bytes": 1767
+    },
+    {
+     "file": "armtable.json",
+     "bytes": 4792
+    }
+   ]
+  },
+  {
+   "run": "solid-free-2",
+   "model": "opus",
+   "setup": "free",
+   "controller_lines": 240,
+   "controller_code_lines": 165,
+   "runtime_files": 1,
+   "runtime_lines": 240,
+   "runtime_code_lines": 165,
+   "python_files": 1,
+   "total_lines": 240,
+   "total_code_lines": 165,
+   "python": [
+    {
+     "file": "controller.py",
+     "lines": 240,
+     "code_lines": 165,
+     "runtime": true
+    }
+   ],
+   "other_files": []
+  },
+  {
+   "run": "solid-free-3",
+   "model": "opus",
+   "setup": "free",
+   "controller_lines": 364,
+   "controller_code_lines": 265,
+   "runtime_files": 1,
+   "runtime_lines": 364,
+   "runtime_code_lines": 265,
+   "python_files": 2,
+   "total_lines": 479,
+   "total_code_lines": 344,
+   "python": [
+    {
+     "file": "controller.py",
+     "lines": 364,
+     "code_lines": 265,
+     "runtime": true
+    },
+    {
+     "file": "fit_arm_ik.py",
+     "lines": 115,
+     "code_lines": 79,
+     "runtime": false
+    }
+   ],
+   "other_files": [
+    {
+     "file": "fk_samples.pkl",
+     "bytes": 247865
+    },
+    {
+     "file": "ik_table.pkl",
+     "bytes": 11791
+    },
+    {
+     "file": "steer_fit.npy",
+     "bytes": 256
+    },
+    {
+     "file": "steer_geom.pkl",
+     "bytes": 373
+    }
+   ]
+  },
+  {
+   "run": "solid-free-pedal-1",
+   "model": "opus",
+   "setup": "free-pedal",
+   "controller_lines": 326,
+   "controller_code_lines": 257,
+   "runtime_files": 3,
+   "runtime_lines": 486,
+   "runtime_code_lines": 372,
+   "python_files": 4,
+   "total_lines": 668,
+   "total_code_lines": 524,
+   "python": [
+    {
+     "file": "build_tables.py",
+     "lines": 182,
+     "code_lines": 152,
+     "runtime": false
+    },
+    {
+     "file": "controller.py",
+     "lines": 326,
+     "code_lines": 257,
+     "runtime": true
+    },
+    {
+     "file": "fastfk.py",
+     "lines": 51,
+     "code_lines": 33,
+     "runtime": true
+    },
+    {
+     "file": "g1kin.py",
+     "lines": 109,
+     "code_lines": 82,
+     "runtime": true
+    }
+   ],
+   "other_files": [
+    {
+     "file": "tables.npz",
+     "bytes": 34116
+    }
+   ]
+  },
+  {
+   "run": "solid-free-pedal-2",
+   "model": "opus",
+   "setup": "free-pedal",
+   "controller_lines": 287,
+   "controller_code_lines": 225,
+   "runtime_files": 3,
+   "runtime_lines": 663,
+   "runtime_code_lines": 516,
+   "python_files": 3,
+   "total_lines": 663,
+   "total_code_lines": 516,
+   "python": [
+    {
+     "file": "controller.py",
+     "lines": 287,
+     "code_lines": 225,
+     "runtime": true
+    },
+    {
+     "file": "kin.py",
+     "lines": 221,
+     "code_lines": 170,
+     "runtime": true
+    },
+    {
+     "file": "nav.py",
+     "lines": 155,
+     "code_lines": 121,
+     "runtime": true
+    }
+   ],
+   "other_files": []
+  },
+  {
+   "run": "solid-free-pedal-3",
+   "model": "opus",
+   "setup": "free-pedal",
+   "controller_lines": 664,
+   "controller_code_lines": 503,
+   "runtime_files": 2,
+   "runtime_lines": 778,
+   "runtime_code_lines": 592,
+   "python_files": 2,
+   "total_lines": 778,
+   "total_code_lines": 592,
+   "python": [
+    {
+     "file": "controller.py",
+     "lines": 664,
+     "code_lines": 503,
+     "runtime": true
+    },
+    {
+     "file": "g1kin.py",
+     "lines": 114,
+     "code_lines": 89,
+     "runtime": true
+    }
+   ],
+   "other_files": []
+  },
+  {
+   "run": "solid-bolted-fable",
+   "model": "fable",
+   "setup": "bolted",
+   "controller_lines": 335,
+   "controller_code_lines": 229,
+   "runtime_files": 1,
+   "runtime_lines": 335,
+   "runtime_code_lines": 229,
+   "python_files": 1,
+   "total_lines": 335,
+   "total_code_lines": 229,
+   "python": [
+    {
+     "file": "controller.py",
+     "lines": 335,
+     "code_lines": 229,
+     "runtime": true
+    }
+   ],
+   "other_files": []
+  },
+  {
+   "run": "solid-free-fable",
+   "model": "fable",
+   "setup": "free",
+   "controller_lines": 452,
+   "controller_code_lines": 347,
+   "runtime_files": 1,
+   "runtime_lines": 452,
+   "runtime_code_lines": 347,
+   "python_files": 1,
+   "total_lines": 452,
+   "total_code_lines": 347,
+   "python": [
+    {
+     "file": "controller.py",
+     "lines": 452,
+     "code_lines": 347,
+     "runtime": true
+    }
+   ],
+   "other_files": [
+    {
+     "file": "backup_v13.txt",
+     "bytes": 99
+    },
+    {
+     "file": "backup_v19.txt",
+     "bytes": 99
+    },
+    {
+     "file": "backup_v26.txt",
+     "bytes": 99
+    }
+   ]
+  },
+  {
+   "run": "solid-free-pedal-fable",
+   "model": "fable",
+   "setup": "free-pedal",
+   "controller_lines": 458,
+   "controller_code_lines": 352,
+   "runtime_files": 1,
+   "runtime_lines": 458,
+   "runtime_code_lines": 352,
+   "python_files": 1,
+   "total_lines": 458,
+   "total_code_lines": 352,
+   "python": [
+    {
+     "file": "controller.py",
+     "lines": 458,
+     "code_lines": 352,
+     "runtime": true
+    }
+   ],
+   "other_files": []
+  },
+  {
+   "run": "solid-bolted-astra",
+   "model": "astra",
+   "setup": "bolted",
+   "controller_lines": 151,
+   "controller_code_lines": 109,
+   "runtime_files": 1,
+   "runtime_lines": 151,
+   "runtime_code_lines": 109,
+   "python_files": 1,
+   "total_lines": 151,
+   "total_code_lines": 109,
+   "python": [
+    {
+     "file": "controller.py",
+     "lines": 151,
+     "code_lines": 109,
+     "runtime": true
+    }
+   ],
+   "other_files": []
+  },
+  {
+   "run": "solid-free-astra",
+   "model": "astra",
+   "setup": "free",
+   "controller_lines": 194,
+   "controller_code_lines": 161,
+   "runtime_files": 1,
+   "runtime_lines": 194,
+   "runtime_code_lines": 161,
+   "python_files": 1,
+   "total_lines": 194,
+   "total_code_lines": 161,
+   "python": [
+    {
+     "file": "controller.py",
+     "lines": 194,
+     "code_lines": 161,
+     "runtime": true
+    }
+   ],
+   "other_files": []
+  },
+  {
+   "run": "solid-free-pedal-astra",
+   "model": "astra",
+   "setup": "free-pedal",
+   "controller_lines": 148,
+   "controller_code_lines": 116,
+   "runtime_files": 1,
+   "runtime_lines": 148,
+   "runtime_code_lines": 116,
+   "python_files": 1,
+   "total_lines": 148,
+   "total_code_lines": 116,
+   "python": [
+    {
+     "file": "controller.py",
+     "lines": 148,
+     "code_lines": 116,
+     "runtime": true
+    }
+   ],
+   "other_files": []
+  }
+ ]
+}

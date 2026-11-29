@@ -216,7 +216,7 @@ def render(g):
 <div class="top">
 <a class="back" href="index.html">&larr; Back to the project page</a>
 <h1>Every ride</h1>
-<p>Each ride of the study, filmed from behind the rider: {n_up} of {len(clips)} clips are up so far, the rest are marked "Clip coming".</p>
+<p>Each ride of the study, filmed from behind the rider{"." if n_up == len(clips) else f': {n_up} of {len(clips)} clips are up so far, the rest are marked "Clip coming".'}</p>
 {toc}
 </div>
 <main>

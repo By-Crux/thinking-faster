@@ -27,7 +27,7 @@ Our first arm asks how much of the obstacle is speed by taking the clock away.
 
 \paragraph{The grounding view.}
 \citet{weng2026steerable} argues that knowing where things are is not knowing how they move, and that faster inference does not supply the second: a policy acquires it through its own closed-loop interaction, or a controller builds it in through explicit physical modelling.
-The essay names gpt-6.2-astra, one of our side-check models, as having the first kind of grounding but not the second.
+The essay names Astra, the model line of gpt-6.2-astra, one of our side-check models, as having the first kind of grounding but not the second.
 It proposes a test in which unlimited reasoning time and code generation are allowed but calling a simulator, including through model-predictive control or hand-written dynamics rollouts, is not.
 Our second arm runs under the same restriction: the model practices only on real rides.
 Our design puts the essay's claim to a direct test in the first arm, where the model gets unlimited time but no practice, and in the second, where it gets practice but no simulator.

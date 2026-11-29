@@ -18,4 +18,5 @@ for name, f in (("first ride", "trajectory.npz"), ("restart", "restart/trajector
     else:
         n = min(len(first), len(z["targets"])); same = np.all(np.isclose(first[:n], z["targets"][:n], atol=1e-6), axis=1)
         div = int(np.argmin(same)) if not same.all() else n
-        print(f"  restart targets identical to the first ride for the first {div} of {n} steps (t = {z['time'][div]:.2f} s)")
+        # row 0 of targets is the starting pose, not a command: the replayed commands are rows 1 to div - 1
+        print(f"  restart replayed the first ride's commands exactly for {div - 1} steps; they differ from t = {z['time'][div]:.2f} s")
