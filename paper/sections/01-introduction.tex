@@ -35,15 +35,18 @@ We find three things.
     They place the feet on the crank circle by inverse kinematics, on the robot's link lengths, which the model recalled from memory with no model file to read.
     What the model lacked on free pedaling does not seem to be geospatial understanding, grounding in the bike's dynamics, or even understanding of the G1's kinematics.
     Instead, it seems to be experience of the activity, which a few dozen practice rides supplied.
-  \item \textbf{Code that practices holds up against a standard PPO baseline inside its range, on under a thousandth of the experience.} Inside the practice range the model's controllers finished 42, 39 and 41 of 42 test rides on the three setups, against 42, 12 and 41 for PPO, after 19 to 30 practice rides, about 5{,}200 to 8{,}000 decisions, where PPO trained on 12 to 100 million.
+  \item \textbf{Code that practices holds up against a standard PPO baseline inside its range, on under a thousandth of the experience.} Inside the practice range the model's controllers finished 42, 39 and 41 of 42 test rides on the three setups, 
+    against 42, 12 and 41 for PPO, after 19 to 30 practice rides, about 5{,}200 to 8{,}000 decisions, where PPO trained on 12 to 100 million.
     Beyond the range both break, and the totals are closer, 67 against 55.
     Between rides the model read each one's log, failures included, and reasoned about it before the next.
     Two of three PPO seeds never learned the middle setup in their budget.
     On free pedaling every policy, including one given a hint toward a pedal stroke, finished the course by ratcheting instead of pedaling, rocking the cranks back and forth so the freewheel passes each forward push to the wheel: our reward pays for progress and never asked for full circles.
-    These look like problems of reward and search that a reward against ratcheting, a curriculum or more seeds might solve; the model's sessions needed none of that tuning.
+    These are problems of reward and search that a reward against ratcheting, a curriculum or more seeds might solve; the model's sessions needed none of that tuning.
 \end{enumerate}
 Each controller the model wrote took one session of 41 to 75 minutes, at an estimated 13 to 28 dollars at API prices.
 Each trained policy took 3 to 39 hours on a 64-vCPU cloud machine that ran two trainings at a time, at 5 to 71 dollars of its list price.
 That is simulation on CPUs; a simulator that runs thousands of rides in parallel on one GPU \citep{zakka2025playground} would cut the hours and dollars, though not the decisions.
 
-Our contributions are: (1) a design that separates speed from grounding by holding the model, prompt and task fixed and changing only the clock; (2) five predictions fixed, and the code frozen, before any scored run, with the ones that failed and every later change reported; (3) a like-for-like comparison of a model-written controller and a trained policy on the same held-out rides, inside and beyond a shared practice range, including which rides each one fails; and (4) the code, prompts and data behind every number, released with the project page (Section~\ref{sec:repro}).
+Our contributions are: (1) a design that separates speed from grounding by holding the model, prompt and task fixed and changing only the clock; (2) a like-for-like comparison of a model-written controller and a trained 
+policy on the same held-out rides, inside and beyond a shared practice range, including which rides each one fails; and (3) the code, prompts and data behind every number, released with the 
+project page (Section~\ref{sec:repro}).
