@@ -181,8 +181,8 @@ def render(g):
                   + grid([c for c in test if c["setup"] == st and c["ppo"]]))
 
     toc = ('<ul class="plain toc">'
-           f'<li><a href="#arm1">Arm 1: direct control</a> <span class="muted">({len(arm1)} clips: every ride and restart)</span></li>'
-           f'<li><a href="#practice">Arm 2: practice</a> <span class="muted">({len(prac)} clips, one per session)</span></li>'
+           f'<li><a href="#arm1">Arm 1 · Direct control</a> <span class="muted">({len(arm1)} clips, every ride and restart)</span></li>'
+           f'<li><a href="#practice">Arm 2 · Practice</a> <span class="muted">({len(prac)} clips, one per session)</span></li>'
            f'<li><a href="#test">Plain test rides</a> <span class="muted">({len(test)} clips, one per scored controller)</span></li></ul>')
     return f"""<!doctype html>
 <html lang="en">
@@ -220,12 +220,12 @@ def render(g):
 {toc}
 </div>
 <main>
-<section class="sec" id="arm1"><h2>Arm 1: direct control</h2>
+<section class="sec" id="arm1"><h2>Arm 1 · Direct control</h2>
 <p class="muted small">Every ride and every restart, by setup and clock. Scored rides first, then the side checks.</p>
 {"".join(s1)}
 </section>
-<section class="sec" id="practice"><h2>Arm 2: practice</h2>
-<p class="muted small">One clip per session: every practice attempt side by side.</p>
+<section class="sec" id="practice"><h2>Arm 2 · Practice</h2>
+<p class="muted small">One clip per session, with every practice attempt side by side.</p>
 {s2}
 </section>
 <section class="sec" id="test"><h2>Plain test rides</h2>

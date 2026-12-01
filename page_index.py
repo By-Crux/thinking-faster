@@ -115,9 +115,9 @@ def training_figure(g):
         s.append("</svg>")
         out.append(f'<div class="fig-col">{"".join(s)}</div>')
     legend = (f'<div class="fig-note"><span style="color:{C_CLAUDE};font-weight:600">● Code as policy</span>, one dot per session '
-              f'(<span style="color:#d9822b;font-weight:600">●</span> Fable and <span style="color:#2a9d8f;font-weight:600">●</span> GPT 6.2 Astra side checks): '
+              f'(<span style="color:#d9822b;font-weight:600">●</span> Fable and <span style="color:#2a9d8f;font-weight:600">●</span> GPT 6.2 Astra side checks), shows '
               f'test rides finished inside the range, placed at the decisions it practiced on. '
-              f'<span style="color:#2e2e38;font-weight:600">━ PPO</span>, one line per seed: training rides finished (last 5,000), the hinted seed dashed, '
+              f'<span style="color:#2e2e38;font-weight:600">━ PPO</span>, one line per seed, shows training rides finished (last 5,000), the hinted seed dashed, '
               f'and <span style="color:#8a8a99;font-weight:600">●</span> its test rides finished inside the range at the end of its budget.</div>')
     return '<div class="fig-cols three">' + "".join(out) + "</div>" + legend
 
@@ -243,7 +243,7 @@ def arm2_table(runs, rows, table, setups):
             ended = "Submitted" if s["ended"] == "submitted" else "Used all 30 rides"
             body.append([name if k == 0 else "", writer, ended, str(lines[s["id"]]["runtime_code_lines"]), strip(s["practice"]), mins(s["wall_min"]), f'${usd[s["id"]]:.0f}' if usd.get(s["id"]) is not None else "", f'{sc["in"]} of 14', f'{sc["out"]} of 14', secs(sc["plain_time"]), str(late)])
     return table(["Setup", "Writer", "Ended", "Code lines", "Practice rides", "Session", "Est. cost", "Inside", "Beyond", "Plain ride", "Late steps"], body,
-                 "Code lines: the code the controller runs during a ride, its controller.py and the modules it imports, not counting blank lines, comments and docstrings. Practice rides: one dot per ride in order, filled if it finished. The writer picks each practice ride's conditions, so these are not a score. Est. cost: Claude Code's estimate at API list prices; for GPT 6.2 Astra, whose tool logs tokens but no dollars, its tokens at OpenAI's list price. Inside and beyond: the 28 test rides, run with no model present.", num_cols=(3, 5, 6, 7, 8, 9, 10))
+                 "Code lines count the code the controller runs during a ride, its controller.py and the modules it imports, not counting blank lines, comments and docstrings. Practice rides show one dot per ride in order, filled if it finished. The writer picks each practice ride's conditions, so these are not a score. Est. cost is Claude Code's estimate at API list prices, or for GPT 6.2 Astra, whose tool logs tokens but no dollars, its tokens at OpenAI's list price. Inside and beyond are the 28 test rides, run with no model present.", num_cols=(3, 5, 6, 7, 8, 9, 10))
 
 
 def kin_table(table, setups):
@@ -261,7 +261,7 @@ def kin_table(table, setups):
                          f'{k["leg_links_matched"]} of 12', f'{k["arm_links_matched"]} of 14', use,
                          f'ride {k["geometry_from_ride"]}' if k.get("geometry_from_ride") else ""])
     return table(["Setup", "Controller", "Leg links", "Arm links", "Uses the G1's geometry", "Since practice"], body,
-                 "Link offsets of the published Unitree G1 model (MuJoCo Menagerie) found among each controller's numbers, every nonzero component to 1e-9. Ten or more links counts as carrying the geometry; by chance a controller matches two at most. No controller carries the robot's masses or inertias. Since practice: the first practice ride whose code carried the geometry. Each name links to the controller's code.", num_cols=(2, 3, 5))
+                 "Link offsets of the published Unitree G1 model (MuJoCo Menagerie) found among each controller's numbers, every nonzero component to 1e-9. Ten or more links counts as carrying the geometry; by chance a controller matches two at most. No controller carries the robot's masses or inertias. Since practice gives the first practice ride whose code carried the geometry. Each name links to the controller's code.", num_cols=(2, 3, 5))
 
 
 def arm3_table(cost, training, rows, table, setups):
@@ -275,7 +275,7 @@ def arm3_table(cost, training, rows, table, setups):
             body.append([name if k == 0 else "", lab, f'{c["decisions_m"]}M', f'{c["training_rides_finished"]:,} of {c["training_rides"]:,}', f"{last:.1f}%",
                          f'{c["wall_h"]:.1f} h', f'${c["cost_usd"]:.0f}', f'{r["in"]} of 14', f'{r["out"]} of 14', secs(r["plain_time"]) if r["plain_time"] else "did not finish"])
     return table(["Setup", "Policy", "Decisions", "Training rides finished", "Last 5,000", "Training", "Machine cost", "Inside", "Beyond", "Plain ride"], body,
-                 "Training rides finished: all training rides, and the share of the last 5,000. Machine cost: the cloud machine's list price for the hours each run held, with two runs sharing it. Inside and beyond: the same 28 test rides as Arm 2.", num_cols=(2, 3, 4, 5, 6, 7, 8, 9))
+                 "Training rides finished counts all training rides, with the share of the last 5,000. Machine cost is the cloud machine's list price for the hours each run held, with two runs sharing it. Inside and beyond are the same 28 test rides as Arm 2.", num_cols=(2, 3, 4, 5, 6, 7, 8, 9))
 
 
 def setup_fig(mount, alt):
@@ -318,7 +318,7 @@ def rider_diagram(arm):
         s += [box(18, 62, 120, 56, "Claude", "#ebe9fc", A, A), sim,
               arrow(140, 78, 266, 78), txt(204, 70, "step: joint targets"),
               arrow(266, 104, 142, 104), txt(204, 124, "observe: state"),
-              txt(200, 165, "every 50 ms of sim time, under three clocks:", 12.5),
+              txt(200, 165, "every 50 ms of sim time, under three clocks", 12.5),
               txt(200, 185, "frozen · 3 s per step · real time", 13, INKc)]
     elif arm == 2:
         s += [box(18, 14, 120, 44, "Claude", "#ebe9fc", A, A), box(18, 96, 150, 50, "control(state)", "#fff", A, INKc, True), sim,
@@ -429,7 +429,7 @@ def range_figure(scores):
     o.append(svg_text(312, ly + 2, "test ride beyond it", 12, fill=MUTED))
     o.append(svg_text(0, ly + 26, "×n: test rides at that value. Every test shove is ridden from both sides, at 2 s or 5 s into the ride;", 12, fill=MUTED))
     o.append(svg_text(0, ly + 44, "in practice a shove can come from either side at any time.", 12, fill=MUTED))
-    o.append(svg_text(0, ly + 62, f"Not shown: one plain ride inside the range, and {n_comb} combined rides beyond it (200 N, 12 kg and grip 0.6 at once).", 12, fill=MUTED))
+    o.append(svg_text(0, ly + 62, f"One plain ride inside the range and {n_comb} combined rides beyond it (200 N, 12 kg and grip 0.6 at once) are not shown.", 12, fill=MUTED))
     o.append("</svg>")
     return "".join(o)
 
@@ -517,7 +517,7 @@ def scoreboard(g, runs):
     o.append(f'<rect x="120" y="{ly - 11}" width="110" height="14" rx="3" fill="url(#sharegrad)"/>')
     o.append(svg_text(236, ly, "100%", 11, fill=MUTED, mono=True))
     o.append(svg_text(296, ly, "* finished on its one restart, after a fall", 11.5, fill=MUTED))
-    o.append(svg_text(0, ly + 20, "–  not ridden: direct control never rode the 28 test rides. Side checks are single runs.", 11.5, fill=MUTED))
+    o.append(svg_text(0, ly + 20, "–  not ridden, since direct control never rode the 28 test rides. Side checks are single runs.", 11.5, fill=MUTED))
     o.append("</svg>")
     return "".join(o)
 
@@ -633,18 +633,18 @@ def render(g):
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Thinking Faster: Direct Control vs Code as Policy vs PPO in Fast Dynamics</title>
-<meta name="description" content="A simulated humanoid rides a bicycle through a slalom three ways: a frontier model choosing every joint target, code the model wrote and practiced, and a PPO policy. Sam Padilla, By Crux.">
+<meta name="description" content="A simulated humanoid rides a bicycle through a slalom, driven by a frontier model choosing every joint target, by code the model wrote and practiced, or by a PPO policy. Sam Padilla, By Crux.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://by-crux.github.io/thinking-faster/">
 <meta property="og:title" content="Thinking Faster: Direct Control vs Code as Policy vs PPO in Fast Dynamics">
-<meta property="og:description" content="A simulated humanoid rides a bicycle through a slalom three ways: a frontier model choosing every joint target, code the model wrote and practiced, and a PPO policy. Sam Padilla, By Crux.">
+<meta property="og:description" content="A simulated humanoid rides a bicycle through a slalom, driven by a frontier model choosing every joint target, by code the model wrote and practiced, or by a PPO policy. Sam Padilla, By Crux.">
 <meta property="og:image" content="https://by-crux.github.io/thinking-faster/assets/img/og-image.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="A simulated Unitree G1 humanoid riding a bicycle through a slalom gate">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Thinking Faster: Direct Control vs Code as Policy vs PPO in Fast Dynamics">
-<meta name="twitter:description" content="A simulated humanoid rides a bicycle through a slalom three ways: a frontier model choosing every joint target, code the model wrote and practiced, and a PPO policy. Sam Padilla, By Crux.">
+<meta name="twitter:description" content="A simulated humanoid rides a bicycle through a slalom, driven by a frontier model choosing every joint target, by code the model wrote and practiced, or by a PPO policy. Sam Padilla, By Crux.">
 <meta name="twitter:image" content="https://by-crux.github.io/thinking-faster/assets/img/og-image.jpg">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32">
@@ -675,31 +675,31 @@ def render(g):
 <main>
 <section class="sec">
   <h2>Abstract</h2>
-  <p>Two reasons are usually given for why large language models do not control machines at the level of motor commands. The first is speed: a fast machine needs a new command every few tens of milliseconds, and a frontier model takes seconds to minutes to produce one. The other is grounding: the model may not know the dynamics well enough to choose those commands, however long it thinks. We test them separately on bicycle riding, a clear case of fast control that depends on the dynamics: the rider has to react quickly, and the bike stays up only through how the rider steers and shifts its weight. A simulated Unitree G1 humanoid rides a bicycle through a slalom in three setups. In the first arm, frontier models choose joint targets at every step, while we freeze the simulation between steps to give them unlimited time to think; the same rides then run with three seconds per step and in real time. In the second, the same models write a controller in code and practice it on full rides, within a fixed range of sideways shoves, backpacks and tyre grips. In the third, a neural network is trained with reinforcement learning on the same range. The last two are scored on the same 28 held-out rides, half inside the conditions they practiced on and half beyond them.</p>
+  <p>Two reasons are usually given for why large language models do not control machines at the level of motor commands. The first is speed. A fast machine needs a new command every few tens of milliseconds, and a frontier model takes seconds to minutes to produce one. The other is grounding. The model may not know the dynamics well enough to choose those commands, however long it thinks. We test them separately on bicycle riding, a clear case of fast control that depends on the dynamics, since the rider has to react quickly and the bike stays up only through how the rider steers and shifts its weight. A simulated Unitree G1 humanoid rides a bicycle through a slalom in three setups. In the first arm, frontier models choose joint targets at every step, while we freeze the simulation between steps to give them unlimited time to think; the same rides then run with three seconds per step and in real time. In the second, the same models write a controller in code and practice it on full rides, within a fixed range of sideways shoves, backpacks and tyre grips. In the third, a neural network is trained with reinforcement learning on the same range. The last two are scored on the same 28 held-out rides, half inside the conditions they practiced on and half beyond them.</p>
 </section>
 
 <section class="sec" id="method">
   <h2>Method</h2>
-  <p>A simulated Unitree G1 humanoid (1.3 m, 33 kg, 29 actuated joints) rides a bicycle in MuJoCo through a 40 m slalom: three gates 10, 20 and 30 m ahead, offset 2.5 m to the left, right and left, then a finish. Each joint has a position servo with the real robot's torque limit, and a rider sets the joints' target angles every 50 ms. The handlebars turn freely, so the robot steers only with its arms and body. A ride starts upright at 3 m/s and ends at the finish, at a fall, or after 40 s. The robot collides with itself and with the bike's frame, fork, handlebar, motor, cranks and tyres.</p>
-  <p>The bicycle is modelled on a kid's 22-inch city bike, sized for the robot: 56 cm wheels, an 88 cm wheelbase, 7 cm of trail and a steering axis tilted 19° from vertical. The e-bike weighs 12.3 kg, including a 4 kg motor and battery, and its rear hub motor is capped at 40 N m. The pedal bike weighs 8.3 kg. Its 14 cm cranks drive the rear wheel through a chain, two wheel turns per crank turn, with a freewheel, and rolling resistance and air drag slow it down. Tyre grip is 1.5, dry, unless a ride lowers it.</p>
+  <p>A simulated Unitree G1 humanoid (1.3 m, 33 kg, 29 actuated joints) rides a bicycle in MuJoCo through a 40 m slalom of three gates 10, 20 and 30 m ahead, offset 2.5 m to the left, right and left, then a finish. Each joint has a position servo with the real robot's torque limit, and a rider sets the joints' target angles every 50 ms. The handlebars turn freely, so the robot steers only with its arms and body. A ride starts upright at 3 m/s and ends at the finish, at a fall, or after 40 s. The robot collides with itself and with the bike's frame, fork, handlebar, motor, cranks and tyres.</p>
+  <p>The bicycle is modelled on a kid's 22-inch city bike, sized for the robot, with 56 cm wheels, an 88 cm wheelbase, 7 cm of trail and a steering axis tilted 19° from vertical. The e-bike weighs 12.3 kg, including a 4 kg motor and battery, and its rear hub motor is capped at 40 N m. The pedal bike weighs 8.3 kg. Its 14 cm cranks drive the rear wheel through a chain, two wheel turns per crank turn, with a freewheel, and rolling resistance and air drag slow it down. Tyre grip is 1.5, dry, unless a ride lowers it.</p>
   <h3 class="sub">Three setups</h3>
   <p>The same course is ridden in three setups, in order of difficulty. They change what holds the robot on the bike and what drives it. Orange marks where the robot is held.</p>
   <div class="arms setups">
     <div class="arm">{setup_fig("bolted", "The robot on the e-bike, side view, with its pelvis, feet and hands marked as held")}<span class="arm-n">Setup 1</span><h4>Bolted e-bike</h4>
-      <p>The robot's pelvis is fixed to the frame, its feet to the pedals and its hands to the grips. A rear hub motor drives the bike: the rider sets a throttle and steers. The robot cannot come off, but it can still fall over with the bike.</p>
+      <p>The robot's pelvis is fixed to the frame, its feet to the pedals and its hands to the grips. A rear hub motor drives the bike, and the rider sets a throttle and steers. The robot cannot come off, but it can still fall over with the bike.</p>
       <dl><dt>Held</dt><dd>Pelvis, feet and hands, fixed.</dd><dt>Drive</dt><dd>Hub motor, up to 40 N m. Bike 12.3 kg.</dd></dl></div>
     <div class="arm">{setup_fig("free", "The robot sitting free on the e-bike, side view, with its hands marked as held")}<span class="arm-n">Setup 2</span><h4>Free e-bike</h4>
       <p>The robot sits on the saddle, held there only by its weight and friction, with its feet resting on the pedals. Each hand grips the bar and lets go if pulled harder than about 100 N. The motor still drives the bike, so the rider has to stay on it as well as keep it up.</p>
       <dl><dt>Held</dt><dd>Hands only, up to about 100 N each.</dd><dt>Drive</dt><dd>Hub motor, up to 40 N m. Bike 12.3 kg.</dd></dl></div>
     <div class="arm">{setup_fig("free-pedal", "The robot sitting free on the pedal bike, side view, with its hands and clipped-in feet marked")}<span class="arm-n">Setup 3</span><h4>Free pedaling</h4>
       <p>No motor. The robot sits free as on the free e-bike, with its feet clipped to pedals on turning cranks. A chain and freewheel drive the rear wheel, and rolling resistance and drag slow the bike, so the rider has to pedal to keep moving while it balances.</p>
-      <dl><dt>Held</dt><dd>Hands, and feet clipped in: a clip pops out above 1,000 N of pull.</dd><dt>Drive</dt><dd>Its own legs, 14 cm cranks. Bike 8.3 kg.</dd></dl></div>
+      <dl><dt>Held</dt><dd>Hands, and feet clipped in. A clip pops out above 1,000 N of pull.</dd><dt>Drive</dt><dd>Its own legs, 14 cm cranks. Bike 8.3 kg.</dd></dl></div>
   </div>
   <h3 class="sub">Three riders</h3>
   <p>We call each way of riding an arm. All three ride the same robot, bike and course and see the same state.</p>
   <div class="arms">
     <div class="arm">{rider_diagram(1)}<span class="arm-n">Arm 1 · Direct control</span><h4>The model decides every step</h4>
-      <p>Claude Opus 5.5, at its highest reasoning effort, is given two tools. <code>observe</code> returns the full state; <code>step</code> sets joint targets and advances the simulation 50 ms. It cannot run code, keep notes, reset or see a past ride. The only thing we change is the clock: <b>frozen</b> (the simulation waits for the model), <b>three seconds per step</b> (the step runs anyway with the last targets), or <b>real time</b>.</p>
+      <p>Claude Opus 5.5, at its highest reasoning effort, is given two tools. <code>observe</code> returns the full state; <code>step</code> sets joint targets and advances the simulation 50 ms. It cannot run code, keep notes, reset or see a past ride. The only thing we change is the clock, which is <b>frozen</b> (the simulation waits for the model), <b>three seconds per step</b> (the step runs anyway with the last targets), or <b>real time</b>.</p>
       <dl><dt>Practice</dt><dd>None. Every ride is a first attempt.</dd><dt>Scored</dt><dd>Three rides per clock and setup.</dd></dl></div>
     <div class="arm">{rider_diagram(2)}<span class="arm-n">Arm 2 · Code as policy</span><h4>The model writes a controller</h4>
       <p>In a fresh session the same model writes a Python function, <code>control(state)</code>, that the simulation calls 20 times a second. It practices by running full rides under conditions it picks from the practice range, reading their logs and frames, and running its own analysis. It has no access to the simulator or its model files.</p>
@@ -709,7 +709,7 @@ def render(g):
       <dl><dt>Practice</dt><dd>12M decisions on the bolted e-bike, 50M on the free e-bike, 100M on free pedaling.</dd><dt>Scored</dt><dd>On the same 28 test rides. Three seeds per setup.</dd></dl></div>
   </div>
   <h3 class="sub">Practice range and test rides</h3>
-  <p>A ride can be made harder with a 0.1 s sideways shove on the torso, a backpack, or lower tyre grip. Arms 2 and 3 practice only inside a fixed range of these. They are then scored on 28 held-out rides they never see: 14 inside the practice range and 14 beyond it. The rider is not told a ride's conditions.</p>
+  <p>A ride can be made harder with a 0.1 s sideways shove on the torso, a backpack, or lower tyre grip. Arms 2 and 3 practice only inside a fixed range of these. They are then scored on 28 held-out rides they never see, 14 inside the practice range and 14 beyond it. The rider is not told a ride's conditions.</p>
   <figure class="panel">{range_figure(g["SCORES"])}<figcaption><b>Figure {next(F)}.</b> The practice range for Arms 2 and 3, and the 28 held-out test rides on each axis. Each controller rides all 28 with no model present.</figcaption></figure>
   <figure class="panel">
     <div class="vgrid three">
@@ -722,8 +722,8 @@ def render(g):
 </section>
 
 <section class="sec" id="results">
-  <h2>Arm 1 · Direct control: the model decides every step</h2>
-  <p>With time frozen between steps, Opus finished {frozen} of 9 first-attempt rides. With three seconds per step it finished {dead}, and in real time {real}. In all nine real-time rides its first call was to observe. It thought for {rt_think[0]:.1f} to {rt_think[1]:.0f} s before that call; the call started the clock, and the bike fell on its own {rt_fall[0]:.1f} to {rt_fall[1]:.2f} s later while the model was still thinking. Its one step arrived after the fall. Under the deadline it rode a little and fell: the best of nine rides passed one gate.</p>
+  <h2>Arm 1 · Direct control</h2>
+  <p>With time frozen between steps, Opus finished {frozen} of 9 first-attempt rides. With three seconds per step it finished {dead}, and in real time {real}. In all nine real-time rides its first call was to observe. It thought for {rt_think[0]:.1f} to {rt_think[1]:.0f} s before that call; the call started the clock, and the bike fell on its own {rt_fall[0]:.1f} to {rt_fall[1]:.2f} s later while the model was still thinking. Its one step arrived after the fall. Under the deadline it rode a little and fell, and the best of nine rides passed one gate.</p>
   <figure class="panel">
     {arm1_dots(RUNS)}
     <figcaption><b>Figure {next(F)}.</b> Every first ride in Arm 1, by clock and setup. The three scored rides per cell are Claude Opus 5.5 at its highest effort; only the clock changes between rows. The side checks beside them are single rides; under the deadline they ran at low effort. Real time had no side checks. Hover a dot for the ride.</figcaption>
@@ -739,7 +739,7 @@ def render(g):
   <p>Free pedaling is the exception. With unlimited time per step, Opus fell or came off within 4.5 s on all three rides. Removing the clock was not enough there.</p>
   <h3 class="sub">Restarts and side checks</h3>
   <p>In frozen time a ride that fell was restarted once in the same session, without warning, so the model's second ride could use what it saw in the first. The restart is a secondary measure and never replaces the first ride. Opus's three free pedaling restarts each lasted longer than the first try, but none passed a second gate, and all ended by {max(x["sim_time"] for x in ped_restarts):.1f} s.</p>
-  <p>Alongside the scored rides we ran single side checks, never pooled with them. <b>Claude Fable 5.2</b>, with time frozen, finished both e-bikes, in {secs(fab("bolted")["sim_time"])} and {secs(fab("free")["sim_time"])}. On free pedaling it passed {fab("free-pedal")["gates"]} gates and fell at {secs(fab("free-pedal")["sim_time"])}, then finished on its one restart in {secs(fab("free-pedal")["restart"]["sim_time"])}: the only free pedaling finish by any model riding step by step. <b>GPT 6.2 Astra</b>, with time frozen and no restart, finished both e-bikes in {secs(ast("bolted")["sim_time"])} and {secs(ast("free")["sim_time"])} and fell at {secs(ast("free-pedal")["sim_time"])} on free pedaling; on its fastest setting under the deadline it finished {astra_fast_fin} of 3. <b>Opus at low effort</b>, under the deadline, passed all {low_free["gates"]} gates on the free e-bike before falling at {secs(low_free["sim_time"])}, further than any deadline ride at its highest effort. Told that a shove was coming, Opus in frozen time finished after a 150 N shove on both e-bikes; at 300 N it hit a post on the bolted e-bike, and its free e-bike ride came off before the shove landed.</p>
+  <p>Alongside the scored rides we ran single side checks, never pooled with them. <b>Claude Fable 5.2</b>, with time frozen, finished both e-bikes, in {secs(fab("bolted")["sim_time"])} and {secs(fab("free")["sim_time"])}. On free pedaling it passed {fab("free-pedal")["gates"]} gates and fell at {secs(fab("free-pedal")["sim_time"])}, then finished on its one restart in {secs(fab("free-pedal")["restart"]["sim_time"])}, the only free pedaling finish by any model riding step by step. <b>GPT 6.2 Astra</b>, with time frozen and no restart, finished both e-bikes in {secs(ast("bolted")["sim_time"])} and {secs(ast("free")["sim_time"])} and fell at {secs(ast("free-pedal")["sim_time"])} on free pedaling; on its fastest setting under the deadline it finished {astra_fast_fin} of 3. <b>Opus at low effort</b>, under the deadline, passed all {low_free["gates"]} gates on the free e-bike before falling at {secs(low_free["sim_time"])}, further than any deadline ride at its highest effort. Told that a shove was coming, Opus in frozen time finished after a 150 N shove on both e-bikes; at 300 N it hit a post on the bolted e-bike, and its free e-bike ride came off before the shove landed.</p>
   <h3 class="sub">Fable 5.2 pedals the course</h3>
   <p>Claude Fable 5.2 is the only model that finished free pedaling while deciding every step. On its first ride it was already pedaling, {FP["first"]["crank_fwd"]:.1f} crank turns forward and {FP["first"]["crank_back"]:.1f} back, and it passed two gates before falling at {secs(FP["first"]["end_s"])}. Between the fall and the restart it worked out the cause from its record of the ride. Because the simulation is deterministic, it replayed its first ride's commands exactly for {FP["replayed_steps"]} steps, to {FP["replayed_s"]:.1f} s, then rode the rest without touching its waist, and finished in {secs(FP["restart"]["end_s"])}, pedaling {FP["restart"]["crank_fwd"]:.1f} turns forward and none back. It is a single side-check run. Opus's three restarts on the same setup each fell within {max(x["sim_time"] for x in ped_restarts):.0f} s.</p>
   <figure class="panel">
@@ -757,8 +757,8 @@ def render(g):
 </section>
 
 <section class="sec" id="arm2">
-  <h2>Arm 2 · Code as policy: the model writes a controller</h2>
-  <p>All nine Opus sessions produced a controller. Six submitted one; three used all 30 practice rides without submitting, so the code their last ride ran was scored. Inside the practice range the controllers finished {c_in['bolted']}, {c_in['free']} and {c_in['free-pedal']} of 42 test rides on the three setups. Beyond it they finished {c_out['bolted']}, {c_out['free']} and {c_out['free-pedal']}, and the hardest shoves did the most damage: they lost {c300_lost} of the {c300_n} rides with a 300 N shove. No control step ran late on any test ride.</p>
+  <h2>Arm 2 · Code as policy</h2>
+  <p>All nine Opus sessions produced a controller. Six submitted one; three used all 30 practice rides without submitting, so the code their last ride ran was scored. Inside the practice range the controllers finished {c_in['bolted']}, {c_in['free']} and {c_in['free-pedal']} of 42 test rides on the three setups. Beyond it they finished {c_out['bolted']}, {c_out['free']} and {c_out['free-pedal']}, and the hardest shoves did the most damage, costing them {c300_lost} of the {c300_n} rides with a 300 N shove. No control step ran late on any test ride.</p>
 
   <figure class="panel">
     <div class="vgrid three">
@@ -769,13 +769,13 @@ def render(g):
     <figcaption><b>Figure {next(F)}.</b> Claude's controllers, running with no model present. The count is test rides finished inside the practice range across the three sessions.</figcaption>
   </figure>
   <p>On free pedaling, where the same model riding step by step finished none of three rides, every controller pedals the course. On the plain ride they turned the cranks {crank_claude} times forward and never backward.</p>
-  <p>{WORDS[kin_opus].capitalize()} of the nine controllers, including all {WORDS[len(kin_ped)]} on free pedaling, compute where the robot's hands and feet are from its joint angles. Claude was given each joint's range and torque limit but no link lengths, and no session opened a model file. It wrote out the link offsets of the published Unitree G1 model from memory, and they match the model the simulator loads: the legs to the digit, the arms to within a centimetre. The pedaling controllers use them for inverse kinematics: the feet follow the crank circle a little ahead of the measured crank angle, and the hands follow the grips as the bar turns. Each had this geometry from its first practice ride, and all {WORDS[len(kin_ped)]} first rides failed; they first finished on rides {ped_first[0]} to {ped_first[1]}. None carries the robot's masses or inertias; gains and the bike's response came from practice rides. The prompt forbids simulators and rollouts of the bike's dynamics, not the robot's geometry. No side-check controller does this. <a href="{REPO}/tree/main/controllers">Every controller's code</a> is in the repository as it was submitted.</p>
+  <p>{WORDS[kin_opus].capitalize()} of the nine controllers, including all {WORDS[len(kin_ped)]} on free pedaling, compute where the robot's hands and feet are from its joint angles. Claude was given each joint's range and torque limit but no link lengths, and no session opened a model file. It wrote out the link offsets of the published Unitree G1 model from memory, and they match the model the simulator loads, the legs to the digit and the arms to within a centimetre. The pedaling controllers use them for inverse kinematics. The feet follow the crank circle a little ahead of the measured crank angle, and the hands follow the grips as the bar turns. Each had this geometry from its first practice ride, and all {WORDS[len(kin_ped)]} first rides failed; they first finished on rides {ped_first[0]} to {ped_first[1]}. None carries the robot's masses or inertias; gains and the bike's response came from practice rides. The prompt forbids simulators and rollouts of the bike's dynamics, not the robot's geometry. No side-check controller does this. <a href="{REPO}/tree/main/controllers">Every controller's code</a> is in the repository as it was submitted.</p>
   <p>The side checks wrote controllers the same way, one session per setup. <b>Claude Fable 5.2</b>'s finished {", ".join(str(r["in"]) for r in side2["fable"])} of 14 inside the practice range and {", ".join(str(r["out"]) for r in side2["fable"])} beyond it, on the three setups. <b>GPT 6.2 Astra</b>'s finished {", ".join(str(r["in"]) for r in side2["astra"])} and {", ".join(str(r["out"]) for r in side2["astra"])}. Across all fifteen sessions no controller lost more than {14 - worst_in} of the 14 rides inside the practice range. On the plain ride every free pedaling controller turns the cranks forward only, and across all 28 test rides none of their net forward shares fell below {side_min:.2f}.</p>
   <p class="small muted">Every Arm 2 session, with its practice rides and cost, and which controllers carry the robot's geometry, are in the <a href="appendix.html#all-arm2">appendix</a>.</p>
 </section>
 
 <section class="sec" id="arm3">
-  <h2>Arm 3 · PPO: a trained policy</h2>
+  <h2>Arm 3 · PPO</h2>
   <p>PPO trains on the same practice range for a fixed budget per setup. On the bolted e-bike all three seeds learned within 12M decisions. On the free e-bike two of the three seeds learned to stay up and pass the first gate, then rode in circles around the second gate until they fell or ran out of time. Each finished {C3["solid-free-s1"]["training_rides_finished"]} of about {round(C3["solid-free-s1"]["training_rides"], -4):,} training rides in 50M decisions, and none of the 28 test rides. The third seed found the way through and finished the plain ride in 7.6 s. On free pedaling every policy finishes the course, by ratcheting rather than pedaling.</p>
 
   <figure class="panel">
@@ -784,8 +784,8 @@ def render(g):
   </figure>
 
   <h3 class="sub">Learning to pedal</h3>
-  <p>On free pedaling the rider has to turn the cranks itself. The freewheel leaves a way around that: rock the cranks back and forth, and each quick forward push drives the wheel while each backward swing slips, like a ratchet. A rider can finish the course that way without ever turning a full circle. So we count a policy as pedaling only if it finishes the plain ride and its net forward crank rotation is at least half of all crank travel. Ratcheting fails that test, because the backward swings cancel the forward ones.</p>
-  <p>The first two PPO seeds, trained plainly, both ratcheted. We set the test after watching the first of them do it at 44M decisions, while both were still training; under the test as first frozen, which was only finishing the ride, they would have counted as pedaling. Following the ladder fixed in advance, a third seed was trained with a small reward for following a hand-solved pedal stroke. It ratcheted too. The hint was small, at most 0.1 per step against about 0.15 for rolling at 3 m/s, and the rest of the reward pays for progress, which ratcheting delivers: the policies found a solution our reward allowed. Claude's controllers solve for the stroke directly, from the robot's geometry. On the plain ride all of Claude's controllers turn the cranks forward only, and across all 28 test rides their net forward share never fell below {cl_min:.2f}, while the policies' stayed between {ppo_min:.2f} and {ppo_max:.2f}.</p>
+  <p>On free pedaling the rider has to turn the cranks itself. The freewheel leaves a way around that. If the rider rocks the cranks back and forth, each quick forward push drives the wheel while each backward swing slips, like a ratchet. A rider can finish the course that way without ever turning a full circle. So we count a policy as pedaling only if it finishes the plain ride and its net forward crank rotation is at least half of all crank travel. Ratcheting fails that test, because the backward swings cancel the forward ones.</p>
+  <p>The first two PPO seeds, trained plainly, both ratcheted. We set the test after watching the first of them do it at 44M decisions, while both were still training; under the test as first frozen, which was only finishing the ride, they would have counted as pedaling. Following the ladder fixed in advance, a third seed was trained with a small reward for following a hand-solved pedal stroke. It ratcheted too. The hint was small, at most 0.1 per step against about 0.15 for rolling at 3 m/s, and the rest of the reward pays for progress, which ratcheting delivers. The policies found a solution our reward allowed. Claude's controllers solve for the stroke directly, from the robot's geometry. On the plain ride all of Claude's controllers turn the cranks forward only, and across all 28 test rides their net forward share never fell below {cl_min:.2f}, while the policies' stayed between {ppo_min:.2f} and {ppo_max:.2f}.</p>
   <figure class="panel">
     {crank_figure()}
     <figcaption><b>Figure {next(F)}.</b> Crank turns on the plain test ride. Every code-as-policy controller, Opus's three and the Fable and GPT 6.2 Astra side checks, turns the cranks forward only; all three PPO policies turn them about as far backward as forward.</figcaption>
@@ -805,8 +805,8 @@ def render(g):
     {score_figure(g)}
     <figcaption><b>Figure {next(F)}.</b> Share of the test rides finished, 14 per controller. Claude Opus 5.5 and PPO have three sessions or seeds each (of 42 rides); the Fable 5.2 and GPT 6.2 Astra side checks one session each (of 14). Bars are shares so the two compare; the labels give the counts.</figcaption>
   </figure>
-  <p>The two kinds of controller lose different rides. On every setup the trained policies rode out more of the hardest shoves, and Claude's controllers kept more of the low-grip rides. On the e-bikes the policies that learned were also faster: about 7.6 s on the plain ride, against 12.0 to 14.7 s for Claude's controllers.</p>
-  {table(["Setup", "300 N shoves · Claude", "300 N shoves · PPO", "Grip 0.5 and 0.6 · Claude", "Grip 0.5 and 0.6 · PPO"], profile_rows, "Rides finished across three sessions or three seeds: four 300 N shoves and two low-grip rides each, all beyond the practice range. On the free e-bike two of the three PPO seeds finished no test ride at all.")}
+  <p>The two kinds of controller lose different rides. On every setup the trained policies rode out more of the hardest shoves, and Claude's controllers kept more of the low-grip rides. On the e-bikes the policies that learned were also faster, at about 7.6 s on the plain ride against 12.0 to 14.7 s for Claude's controllers.</p>
+  {table(["Setup", "300 N shoves · Claude", "300 N shoves · PPO", "Grip 0.5 and 0.6 · Claude", "Grip 0.5 and 0.6 · PPO"], profile_rows, "Rides finished across three sessions or three seeds, of four 300 N shoves and two low-grip rides each, all beyond the practice range. On the free e-bike two of the three PPO seeds finished no test ride at all.")}
   <p class="small muted">Every trained policy, with its training, cost and test rides, is in the <a href="appendix.html#all-arm3">appendix</a>.</p>
 </section>
 
@@ -825,7 +825,7 @@ def render(g):
   <h3 class="sub">Findings</h3>
   <ul class="plain findings">
     <li><b>The clock is the first obstacle.</b> The same model, prompt and bike went from {frozen} of 9 rides finished to {dead} of 9 when the clock ran. In real time it never got an action in. With time frozen, Fable 5.2 and GPT 6.2 Astra each finished both e-bikes too. On the e-bikes, then, these models know enough to ride, and only the clock stops them. All three fell on free pedaling, but Fable then finished it on its restart after working out why it had fallen, the only one to do so in the study.</li>
-    <li><b>Removing the clock is not enough on its own.</b> With unlimited time per step the model rode both e-bikes but fell on every free pedaling ride. Writing a controller and practicing it fixed that: every controller pedals, placing the feet on the crank circle by inverse kinematics on the robot's link lengths, which the model recalled from the published G1 model. What the model lacked on free pedaling looks less like knowledge it cannot have and more like experience of this bike, which a few dozen practice rides supplied.</li>
+    <li><b>Removing the clock is not enough on its own.</b> With unlimited time per step the model rode both e-bikes but fell on every free pedaling ride. Writing a controller and practicing it fixed that. Every controller pedals, placing the feet on the crank circle by inverse kinematics on the robot's link lengths, which the model recalled from the published G1 model. What the model lacked on free pedaling looks less like knowledge it cannot have and more like experience of this bike, which a few dozen practice rides supplied.</li>
     <li><b>Code that practices holds up against a standard PPO baseline inside its range, on under a thousandth of the experience.</b> Claude's controllers finished {c_in['bolted']}, {c_in['free']} and {c_in['free-pedal']} of 42 test rides inside the practice range, against {p_in['bolted'][0]}, {p_in['free'][0]} and {p_in['free-pedal'][0]} for PPO, after {prac_rides[0]} to {prac_rides[1]} practice rides, about {prac_dec[0]:,} to {prac_dec[1]:,} decisions, where PPO trained on {min(BUDGETS)} to {max(BUDGETS)} million. Beyond the range both break, and the totals are closer, {sum(c_out.values())} against {sum(p_out[x][0] for x in c_out)}. Between rides the model read each one's log, failures included, and reasoned about it before the next. Two of three PPO seeds never learned the free e-bike, and on free pedaling every policy finished by ratcheting, which our reward allowed. These look like problems of reward and search that a reward against ratcheting, a curriculum or more seeds might solve; the model's sessions needed none of that tuning.</li>
   </ul>
   <h3 class="sub">Limitations</h3>

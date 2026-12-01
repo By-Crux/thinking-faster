@@ -13,10 +13,11 @@ A prediction that fails is a result, and we report it as one.
 
 \paragraph{The freeze.}
 The code and prompts were frozen on 23 November 2026 at the git tag \texttt{confirm-freeze-2} (commit \texttt{93c8a857}).
-The pilots on the solid bike (Appendix~\ref{app:pilots}) ran on the frozen code: Arm 1's restart pilot as the tag was made, and Arm 3's two pilots on 24 November, before any scored training run.
+The pilots on the solid bike (Appendix~\ref{app:pilots}) ran on the frozen code.
+Arm 1's restart pilot ran as the tag was made, and Arm 3's two pilots on 24 November, before any scored training run.
 No code changed after any pilot.
-The one pilot that failed, of the pedaling hint, changed nothing: the hinted seed was the ladder's single fallback from the start, to be trained only if both plain seeds failed to pedal.
-Two fingerprints are recorded with every run: \texttt{420728fb41a5} for the code that shapes a ride (the environment, the ride server and Arm 1's launcher) and \texttt{d8ff1c9b93c2} for the training code.
+The one pilot that failed, of the pedaling hint, changed nothing, because the hinted seed was the ladder's single fallback from the start, to be trained only if both plain seeds failed to pedal.
+Every run records two fingerprints, \texttt{420728fb41a5} for the code that shapes a ride (the environment, the ride server and Arm 1's launcher) and \texttt{d8ff1c9b93c2} for the training code.
 Every scored ride and training run carries the frozen fingerprint.
 
 \paragraph{Changes after the freeze.}
@@ -34,7 +35,7 @@ Two things changed after the freeze, each before the runs it affects, and one tr
     All three of Claude's controllers pass it, with 9.0 to 10.3 forward turns on the plain ride and none backward.
   \item The second plain seed on free pedaling was interrupted on 26 November 2026 at 95.6 of 100 million decisions, when the cloud machine ended the login session that held both training runs.
     It was resumed from its last save, at 94 million decisions, with the trainer's own resume, which is part of the frozen code.
-    A resumed run is not identical to an uninterrupted one: the random seeds of the simulated rides restart at the resume point.
+    A resumed run is not identical to an uninterrupted one, because the random seeds of the simulated rides restart at the resume point.
     The first free e-bike seed, at 1.8 million decisions and before its first resumable save, was restarted from zero.
     We kept the resumed run.
 \end{itemize}

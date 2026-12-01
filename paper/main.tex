@@ -55,9 +55,9 @@
 
 \begin{abstract}
 Two reasons are usually given for why large language models do not control machines at the motor command level.
-The first is speed: a fast machine needs a new command every few tens of milliseconds, and a frontier model takes seconds to minutes to produce one.
-The other is grounding: the model may not know the dynamics well enough to choose those commands, however long it thinks.
-We test them separately on bicycle riding, a clear case of fast control that depends on the dynamics: a simulated Unitree G1 humanoid rides through a slalom in three setups, from an e-bike it is bolted to, to a bike it sits on freely and has to pedal.
+The first is speed. A fast machine needs a new command every few tens of milliseconds, and a frontier model takes seconds to minutes to produce one.
+The other is grounding. The model may not know the dynamics well enough to choose those commands, however long it thinks.
+We test them separately on bicycle riding, a clear case of fast control that depends on the dynamics. A simulated Unitree G1 humanoid rides through a slalom in three setups, from an e-bike it is bolted to, to a bike it sits on freely and has to pedal.
 In the first arm, direct control, frontier models choose joint targets at every step, while we freeze the simulation between steps to give them unlimited time to think.
 With time frozen, Claude Opus 5.5 finished 5 of 9 first-attempt rides, while Claude Fable 5.2 and GPT 6.2 Astra each finished 2 of their 3.
 With three seconds per step or in real time no ride finished.

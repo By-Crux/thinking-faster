@@ -15,13 +15,14 @@ basicstyle=\ttfamily\scriptsize, breaklines=true, breakatwhitespace=true, column
 \section{Prompts}
 \label{app:prompts}
 
-This appendix gives two prompts as the scored runs received them: Arm 1's for the free e-bike with time frozen (Listing~\ref{lst:arm1}) and Arm 2's for the free e-bike (Listing~\ref{lst:arm2}).
+This appendix gives two prompts as the scored runs received them, Arm 1's for the free e-bike with time frozen (Listing~\ref{lst:arm1}) and Arm 2's for the free e-bike (Listing~\ref{lst:arm2}).
 Each is the \texttt{prompt.md} that the launcher wrote into the run folder, so the text is exactly what was sent.
 The prompt names neither the model nor its effort.
 The templates are in the frozen \path{prompts/} folder of the repository, and every run's own prompt is in its run folder in the released logs.
 
 \paragraph{What varies.}
-Within a cell every run has the same prompt: the three Arm 1 runs of a setup and clock are byte-identical, and the three Arm 2 sessions of a setup differ only in the folder name in line 44 of Listing~\ref{lst:arm2}.
+Within a cell every run has the same prompt.
+The three Arm 1 runs of a setup and clock are byte-identical, and the three Arm 2 sessions of a setup differ only in the folder name in line 44 of Listing~\ref{lst:arm2}.
 The other setups change only the description of the robot and the bike, the throttle, the start and the notes on the state.
 For the bolted e-bike, the pelvis is fixed to the frame, the feet to pedals that do not turn, and a motor drives the rear wheel.
 For free pedaling, the feet are clipped into the pedals, there is no motor or throttle, the chain, freewheel and slowing of the bike are described, and the state notes add the crank angle and cadence.

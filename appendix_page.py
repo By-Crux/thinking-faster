@@ -67,7 +67,7 @@ def render(g):
     # D. Every ride, session and policy.
     ap = COST["astra_price_usd_per_m"]
     arm1_note = ("Sim time is how far into the 40 s limit the ride ended. Wall time is how long the model took. "
-                 "Est. cost is the whole session's, a restart included: for Claude, Claude Code's estimate at API list prices; "
+                 "Est. cost is the whole session's, a restart included. For Claude it is Claude Code's estimate at API list prices, and "
                  "for GPT 6.2 Astra, whose command-line tool logs tokens but no dollars, its tokens at OpenAI's list price "
                  f"(${ap['input']:.2f} per million input tokens, ${ap['cached_input']:.2f} cached, ${ap['output']:.2f} output). "
                  "Astra ran in a harness added after the freeze.")
@@ -128,9 +128,9 @@ def render(g):
 <main>
 <section class="sec" id="prompts">
   <h2>A · Prompts</h2>
-  <p>Two prompts as the scored runs received them: Arm 1's for the free e-bike with time frozen, and Arm 2's for the free e-bike. Each is the <code>prompt.md</code> that the launcher wrote into the run folder, so the text is exactly what was sent. The prompt names neither the model nor its effort. The templates are in the frozen <a href="{P.REPO}/tree/main/code/prompts"><code>prompts/</code></a> folder, and every run's own prompt is in its run folder in the released logs.</p>
+  <p>Two prompts as the scored runs received them, Arm 1's for the free e-bike with time frozen and Arm 2's for the free e-bike. Each is the <code>prompt.md</code> that the launcher wrote into the run folder, so the text is exactly what was sent. The prompt names neither the model nor its effort. The templates are in the frozen <a href="{P.REPO}/tree/main/code/prompts"><code>prompts/</code></a> folder, and every run's own prompt is in its run folder in the released logs.</p>
   <h3 class="sub">What varies</h3>
-  <p>Within a cell every run has the same prompt: the three Arm 1 runs of a setup and clock are byte-identical, and the three Arm 2 sessions of a setup differ only in the folder name in line 44 of the Arm 2 prompt. The other setups change only the description of the robot and the bike, the throttle, the start and the notes on the state. For the bolted e-bike, the pelvis is fixed to the frame, the feet to pedals that do not turn, and a motor drives the rear wheel. For free pedaling, the feet are clipped into the pedals, there is no motor or throttle, the chain, freewheel and slowing of the bike are described, and the state notes add the crank angle and cadence.</p>
+  <p>Within a cell every run has the same prompt. The three Arm 1 runs of a setup and clock are byte-identical, and the three Arm 2 sessions of a setup differ only in the folder name in line 44 of the Arm 2 prompt. The other setups change only the description of the robot and the bike, the throttle, the start and the notes on the state. For the bolted e-bike, the pelvis is fixed to the frame, the feet to pedals that do not turn, and a motor drives the rear wheel. For free pedaling, the feet are clipped into the pedals, there is no motor or throttle, the chain, freewheel and slowing of the bike are described, and the state notes add the crank angle and cadence.</p>
   <p>The side checks received the same prompts. In Arm 1 they were byte-identical for Opus at low effort, Fable and GPT 6.2 Astra. In Arm 2, Fable's differ only in the folder name, and GPT 6.2 Astra's also have one line added at the end naming its working folder.</p>
   <h3 class="sub">The clock</h3>
   <p>In Arm 1 the clock changes one sentence, in the <i>Time</i> section (line 27 of the Arm 1 prompt), and in real time also the description of <code>step</code> (line 23). Nothing else changes. With three seconds per step, line 27 reads:</p>
@@ -168,20 +168,20 @@ def render(g):
 <section class="sec" id="all">
   <h2>D · Every ride, session and policy</h2>
   <p>Every scored run and every side check of the study, generated from the run folders. Side checks are single runs.</p>
-  <h3 class="sub" id="all-arm1">Arm 1: every ride</h3>
+  <h3 class="sub" id="all-arm1">Every Arm 1 ride</h3>
   {P.arm1_table(RUNS, "bolted", "Bolted e-bike", table)}
   {P.arm1_table(RUNS, "free", "Free e-bike", table)}
   {P.arm1_table(RUNS, "free-pedal", "Free pedaling", table)}
   <p class="small muted">{e(arm1_note)}</p>
-  <h3 class="sub" id="all-arm2">Arm 2: every session</h3>
+  <h3 class="sub" id="all-arm2">Every Arm 2 session</h3>
   {P.arm2_table(RUNS, rows, table, SETS)}
-  <h3 class="sub" id="geometry">Arm 2: the robot's geometry in the controllers</h3>
+  <h3 class="sub" id="geometry">The robot's geometry in the Arm 2 controllers</h3>
   <p>The model was given each joint's range and torque limit but no link lengths, and no session opened a model file. {P.WORDS[n_geo].capitalize()} of Opus's {P.WORDS[n_opus]} controllers carry the link offsets of the published Unitree G1 model, written out from memory; the {P.WORDS[n_ped]} on free pedaling use them for inverse kinematics at every step. No side-check controller does.</p>
   {P.kin_table(table, SETS)}
-  <h3 class="sub" id="all-arm3">Arm 3: every trained policy</h3>
+  <h3 class="sub" id="all-arm3">Every trained Arm 3 policy</h3>
   {P.arm3_table(COST, TRAIN, rows, table, SETS)}
   <h3 class="sub" id="all-grid">Every test ride for every controller</h3>
-  <figure class="panel scroll">{ride_grid("bolted")}<figcaption><b>Figure D{next(fig)}.</b> Bolted e-bike: every test ride for every controller. Filled = finished.</figcaption></figure>
+  <figure class="panel scroll">{ride_grid("bolted")}<figcaption><b>Figure D{next(fig)}.</b> Every test ride for every controller on the bolted e-bike. Filled = finished.</figcaption></figure>
   <figure class="panel scroll">{ride_grid("free")}<figcaption><b>Figure D{next(fig)}.</b> Free e-bike.</figcaption></figure>
   <figure class="panel scroll">{ride_grid("free-pedal")}<figcaption><b>Figure D{next(fig)}.</b> Free pedaling. None of the three PPO policies pedals.</figcaption></figure>
 </section>

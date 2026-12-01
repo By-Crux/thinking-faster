@@ -261,7 +261,7 @@
   }
  ],
  "pedal_ladder": {
-  "rule": "On free pedaling the policy has to move its own legs, and in the exploratory study plain training never produced a pedal stroke, so a ladder was fixed in advance. Two seeds train plainly. A seed has learned to pedal if its final policy finishes the plain ride and turns the cranks in full circles on it: forward turns minus backward turns at least half of forward plus backward. If either seed has, a third plain seed follows. If both fail, that is reported, and one further seed trains with a small extra reward for leg targets that follow a hand-solved pedal stroke.",
+  "rule": "On free pedaling the policy has to move its own legs, and in the exploratory study plain training never produced a pedal stroke, so a ladder was fixed in advance. Two seeds train plainly. A seed has learned to pedal if its final policy finishes the plain ride and turns the cranks in full circles on it, with forward turns minus backward turns at least half of forward plus backward. If either seed has, a third plain seed follows. If both fail, that is reported, and one further seed trains with a small extra reward for leg targets that follow a hand-solved pedal stroke.",
   "seeds": [
    {
     "run": "solid-free-pedal-s1",
@@ -286,7 +286,7 @@
     "hint": true
    }
   ],
-  "claude_controllers": "All three of Claude's controllers pass: 9.0 to 10.3 forward turns on the plain ride and none backward."
+  "claude_controllers": "All three of Claude's controllers pass, with 9.0 to 10.3 forward turns on the plain ride and none backward."
  },
  "identities": [
   [

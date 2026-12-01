@@ -20,13 +20,14 @@ Arm & Who rides & Practice & Scored by \\
 \label{tab:arms}
 \end{table*}
 
-\subsection{Arm 1, direct control: the model decides every step}
+\subsection{Arm 1, direct control}
 \label{sec:arm1}
 
 The model is given a description of the robot, the bike, the course and the sign conventions, and two tools.
 \texttt{observe} returns the full state.
 \texttt{step} sets new targets for any joints the model names, advances the simulation by 50 milliseconds and returns the new state.
-The model has no other tool: it cannot run code, keep notes, reset the simulation or see a previous ride.
+The model has no other tool.
+It cannot run code, keep notes, reset the simulation or see a previous ride.
 Every ride is a first attempt.
 
 The one thing we vary is the clock.
@@ -43,7 +44,7 @@ The restart is a secondary measure and never replaces the first ride.
 The scored rider is Claude Opus 5.5 at its highest reasoning effort.
 Each cell of three setups by three clocks has three rides.
 
-\subsection{Arm 2, code as policy: the model writes a controller}
+\subsection{Arm 2, code as policy}
 \label{sec:arm2}
 
 In a fresh session, the model is asked to write a Python function, \texttt{control(state)}, that the simulation calls 20 times a second and that returns joint targets.
@@ -59,7 +60,7 @@ Practice has to be real rides.
 After the session, the controller rides the 28 held-out rides with no model present.
 The scored writer is Claude Opus 5.5 at its highest effort, with three sessions per setup.
 
-\subsection{Arm 3, PPO: a trained policy}
+\subsection{Arm 3, PPO}
 \label{sec:arm3}
 
 A feedforward network with two hidden layers of 256 units is trained with proximal policy optimisation (PPO) \citep{schulman2017proximal}, using Stable-Baselines3 \citep{raffin2021stable}.
@@ -75,7 +76,8 @@ The final policy of each run is scored on the 28 held-out rides.
 On free pedaling the policy has to move its own legs.
 In our first study, plain training never produced a pedal stroke, so we fixed a ladder in advance.
 Two seeds train plainly.
-A seed has learned to pedal if its final policy finishes the plain ride and turns the cranks in full circles on it: forward turns minus backward turns must be at least half of forward plus backward.
+A seed has learned to pedal if its final policy finishes the plain ride and turns the cranks in full circles on it.
+Forward turns minus backward turns must be at least half of forward plus backward.
 If either seed has, a third plain seed follows.
 If both fail, that failure is reported, and one further seed is trained with a small extra reward for leg targets that follow a pedal stroke we solved by hand.
 A policy trained with that hint was given something the model in Arm 2 had to work out for itself, and we say so wherever its result appears.
@@ -83,6 +85,6 @@ A policy trained with that hint was given something the model in Arm 2 had to wo
 \subsection{Side checks}
 
 Alongside the scored runs we ran single runs with other riders and settings.
-In Arm 1: Claude Fable 5.2 with time frozen, with the same one restart after a fall; OpenAI's GPT 6.2 Astra with time frozen, through its own command-line tool and without the restart, and at low effort in its fast mode under the deadline; Opus at low effort under the deadline; and Opus in frozen time told that a 150\N{} or 300\N{} shove was coming.
-In Arm 2: one Fable session and one Astra session per setup.
+Arm 1 had Claude Fable 5.2 with time frozen, with the same one restart after a fall; OpenAI's GPT 6.2 Astra with time frozen, through its own command-line tool and without the restart, and at low effort in its fast mode under the deadline; Opus at low effort under the deadline; and Opus in frozen time told that a 150\N{} or 300\N{} shove was coming.
+Arm 2 had one Fable session and one Astra session per setup.
 They are reported separately and never pooled with the scored runs.

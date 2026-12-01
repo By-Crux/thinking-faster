@@ -2,31 +2,40 @@
 \label{sec:discussion}
 
 \paragraph{The clock first, then the bike.}
-The clock is the first obstacle, and on two of three setups the only one: with time frozen the model rode both e-bikes, five rides of six, more than we predicted.
-Free pedaling is where the second reason shows: with unlimited time per step and no practice, the model could not keep the bike up while driving it with its own legs through a freewheel.
-But the gap closed with very little experience: every pedaling controller the model wrote after practice pedals the course, and Fable, in a single run, finished on its restart after diagnosing its own fall.
-Whether knowing how a bicycle works is enough to ride one is an old question: \citet{polanyi1958personal} made the bicycle his example of tacit knowledge, since riders keep their balance by a rule they cannot state, and learning the rule would not teach anyone to ride.
-Here the answer depends on the clock: on the e-bikes knowing was enough, given time to apply it, which no human rider has.
-On free pedaling it was not: the controllers had the robot's geometry from their first practice ride, and each still failed one to three rides before it first finished.
+The clock is the first obstacle, and on two of three setups the only one.
+With time frozen the model rode both e-bikes, five rides of six, more than we predicted.
+The second reason shows on free pedaling, where with unlimited time per step and no practice the model could not keep the bike up while driving it with its own legs through a freewheel.
+But the gap closed with very little experience.
+Every pedaling controller the model wrote after practice pedals the course, and Fable, in a single run, finished on its restart after diagnosing its own fall.
+Whether knowing how a bicycle works is enough to ride one is an old question.
+\citet{polanyi1958personal} made the bicycle his example of tacit knowledge, since riders keep their balance by a rule they cannot state, and learning the rule would not teach anyone to ride.
+Here the answer depends on the clock.
+On the e-bikes knowing was enough, given time to apply it, which no human rider has.
+On free pedaling it was not, since the controllers had the robot's geometry from their first practice ride and still failed one to three rides each before they first finished.
 
 \paragraph{Why writing code works.}
 Writing a controller moves the model's thinking out of the control loop.
 In Arm 2 the model still does all the thinking, about an hour of it, but between rides; the loop itself runs the model's code 20 times a second, and no step ran late on any test ride.
-Practice also becomes something the model can inspect: it reads each ride's log and frames and runs its own analysis before changing the code.
+Practice also becomes something the model can inspect.
+It reads each ride's log and frames and runs its own analysis before changing the code.
 RAX reports the same shift as more of an agent's decisions move into code \citep{huang2026rax}.
-Because our first two arms hold the model fixed, the gain from the move is measured directly: on free pedaling, none of three rides step by step, against 41 of 42 test rides inside the practice range for the controllers.
+Because our first two arms hold the model fixed, the gain from the move is measured directly.
+On free pedaling the model finished none of three rides step by step, against 41 of 42 test rides inside the practice range for its controllers.
 
 \paragraph{Code as policy against PPO.}
-The policies' losses look like problems of reward and search: on the free e-bike two of three seeds settled in a stable but useless behaviour, circling the second gate, and on free pedaling every policy found ratcheting, which our reward never penalises.
-The model started with more: it knew the robot's geometry and turned the pedal stroke into inverse kinematics, which PPO had to find by search.
+The policies' losses look like problems of reward and search.
+On the free e-bike two of three seeds settled in a stable but useless behaviour, circling the second gate, and on free pedaling every policy found ratcheting, which our reward never penalises.
+The model started with more.
+It knew the robot's geometry and turned the pedal stroke into inverse kinematics, which PPO had to find by search.
 The policies' reward was tuned in the exploratory study; the model's sessions needed no such tuning.
 Beyond the practice range the two lose different rides, a split that may come from the policies' higher speed (Section~\ref{sec:res-compare}).
 
 \paragraph{The grounding view.}
 \citet{weng2026steerable} argues that faster inference does not supply dynamics grounding.
-Free pedaling agrees: unlimited time per step was not enough there.
+Free pedaling agrees, since unlimited time per step was not enough there.
 But under an analogous restriction, with unlimited reasoning and code but practice limited to the task's own rides and no other simulator, a few dozen practice rides were enough for the model to write controllers that match a trained policy inside their range.
-The pedaling controllers split along the essay's line: where the robot's limbs are came from memory, as the link offsets of the published G1, and how the bike moves came from practice.
+The pedaling controllers split along the essay's line.
+Where the robot's limbs are came from memory, as the link offsets of the published G1, and how the bike moves came from practice.
 The essay names Astra, the model line of our side-check model GPT 6.2 Astra, as lacking dynamics grounding.
 In single runs, Astra with time frozen rode both e-bikes, and its controllers finished 41 of 42 test rides inside the practice range.
 That does not settle the question for the essay's tasks, which are different from ours, but on this one the grounding a model lacks was supplied by a few dozen rides of its own.

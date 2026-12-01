@@ -8,7 +8,8 @@ What should carry over is the comparison between riders on a shared task, not th
 The G1 is a widely published robot, and the model recalled its geometry (Section~\ref{sec:res-arm2}); on a robot it does not know, its controllers would have had to measure it.
 
 \paragraph{Three runs per cell, single side checks.}
-Differences of one or two rides out of 42 are within the spread between sessions: on free pedaling the three sessions scored 4, 8 and 10 of 14 beyond the practice range.
+Differences of one or two rides out of 42 are within the spread between sessions.
+On free pedaling the three sessions scored 4, 8 and 10 of 14 beyond the practice range.
 Every side check is a single run.
 Fable's pedaling finish on its restart is one ride, and the low-effort deadline result is one ride.
 A restart is in the same, deterministic session, so it measures what a model does with one fall's experience, not a fresh attempt.
@@ -18,7 +19,7 @@ GPT 6.2 Astra ran through its own command-line tool rather than Claude Code; its
 A different mix beyond the range, with more grip rides or fewer hard shoves, would change which kind of controller looks more robust.
 
 \paragraph{One training recipe.}
-Arm 3 is a standard PPO baseline: one network, one reward, one set of hyperparameters and a fixed budget per setup, with no curriculum.
+Arm 3 is a standard PPO baseline, with one network, one reward, one set of hyperparameters, a fixed budget per setup and no curriculum.
 Training randomises only the test's own disturbances, shoves, backpacks and grip, not the robot's masses, motor strength or delays.
 The reward was tuned during the exploratory study, mainly on the bolted e-bike.
 A different reward, curriculum or budget might learn the free e-bike on every seed, or learn to pedal.

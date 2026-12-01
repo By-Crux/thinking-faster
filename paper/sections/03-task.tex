@@ -6,8 +6,9 @@
 A Unitree G1 humanoid, 1.3\m{} tall and 33\kg{} with 29 actuated joints, rides a bicycle in the MuJoCo physics simulator \citep{todorov2012mujoco}, using the G1 model from MuJoCo Menagerie \citep{menagerie2022github}.
 Each joint has a position servo with the real robot's torque limit.
 A rider sets target angles for the joints once every 50 milliseconds, which is 20 decisions a second.
-The bicycle has no steering motor: the handlebars turn freely, so the robot steers only through its arms and body.
-The bicycle is modelled on a kid's 22-inch city bike sized for the robot: 0.28\m{} wheel radius, a 0.88\m{} wheelbase, 0.07\m{} of trail and a steering axis tilted 19 degrees from vertical.
+The bicycle has no steering motor.
+The handlebars turn freely, so the robot steers only through its arms and body.
+The bicycle is modelled on a kid's 22-inch city bike sized for the robot, with a 0.28\m{} wheel radius, a 0.88\m{} wheelbase, 0.07\m{} of trail and a steering axis tilted 19 degrees from vertical.
 The e-bike weighs 12.3\kg{}, including a 4\kg{} motor and battery, and its rear hub motor is capped at 40\,N\,m.
 The pedal bike weighs 8.3\kg{}.
 Its 0.14\m{} cranks drive the rear wheel through a chain, two wheel turns per crank turn, with a freewheel that passes at most 70\,N\,m to the wheel; a rolling resistance coefficient of 0.015 and a drag area of 0.5\,m$^2$ slow it down.
@@ -16,9 +17,9 @@ The tyres' friction coefficient is 1.5, dry, unless a ride lowers it.
 \begin{figure*}[t]
 \centering
 \includegraphics[width=\linewidth]{figures/task.pdf}
-\caption{(a) The course from above: three gates 10, 20 and 30\m{} ahead, offset 2.5\m{} left, right and left, each two solid posts 3\m{} apart, and the finish at 40\m{}.
+\caption{(a) The course from above, with three gates 10, 20 and 30\m{} ahead, offset 2.5\m{} left, right and left, each two solid posts 3\m{} apart, and the finish at 40\m{}.
   (b)--(d) The robot on the bike at the start of a ride in the three setups, from its left.
-  Orange marks where it is held: the grips in every setup, the pelvis and feet on the bolted e-bike, and the clipped-in pedals on free pedaling.}
+  Orange marks where it is held, at the grips in every setup, the pelvis and feet on the bolted e-bike, and the clipped-in pedals on free pedaling.}
 \label{fig:task}
 \end{figure*}
 
@@ -46,12 +47,13 @@ The same course is ridden in three setups, in order of difficulty (Figure~\ref{f
 \paragraph{A solid bike.}
 The robot collides with its own body and with the bike's frame, fork, handlebar, motor, cranks and tyres; the tyres stand in for the wheels, whose spokes, rims and hubs are not solid.
 Each hand, foot and the pelvis passes through only its own grip, pedal or saddle.
-We state this because our first, exploratory version of the study did not have it: the robot could pass through the bike, and a check showed that the trained policies relied on that.
+We state this because our first, exploratory version of the study did not have it.
+There the robot could pass through the bike, and a check showed that the trained policies relied on that.
 Every result in this paper comes from the solid bike.
 The first study is described in Appendix~\ref{app:first}, and none of its results are used.
 
 \paragraph{Practice range and test rides.}
-A ride can be made harder in three ways: a sideways shove on the robot's torso lasting 0.1 seconds, a backpack on its back, and lower tyre grip.
+A ride can be made harder with a sideways shove on the robot's torso lasting 0.1 seconds, a backpack on its back, or lower tyre grip.
 Riders that practice (Sections~\ref{sec:arm2} and~\ref{sec:arm3}) may practice only inside a fixed range of these, given in Table~\ref{tab:range}.
 They are then scored on 28 held-out rides that they never see.
 Fourteen are inside the practice range and fourteen are beyond it; Table~\ref{tab:range} lists them.
