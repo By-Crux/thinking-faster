@@ -9,7 +9,7 @@ Every ride, session and policy is listed in Appendix~\ref{app:all}, generated fr
 Figure~\ref{fig:arm1} gives every first ride of Arm 1, by clock and setup.
 With time frozen, Opus finished five of nine first-attempt rides.
 With three seconds per step it finished none of nine, and in real time none of nine.
-The prompt, the model and the bike are the same in all three rows.
+The model, the bike and the prompt, apart from its sentences on the clock, are the same in all three rows.
 
 \begin{figure*}[t]
 \centering
@@ -17,7 +17,7 @@ The prompt, the model and the bike are the same in all three rows.
 \caption{Every first Arm 1 ride except the shove checks, by clock and setup, with the model choosing joint targets every 50\,ms.
   The three scored rides per cell are Claude Opus 5.5 at its highest reasoning effort; only the clock changes between rows.
   The side checks beside them are single rides, by Fable 5.2 and GPT 6.2 Astra with time frozen and by Opus at low effort and Astra at low effort in its fast mode under the deadline.
-  Real time had none.
+  Real time had no side checks.
   A filled mark finished, and a dot inside a ring finished on the session's one restart.}
 \label{fig:arm1}
 \end{figure*}
@@ -296,7 +296,7 @@ Wall time is not comparable either, because a session is bound by the model's th
 \subsection{Side checks}
 \label{sec:res-side}
 
-These are single runs and are not pooled with the scored ones.
+These single runs are not pooled with the scored ones.
 
 \paragraph{Other models, step by step.}
 Claude Fable 5.2 with time frozen finished both e-bikes, in 14.35 and 14.2 seconds; its free pedaling ride is in Section~\ref{sec:res-grounding}. GPT 6.2 Astra with time frozen, without the restart, finished the bolted e-bike in 10.7 seconds and the free e-bike in 10.55 seconds, and fell at 1.5 seconds on free pedaling.

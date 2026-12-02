@@ -2,7 +2,7 @@
  "as_of": "28 November 2026",
  "arm1": {
   "source": "runs/solid-arm1/<setup>-<clock>-<n>/summary.json on the Mini",
-  "first_thought": "between 5.7 and 164 seconds",
+  "first_thought": "between 5.7 and 283 seconds",
   "clocks": [
    {
     "name": "Frozen",

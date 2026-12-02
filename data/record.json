@@ -2,7 +2,7 @@
  "as_of": "28 November 2026",
  "arm1": {
   "source": "runs/solid-arm1/<setup>-<clock>-<n>/summary.json on the Mini",
-  "first_thought": "between 5.7 and 164 seconds",
+  "first_thought": "between 5.7 and 283 seconds",
   "clocks": [
    {
     "name": "Frozen",
@@ -294,7 +294,7 @@
  "appendix": {
   "_source": "paper/sections/appendix-pilots.tex and appendix-first-study.tex, whose comments name each number's source",
   "pilots": {
-   "intro": "Before the freeze we ran five pilots, each against a pass mark written into the build plan before it ran, where the plan gave one.",
+   "intro": "Before any scored run we ran five pilots, each against a pass mark written into the build plan before it ran, where the plan gave one.",
    "items": [
     "A rented 64-vCPU cloud machine, to measure training speed and redo the cost estimate. Two training pilots running on it at once trained 1,113 and 849 decisions a second.",
     "PPO with 64 rides at once on the bolted e-bike, for 12 million decisions. Of its last 5,000 training rides 4,992 finished, against a mark of 90%.",
@@ -306,7 +306,7 @@
   },
   "first_study": {
    "what": [
-    "The first study ran from 24 October to 5 November 2026. It had the same three arms on four setups, the three here and bolted pedaling, with one to four rides per Arm 1 cell and one Arm 2 session and one PPO policy per setup. Its free pedaling policy was handed a pedal stroke to play ahead of the crank, which the confirmatory policies are not.",
+    "The first study ran from 24 October to 5 November 2026. It had the same three arms on four setups, the three here and bolted pedaling, with one to four rides per Arm 1 cell, one Arm 2 session per setup, and one PPO policy on each of the three setups used here. Its free pedaling policy was handed a pedal stroke to play ahead of the crank, which the confirmatory policies are not.",
     "Its simulator had no contact between the robot and the bike's frame, fork, motor, cranks or wheels, or between the robot's own parts, so a limb could pass through them; on the free setups, contact boxes for the saddle and the pedals held the robot up."
    ],
    "check": [

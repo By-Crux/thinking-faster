@@ -229,7 +229,7 @@ def fig_scores():
          Line2D([], [], marker="D", ls="", ms=5.2, mfc="white", mec=PPO, mew=1.3, label="PPO seed 1, hinted"),
          Line2D([], [], marker="^", ls="", ms=5.2, mfc="#d9822b", mec="white", label="Fable 5.2 (side check)"),
          Line2D([], [], marker="s", ls="", ms=5.2, mfc="#2a9d8f", mec="white", label="GPT 6.2 Astra (side check)")]
-    fig.legend(handles=h, loc="upper center", ncol=5, frameon=False, bbox_to_anchor=(0.53, 1.0), handletextpad=0.1, columnspacing=1.0, fontsize=6.8)
+    fig.legend(handles=h, loc="upper center", ncol=5, frameon=False, bbox_to_anchor=(0.5, 1.0), handletextpad=0.1, columnspacing=0.8, fontsize=6.8)
     save(fig, "scores.pdf")
 
 

@@ -2,6 +2,7 @@
 \label{sec:riders}
 
 We call each way of riding an arm.
+In Arms 1 and 2 the model runs in a Claude Code session with only the tools described below, and no shell or web access.
 Table~\ref{tab:arms} summarises them.
 
 \begin{table*}[t]
@@ -48,7 +49,7 @@ Each cell of three setups by three clocks has three rides.
 \label{sec:arm2}
 
 In a fresh session, the model is asked to write a Python function, \texttt{control(state)}, that the simulation calls 20 times a second and that returns joint targets.
-The model can run its controller for a full ride under conditions it chooses from the practice range, read the ride's log and still frames from it, run its own analysis scripts, and edit its files.
+The model can run its controller for a full ride under conditions it chooses from the practice range, read the ride's log and still frames from it, run its own analysis scripts, and edit files in its own folder.
 A session ends when the model submits its controller, after 30 practice rides, or after 6 hours.
 If the practice rides run out first, the code that the last ride ran is taken as the answer.
 
@@ -77,14 +78,14 @@ On free pedaling the policy has to move its own legs.
 In our first study, plain training never produced a pedal stroke, so we fixed a ladder in advance.
 Two seeds train plainly.
 A seed has learned to pedal if its final policy finishes the plain ride and turns the cranks in full circles on it.
-Forward turns minus backward turns must be at least half of forward plus backward.
+Forward turns minus backward turns must be at least half of forward plus backward, a net forward share of at least 0.5.
 If either seed has, a third plain seed follows.
 If both fail, that failure is reported, and one further seed is trained with a small extra reward for leg targets that follow a pedal stroke we solved by hand.
-A policy trained with that hint was given something the model in Arm 2 had to work out for itself, and we say so wherever its result appears.
+A policy trained with that hint was given something the model in Arm 2 had to work out for itself, and it is one of PPO's three free pedaling policies in every total.
 
 \subsection{Side checks}
 
 Alongside the scored runs we ran single runs with other riders and settings.
 Arm 1 had Claude Fable 5.2 with time frozen, with the same one restart after a fall; OpenAI's GPT 6.2 Astra with time frozen, through its own command-line tool and without the restart, and at low effort in its fast mode under the deadline; Opus at low effort under the deadline; and Opus in frozen time told that a 150\N{} or 300\N{} shove was coming.
 Arm 2 had one Fable session and one Astra session per setup.
-They are reported separately and never pooled with the scored runs.
+They are reported apart and never pooled with the scored runs.

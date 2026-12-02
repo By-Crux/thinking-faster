@@ -2,7 +2,7 @@
 \label{sec:intro}
 
 Two reasons are usually given for why large language models do not control machines at the motor command level.
-The first is speed. A fast machine needs a new command several times per second, while a frontier model takes seconds to minutes to produce one.
+The first is speed. A fast machine needs a new command every few tens of milliseconds, while a frontier model takes seconds to minutes to produce one.
 Run in a closed loop on manipulation, a frontier model takes minutes per episode \citep{zhou2026gpt6}.
 The second is grounding. The model may not know the dynamics well enough to choose motor commands, however long it thinks \citep{weng2026steerable}.
 These reasons are often hard to test in physical systems where they are irremediably coupled.
@@ -25,21 +25,21 @@ The last two riders are scored on the same 28 held-out rides, half of them insid
 We find three things.
 \begin{enumerate}
   \item \textbf{The clock is the first obvious reason for failure.} With time frozen between steps, Claude Opus 5.5 finished 5 of 9 first-attempt rides.
-    With three seconds per step it finished none of 9, and in real time none of 9. In the real time runs it never got a single action in before the bike fell on its own (Figure~\ref{fig:arm1}).
+    With three seconds per step it finished none of 9, and in real time none of 9. In the real time runs it never got a single action in before the bike fell on its own (Figure~\ref{fig:strip-clock}).
     With time frozen, Claude Fable 5.2 and GPT 6.2 Astra each finished both e-bikes too.
     On the e-bikes, then, these models know enough to remain balanced and ride, and only the clock stops them.
     All three fell on free pedaling, but Fable then finished it on its restart after working out why it had fallen.
     It was the only one to do so in the study.
-  \item \textbf{Removing the clock is not enough on its own.} With unlimited time per step, Opus rode both e-bikes but fell within 4.5 seconds on every free pedaling ride, and again on each restart.
+  \item \textbf{Removing the clock is not enough on its own.} With unlimited time per step, Opus rode both e-bikes but fell within 4.5 seconds on every free pedaling ride, and within 8 seconds on each restart.
     Writing a controller and practicing it fixed that. All three of its pedaling controllers finish the course and turn the cranks in full circles.
     They place the feet on the crank circle by inverse kinematics, on the robot's link lengths, which the model recalled from memory with no model file to read.
-    What the model lacked on free pedaling does not seem to be geospatial understanding, grounding in the bike's dynamics, or even understanding of the G1's kinematics.
-    Instead, it seems to be experience of the activity, which a few dozen practice rides supplied.
+    Each had this geometry from its first practice ride and still failed one to three rides before it first finished.
+    So the model knew the G1's kinematics; what it lacked on free pedaling seems to be experience of how the bike moves under its own pedaling, which a few dozen practice rides supplied.
   \item \textbf{Code that practices holds up against a standard PPO baseline inside its range, on under a thousandth of the experience.} Inside the practice range the model's controllers finished 42, 39 and 41 of 42 test rides on the three setups, 
     against 42, 12 and 41 for PPO, after 19 to 30 practice rides, about 5{,}200 to 8{,}000 decisions, where PPO trained on 12 to 100 million.
     Beyond the range both break, and the totals are closer, 67 against 55.
     Between rides the model read each one's log, failures included, and reasoned about it before the next.
-    Two of three PPO seeds never learned the middle setup in their budget.
+    Two of three PPO seeds never learned the free e-bike in their budget.
     On free pedaling every policy, including one given a hint toward a pedal stroke, finished the course by ratcheting instead of pedaling, rocking the cranks back and forth so the freewheel passes each forward push to the wheel. Our reward pays for progress and never asked for full circles.
     These are problems of reward and search that a reward against ratcheting, a curriculum or more seeds might solve; the model's sessions needed none of that tuning.
 \end{enumerate}
