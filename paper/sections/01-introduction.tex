@@ -41,7 +41,7 @@ We find three things.
     Between rides the model read each one's log, failures included, and reasoned about it before the next.
     Two of three PPO seeds never learned the free e-bike in their budget.
     On free pedaling every policy, including one given a hint toward a pedal stroke, finished the course by ratcheting instead of pedaling, rocking the cranks back and forth so the freewheel passes each forward push to the wheel. Our reward pays for progress and never asked for full circles.
-    These are problems of reward and search that a reward against ratcheting, a curriculum or more seeds might solve; the model's sessions needed none of that tuning.
+    These look like problems of reward and search that a reward against ratcheting, a curriculum or more seeds might solve; the model's sessions needed none of that tuning.
 \end{enumerate}
 Each controller the model wrote took one session of 41 to 75 minutes, at an estimated 13 to 28 dollars at API prices.
 Each trained policy took 3 to 39 hours on a 64-vCPU cloud machine that ran two trainings at a time, at 5 to 71 dollars of its list price.
