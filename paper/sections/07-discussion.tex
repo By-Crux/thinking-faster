@@ -19,15 +19,12 @@ In Arm 2 the model still does all the thinking, about an hour of it, but between
 Practice also becomes something the model can inspect.
 It reads each ride's log and frames and runs its own analysis before changing the code.
 RAX reports the same shift as more of an agent's decisions move into code \citep{huang2026rax}.
-Because our first two arms hold the model fixed, the gain from writing and practicing code is measured on the same model.
-On free pedaling it finished none of three plain rides step by step, and its controllers all three.
 
 \paragraph{Code as policy against PPO.}
 The policies' losses look like problems of reward and search.
 On the free e-bike two of three seeds settled in a stable but useless behaviour, circling the second gate, and on free pedaling every policy found ratcheting, which our reward never penalises.
 The model started with more.
 It knew the robot's geometry and turned the pedal stroke into inverse kinematics, which PPO had to find by search.
-The policies' reward was tuned in the exploratory study; the model's sessions needed no such tuning.
 Beyond the practice range the two lose different rides, a split that may come from the policies' higher speed (Section~\ref{sec:res-compare}).
 
 \paragraph{The grounding view.}
@@ -38,7 +35,7 @@ The pedaling controllers split along the essay's line.
 Where the robot's limbs are came from memory, as the link offsets of the published G1, and how the bike moves came from practice.
 The essay names Astra, the model line of our side-check model GPT 6.2 Astra, as lacking dynamics grounding.
 In single runs, Astra with time frozen rode both e-bikes, and its controllers finished 41 of 42 test rides inside the practice range.
-That does not settle the question for the essay's tasks, which are different from ours, but on this one the grounding a model lacks was supplied by a few dozen rides of its own.
+That does not settle the question for the essay's tasks, which are different from ours.
 
 \paragraph{Follow-ups.}
 Several next steps follow from these results; we have not run them.
