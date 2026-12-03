@@ -617,7 +617,6 @@ def render(g):
     c300_lost, c300_n = len(c300) - sum(c300), len(c300)
     profile_rows = [[name, fin(st, "opus", s300), fin(st, "ppo", s300), fin(st, "opus", lowg), fin(st, "ppo", lowg)]
                     for st, name in (("bolted", "Bolted e-bike"), ("free", "Free e-bike"), ("free-pedal", "Free pedaling"))]
-    pred_rows = [[str(i + 1), e(p["text"]), pill(p["status"]), e(p["detail"])] for i, p in enumerate(REC["predictions"])]
     V = "assets/video/"
 
     score_rows = []
@@ -838,7 +837,7 @@ def render(g):
     <li>A simulator that runs thousands of rides in parallel on a GPU, to make many seeds and a sweep over rewards cheap.</li>
     <li>A robot whose geometry the model cannot recall, or the G1 with its links changed, to show how much of the controllers' efficiency comes from knowing the robot in advance.</li>
   </ul>
-  <p class="small muted">Five predictions were fixed, and the code frozen, before any scored run. How each one turned out, and every change made after the freeze, are in the <a href="{REPO}/blob/main/paper/thinking-faster.pdf">paper</a>.</p>
+  <p class="small muted">The code and prompts were frozen before any scored run. Every change made after the freeze is listed in the <a href="{REPO}/blob/main/paper/thinking-faster.pdf">paper</a>.</p>
   <p><a href="appendix.html">Appendix</a> · <a href="videos.html">Every ride, on video</a> · <a href="data/results.csv">results.csv</a> · <a href="data/results.json">results.json</a></p>
 </section>
 

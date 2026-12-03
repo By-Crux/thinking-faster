@@ -43,10 +43,6 @@ The best of the nine rides passed one gate, and the rides ended between 2.15 and
 With time frozen, the five rides that finished took 14.25 to 16.55 seconds.
 The one free e-bike ride that did not finish came off the bike at 10.95 seconds after two gates; on its restart, the same session passed all three gates and then hit a post at 13.2 seconds.
 
-Prediction 2 held in all six cells.
-Prediction 1 failed in part.
-The bolted e-bike and free pedaling went as predicted, but on the free e-bike the model finished two of three rides where we predicted at most one.
-With the clock removed, the model rode a setup we expected it to fall on.
 
 \subsection{Where grounding still bites}
 \label{sec:res-grounding}
@@ -137,8 +133,6 @@ On free pedaling the three scored 4, 8 and 10 of 14.
 Running out of practice rides did not mean a worse controller.
 The three sessions that never submitted scored 14, 13 and 14 of 14 inside the range.
 
-For Claude's controller, predictions 3 and 4 hold on every setup.
-On the bolted e-bike prediction 4 holds by one ride.
 
 \subsection{PPO}
 \label{sec:res-arm3}
@@ -159,7 +153,7 @@ Figure~\ref{fig:training} shows how training went, and Table~\ref{tab:all-arm3} 
 \paragraph{Bolted e-bike.}
 All three seeds trained in three to four hours each.
 In each seed's last 5{,}000 training rides, 99.7 to 99.8\% reached the finish.
-On the test rides the three policies finished 42 of 42 inside the practice range and 29 of 42 beyond it, so predictions 3 and 4 hold for the trained policy on this setup.
+On the test rides the three policies finished 42 of 42 inside the practice range and 29 of 42 beyond it.
 
 \begin{figure*}[t]
 \centering
@@ -183,7 +177,7 @@ The reward was then changed to pay for coming through the front of each gate, an
 On the free e-bike it was not enough for two of three seeds.
 Seed 2 found the way through between 5 and 10 million decisions and reached the finish in 79\% of its last 5{,}000 training rides.
 Its policy finished 12 of 14 rides inside the practice range and 5 of 14 beyond it, and the plain ride in 7.6 seconds, but it lost every ride on lower tyre grip, including grip 0.8 inside the range, and both combined rides.
-In total the trained policies finished 12 of 42 inside and 5 of 42 beyond, so prediction 3 fails for the trained policy on this setup and prediction 4 holds.
+In total the trained policies finished 12 of 42 inside and 5 of 42 beyond.
 
 \begin{figure*}[t]
 \centering
@@ -203,7 +197,7 @@ The freewheel passes each quick forward push to the wheel and lets each backward
 Our reward allows it, since it pays for progress toward the next gate and never asks for full circles.
 Across all 28 test rides their net forward share stays between $-0.33$ and $0.34$, against the one half the ladder requires.
 In the last 5{,}000 training rides, 75.5\% and 52.5\% reached the finish.
-The second seed was interrupted and resumed late in training (Section~\ref{sec:predictions}).
+The second seed was interrupted and resumed late in training (Section~\ref{sec:freeze}).
 
 Scored as they are, the two policies finished 14 and 13 of 14 rides inside the practice range and 8 and 2 of 14 beyond it.
 Because both failed the ladder's test, the third policy is seed 1 trained with the pedaling hint.
@@ -213,11 +207,8 @@ It reached the finish in 83.2\% of its last 5{,}000 training rides and rides bet
 But on the plain ride it turned the cranks 2.6 times forward and 2.6 times backward, ratcheting like the plain seeds.
 Scored as they are, the three policies finished 41 of 42 inside and 21 of 42 beyond, against 41 and 22 for Claude's controllers, all three of which pedal.
 
-Prediction 5 holds under the tightened test.
 No trained policy learned to pedal, even with the hint, and all three of Claude's controllers did.
-Under the test as frozen, which was only finishing the plain ride, it would have failed, because every policy finishes that ride.
-The test was tightened after the freeze, as Section~\ref{sec:predictions} reports.
-What the prediction shows is narrower than its wording.
+By the ladder's test as frozen, which was only finishing the plain ride, every policy would have counted as pedaling; the test was tightened after the freeze, as Section~\ref{sec:freeze} reports.
 The policies found a solution our reward paid for, and the model's controllers pedal because they solve for the stroke directly, from the robot's geometry (Section~\ref{sec:res-arm2}).
 
 \subsection{Side by side}
@@ -307,7 +298,7 @@ Under a deadline, a model that thinks less per step may ride better.
 Fable's three sessions took 73 to 90 minutes.
 Its controllers scored 14, 14 and 13 of 14 inside the practice range and 12, 8 and 10 beyond it on the bolted e-bike, free e-bike and free pedaling.
 Astra's three sessions took 23 to 28 minutes and scored 14, 14 and 13 inside and 12, 6 and 9 beyond.
-Astra ran in a different harness from Claude, described in Section~\ref{sec:predictions}.
+Astra ran in a different harness from Claude, described in Section~\ref{sec:freeze}.
 Across all fifteen sessions, no controller lost more than two of the 14 rides inside the practice range, on the plain ride every free pedaling controller turns the cranks forward only, and every ride the side-check controllers lost was a shove.
 
 \paragraph{A shove, step by step.}

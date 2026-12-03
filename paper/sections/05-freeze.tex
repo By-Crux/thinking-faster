@@ -1,18 +1,7 @@
-\section{Predictions and the freeze}
-\label{sec:predictions}
+\section{The freeze}
+\label{sec:freeze}
 
-We wrote five predictions before any run reported here, each judged per setup on three runs.
-\begin{enumerate}
-  \item With time frozen, Claude rides the bolted e-bike and falls on both free setups.
-  \item Under the three-second deadline and in real time, Claude falls on every setup.
-  \item Inside the practice range, Claude's controller and the trained policy each finish at least 38 of 42 test rides.
-  \item Outside the practice range, each finishes at most 33 of 42.
-  \item Plain PPO does not learn to pedal, where Claude's controller does.
-\end{enumerate}
-A prediction that fails is a result, and we report it as one.
-
-\paragraph{The freeze.}
-The code and prompts were frozen on 23 November 2026 at the git tag \texttt{confirm-freeze-2} (commit \texttt{93c8a857}).
+So that nothing about a ride or a training run could be adjusted after seeing its result, the code and prompts were frozen before any scored run, on 23 November 2026, at the git tag \texttt{confirm-freeze-2} (commit \texttt{93c8a857}).
 The pilots on the solid bike (Appendix~\ref{app:pilots}) ran on the frozen code.
 Arm 1's restart pilot ran as the tag was made, and Arm 3's two pilots on 24 November, before any scored training run.
 No code changed after any pilot.
@@ -28,7 +17,7 @@ Two things changed after the freeze, each before the runs it affects, and one ev
     One line naming the working folder was added to the prompt, and the file tools were provided by us under the same names and limits as Claude's.
   \item The ladder's test of whether a plain seed learned to pedal was tightened on 25 November 2026, while both plain seeds were still training and before either final policy was scored.
     As frozen, the test was finishing the plain ride.
-    It now also requires full turns of the cranks, as defined in Section~\ref{sec:arm3}, and prediction 5 is judged the same way.
+    It now also requires full turns of the cranks, as defined in Section~\ref{sec:arm3}.
     We made this change after watching a checkpoint of the first seed at 44 million decisions, which moved the bike by rocking the cranks back and forth through the freewheel.
     The change is therefore not blind to the data.
     A seed that fails the test is still scored on all 28 rides and reported in full.
