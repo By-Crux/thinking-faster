@@ -77,7 +77,6 @@ Because the simulation is deterministic, it replayed its first ride's commands e
 From there it held its waist targets constant to the finish, where on the first ride waist roll had ranged from $-0.30$ to $+0.05$.
 It finished in 15.55 seconds, pedaling 8.1 turns forward and none back (Figure~\ref{fig:strip-fable}).
 The restart was therefore not an independent second try.
-It began by reproducing the first ride, and changed what came after.
 It is a single run, and Opus's three restarts on the same setup each fell within 8 seconds.
 
 \subsection{Code as policy}
@@ -172,9 +171,8 @@ In 50 million decisions each finished exactly one training ride, of 199{,}475 an
 Seed 1 fell on 25 and ran out of time on 3, and seed 3 fell on 17 and ran out of time on 11.
 The circling is a stable place for the policy to stop.
 It keeps the bike up and so avoids the penalty for a fall, while the sharp turn through the gate risks one.
-The exploratory study's first bolted training run circled the second gate the same way, from 10 to 40 million decisions, while the policy could not tell which side of a gate it was on.
-The reward was then changed to pay for coming through the front of each gate, and the policy was told where it was on the course; that is the reward used here.
-On the free e-bike it was not enough for two of three seeds.
+The reward already pays for coming through the front of each gate, and the policy is told where it is on the course, both changes made in the exploratory study after a bolted training run circled the second gate the same way.
+On the free e-bike that was not enough for two of three seeds.
 Seed 2 found the way through between 5 and 10 million decisions and reached the finish in 79\% of its last 5{,}000 training rides.
 Its policy finished 12 of 14 rides inside the practice range and 5 of 14 beyond it, and the plain ride in 7.6 seconds, but it lost every ride on lower tyre grip, including grip 0.8 inside the range, and both combined rides.
 In total the trained policies finished 12 of 42 inside and 5 of 42 beyond.
@@ -199,7 +197,7 @@ Across all 28 test rides their net forward share stays between $-0.33$ and $0.34
 In the last 5{,}000 training rides, 75.5\% and 52.5\% reached the finish.
 The second seed was interrupted and resumed late in training (Section~\ref{sec:freeze}).
 
-Scored as they are, the two policies finished 14 and 13 of 14 rides inside the practice range and 8 and 2 of 14 beyond it.
+The two policies finished 14 and 13 of 14 rides inside the practice range and 8 and 2 of 14 beyond it.
 Because both failed the ladder's test, the third policy is seed 1 trained with the pedaling hint.
 It did not learn to pedal either.
 The hint is small, at most 0.1 per step against about 0.15 for rolling at 3\,m/s.
@@ -209,7 +207,7 @@ Scored as they are, the three policies finished 41 of 42 inside and 21 of 42 bey
 
 No trained policy learned to pedal, even with the hint, and all three of Claude's controllers did.
 By the ladder's test as frozen, which was only finishing the plain ride, every policy would have counted as pedaling; the test was tightened after the freeze, as Section~\ref{sec:freeze} reports.
-The policies found a solution our reward paid for, and the model's controllers pedal because they solve for the stroke directly, from the robot's geometry (Section~\ref{sec:res-arm2}).
+The policies found a solution our reward paid for, and Claude's controllers pedal because they solve for the stroke directly, from the robot's geometry (Section~\ref{sec:res-arm2}).
 
 \subsection{Side by side}
 \label{sec:res-compare}
@@ -303,5 +301,4 @@ Across all fifteen sessions, no controller lost more than two of the 14 rides in
 
 \paragraph{A shove, step by step.}
 Told that a shove was coming, Opus in frozen time finished after a 150\N{} shove on both e-bike setups.
-At 300\N{} it hit a post on the bolted e-bike.
-The 300\N{} ride on the free e-bike came off at 2.65 seconds, before the shove was due at 5 seconds, so it tests nothing.
+At 300\N{} it hit a post on the bolted e-bike, and on the free e-bike it came off at 2.65 seconds, before the shove was due.

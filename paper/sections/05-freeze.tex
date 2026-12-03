@@ -1,20 +1,13 @@
-\section{The freeze}
+\subsection{The freeze}
 \label{sec:freeze}
 
 So that nothing about a ride or a training run could be adjusted after seeing its result, the code and prompts were frozen before any scored run, on 23 November 2026, at the git tag \texttt{confirm-freeze-2} (commit \texttt{93c8a857}).
-The pilots on the solid bike (Appendix~\ref{app:pilots}) ran on the frozen code.
-Arm 1's restart pilot ran as the tag was made, and Arm 3's two pilots on 24 November, before any scored training run.
-No code changed after any pilot.
-The one pilot that failed, of the pedaling hint, changed nothing, because the hinted seed was the ladder's single fallback from the start, to be trained only if both plain seeds failed to pedal.
-Every run records two fingerprints, \texttt{420728fb41a5} for the code that shapes a ride (the environment, the ride server and Arm 1's launcher) and \texttt{d8ff1c9b93c2} for the training code.
-Every scored ride and training run carries the frozen fingerprint.
+Every run records two fingerprints, \texttt{420728fb41a5} for the code that shapes a ride (the environment, the ride server and Arm 1's launcher) and \texttt{d8ff1c9b93c2} for the training code, and every scored ride and training run carries the frozen ones.
+The pilots ran on the frozen code and led to no code change (Appendix~\ref{app:pilots}).
 
-\paragraph{Changes after the freeze.}
 Two things changed after the freeze, each before the runs it affects, and one event interrupted two training runs.
 \begin{itemize}
-  \item The GPT 6.2 Astra sessions in Arm 2 were added as a side check.
-    Their launcher sits outside the frozen code, and the Arm 2 server, sandbox, limits and prompt are the frozen ones.
-    One line naming the working folder was added to the prompt, and the file tools were provided by us under the same names and limits as Claude's.
+  \item The GPT 6.2 Astra sessions in Arm 2 were added as a side check, under a launcher outside the frozen code; the server, sandbox, limits and prompt are the frozen ones, apart from one prompt line naming the working folder and file tools we provided under the same names and limits as Claude's.
   \item The ladder's test of whether a plain seed learned to pedal was tightened on 25 November 2026, while both plain seeds were still training and before either final policy was scored.
     As frozen, the test was finishing the plain ride.
     It now also requires full turns of the cranks, as defined in Section~\ref{sec:arm3}.
@@ -22,9 +15,6 @@ Two things changed after the freeze, each before the runs it affects, and one ev
     The change is therefore not blind to the data.
     A seed that fails the test is still scored on all 28 rides and reported in full.
     All three of Claude's controllers pass it, with 9.0 to 10.3 forward turns on the plain ride and none backward.
-  \item The second plain seed on free pedaling was interrupted on 26 November 2026 at 95.6 of 100 million decisions, when the cloud machine ended the login session that held both training runs.
-    It was resumed from its last save, at 94 million decisions, with the trainer's own resume, which is part of the frozen code.
-    A resumed run is not identical to an uninterrupted one, because the random seeds of the simulated rides restart at the resume point.
-    The first free e-bike seed, at 1.8 million decisions and before its first resumable save, was restarted from zero.
-    We kept the resumed run.
+  \item On 26 November 2026 the cloud machine ended the login session that held two training runs.
+    The second plain seed on free pedaling, at 95.6 of 100 million decisions, was resumed from its last save at 94 million with the trainer's own resume, so the random seeds of its simulated rides restart at that point; the first free e-bike seed, at 1.8 million decisions and before its first resumable save, was restarted from zero.
 \end{itemize}

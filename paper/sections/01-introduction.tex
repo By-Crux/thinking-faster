@@ -5,13 +5,13 @@ Two reasons are usually given for why large language models do not control machi
 The first is speed. A fast machine needs a new command every few tens of milliseconds, while a frontier model takes seconds to minutes to produce one.
 Run in a closed loop on manipulation, a frontier model takes minutes per episode \citep{zhou2026gpt6}.
 The second is grounding. The model may not know the dynamics well enough to choose motor commands, however long it thinks \citep{weng2026steerable}.
-These reasons are often hard to test in physical systems where they are irremediably coupled.
+In physical systems the two are hard to separate.
 But they have independent solutions.
 If speed is the obstacle, faster inference, or a slow model above a fast controller \citep{shi2025hirobot,nvidia2026gr00t2}, is enough.
 If grounding is the obstacle, no amount of speed will help.
 The model then needs experience of the dynamics, either built in by training on robot data, as in robotics-first models such as $\pi_0$ \citep{black2025pi0}, or gathered by practicing on the machine itself.
 
-Simulation is a perfect environment to test both independently.
+In simulation we can test them separately.
 We chose bicycle riding as a clear case of fast control that depends on dynamics, since the rider has to react quickly and the bike stays up only through how the rider steers and shifts its weight.
 A simulated humanoid robot rides a bicycle through a slalom.
 We test three riders on three setups, and on each setup all three get the same robot, bike and course.
@@ -20,11 +20,11 @@ The first rider, direct control, is a large language model choosing the robot's 
 We test three clocks. First we pause the simulation between steps, which come 20 times a second, so time waits for the model to reason; then we give the model three seconds per step; and finally we run the simulation in real time.
 The second rider, code as policy \citep{liang2022code}, is the same model writing a controller and practicing it on full rides.
 The third is a small neural network trained with PPO on the same range of practice conditions.
-The last two riders are scored on the same 28 held-out rides, half of them inside the conditions they practiced on and half outside.
+The last two riders are scored on the same 28 held-out rides, half of them inside the conditions they practiced on and half beyond them.
 
 We find three things.
 \begin{enumerate}
-  \item \textbf{The clock is the first obvious reason for failure.} With time frozen between steps, Claude Opus 5.5 finished 5 of 9 first-attempt rides.
+  \item \textbf{The clock is the first obstacle.} With time frozen between steps, Claude Opus 5.5 finished 5 of 9 first-attempt rides.
     With three seconds per step it finished none of 9, and in real time none of 9. In the real time runs it never got a single action in before the bike fell on its own (Figure~\ref{fig:strip-clock}).
     With time frozen, Claude Fable 5.2 and GPT 6.2 Astra each finished both e-bikes too.
     On the e-bikes, then, these models know enough to remain balanced and ride, and only the clock stops them.
@@ -37,13 +37,10 @@ We find three things.
   \item \textbf{Code that practices holds up against a standard PPO baseline inside its range, on under a thousandth of the experience.} Inside the practice range the model's controllers finished 42, 39 and 41 of 42 test rides on the three setups, 
     against 42, 12 and 41 for PPO, after 19 to 30 practice rides, about 5{,}200 to 8{,}000 decisions, where PPO trained on 12 to 100 million.
     Beyond the range both break, and the totals are closer, 67 against 55.
-    Two of three PPO seeds never learned the free e-bike in their budget.
-    On free pedaling every policy, including one given a hint toward a pedal stroke, finished the course by ratcheting instead of pedaling, rocking the cranks back and forth so the freewheel passes each forward push to the wheel. Our reward pays for progress and never asked for full circles.
+    Two of three PPO seeds never learned the free e-bike in their budget, and on free pedaling every policy, including one given a hint toward a pedal stroke, finished the course by ratcheting the cranks back and forth through the freewheel, which our reward never penalised.
     These look like problems of reward and search that a reward against ratcheting, a curriculum or more seeds might solve; the model's sessions needed none of that tuning.
 \end{enumerate}
-Each controller the model wrote took one session of 41 to 75 minutes, at an estimated 13 to 28 dollars at API prices.
-Each trained policy took 3 to 39 hours on a 64-vCPU cloud machine that ran two trainings at a time, at 5 to 71 dollars of its list price.
-That is simulation on CPUs; a simulator that runs thousands of rides in parallel on one GPU \citep{zakka2025playground} would cut the hours and dollars, though not the decisions.
+Each controller the model wrote took one session of 41 to 75 minutes, at an estimated 13 to 28 dollars at API prices, and each trained policy 3 to 39 hours on a 64-vCPU cloud machine, at 5 to 71 dollars of its list price (Section~\ref{sec:res-cost}).
 
 Our contributions are (1) a design that separates speed from grounding by holding the model, prompt and task fixed and changing only the clock; (2) a like-for-like comparison of a model-written controller and a trained 
 policy on the same held-out rides, inside and beyond a shared practice range, including which rides each one fails; and (3) the code, prompts and data behind every number, released with the 
