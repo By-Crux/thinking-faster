@@ -5,16 +5,16 @@
 A language model can stay out of the control loop by writing the program that runs in it.
 Code as Policies has the model write policy code against perception and control interfaces \citep{liang2022code}.
 Eureka and Language to Rewards have it write reward functions that a learner or an optimiser then turns into behaviour \citep{ma2024eureka,yu2023language}.
-ControlHarbor, the closest benchmark to our second arm, has coding agents write Python controllers for 44 tasks over 13 plants, including MuJoCo humanoids, graded on held-out seeds under perturbations, and compares them with reinforcement learning \citep{wei2026controlharbor}.
-RAX has an agent explore online and distil what it learns into code, and reports that latency and token use fall as more of its decisions are made by that code \citep{huang2026rax}.
+ControlHarbor, the closest benchmark to our second arm, has coding agents write Python controllers for 44 tasks over 13 plants, including a MuJoCo humanoid, graded on held-out seeds under perturbations, and compares them with reinforcement learning on four of the plants \citep{wei2026controlharbor}.
+RAX has an agent explore online and compile what it learns into programs, and reports that latency and token use fall as more of its decisions are made by that code \citep{huang2026rax}.
 Our second arm is in this family.
-What we add is a controlled version of that comparison on fast, joint-level control. The same model, on the same task, also decides every step itself under three clocks that change nothing else, and a policy trained with PPO on the same practice range is scored alongside.
+We add a controlled comparison on fast, joint-level control, in which the same model also decides every step itself under three clocks that change nothing else, and a PPO policy trained on the same practice range is scored alongside.
 
 \paragraph{Language models that command the motors.}
 Prompt a Robot to Walk has a language model output joint targets for a simulated quadruped at 10\,Hz, tracked by a PD controller, with the simulation paused while the model infers \citep{wang2024prompt}.
 That pause is our frozen clock.
 Language models can also continue numeric action sequences in context, including a stabilising cart-pole controller \citep{mirchandani2023large}.
-A general multimodal model has been run in a closed loop on manipulation benchmarks through an agent harness, at minutes per episode \citep{zhou2026gpt6}.
+A general multimodal model has been run in a closed loop on manipulation benchmarks through an agent framework, at minutes per episode \citep{zhou2026gpt6}.
 None of these holds the model fixed and changes only the time it is given.
 
 \paragraph{A slow model above a fast controller.}
@@ -22,24 +22,18 @@ Deployed systems live with a slow model in several ways.
 SayCan has a language model choose among learned skills \citep{ahn2022can}.
 $\pi_0$ reaches 50\,Hz by emitting chunks of actions \citep{black2025pi0}.
 Hi Robot runs a high-level model less often than the low-level policy it instructs \citep{shi2025hirobot}.
-GR00T 2 drives a humanoid through three levels. A model predicts 1.6-second chunks of whole-body motion about once a second, a controller turns them into joint position targets at 50\,Hz, and the robot's joint controllers run at 1000\,Hz.
-GR00T 2 can also run under a frontier multimodal agent that writes code and calls it as a tool \citep{nvidia2026gr00t2}.
-These systems accommodate inference latency through learned skills, action chunks or hierarchical control.
+GR00T 2 Turbo drives a humanoid through three levels, planning 1.6-second chunks of whole-body motion about once a second, which a controller turns into joint targets at 50\,Hz for joint controllers running at 1000\,Hz, and it can run under a frontier reasoning agent that writes code and calls it as a tool \citep{nvidia2026gr00t2}.
 Our first arm asks how much of the obstacle is speed by taking the clock away.
 
 \paragraph{The grounding view.}
 \citet{weng2026steerable} argues that knowing where things are is not knowing how they move, and that faster inference does not supply the second.
-In that account a policy acquires it through its own closed-loop interaction, while a model-based controller accounts for the dynamics through explicit physical modelling.
-The essay names Astra, the model line of GPT 6.2 Astra, one of our side-check models, as having the first kind of grounding but not the second.
-It proposes a test in which unlimited reasoning time and code generation are allowed but calling a simulator, including through model-predictive control or hand-written dynamics rollouts, is not.
+The essay names Astra, the model line of GPT 6.2 Astra, one of our side-check models, as having spatial grounding but lacking dynamics grounding.
+It poses a challenge in which unlimited reasoning time and code generation are allowed but calling a simulator, including through model-predictive control or hand-written dynamics rollouts, is not.
 We study an analogous restriction.
-In our second arm, practice is limited to the task's own rides, with no other simulator and no dynamics rollouts.
-Our design tests the essay's claim in the first arm, where the model gets unlimited time but no practice, and in the second, where it gets practice on the task but no simulator of its own.
-Plumb, in which an agent builds a simulation of a scene by fitting physical parameters \citep{liang2026plumb}, is the route that restriction rules out.
+Our first arm gives the model unlimited time but no practice, and our second gives it practice on the task's own rides, with no other simulator and no dynamics rollouts.
 
 \paragraph{Riding a bicycle.}
 A bicycle's lean and steer are coupled.
-It stays up by steering towards the side it leans to, which a rider does actively and which, in a range of speeds, the bicycle's own geometry does passively.
-Its linearised dynamics are well understood \citep{meijaard2007linearized}.
+It stays up by steering towards the side it leans to, which a rider does actively and which, in a range of speeds, the bicycle's own geometry does passively \citep{meijaard2007linearized}.
 That makes it a long-standing control and reinforcement-learning task, from riding to a goal with shaped rewards \citep{randlov1998learning} to learned stunts on a simulated rider \citep{tan2014learning}.
 We use it because it is fast, unforgiving and well defined, and because pedaling adds a second skill, turning the cranks with the legs, that a model cannot do by steering alone.
