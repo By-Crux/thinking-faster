@@ -4,6 +4,8 @@
 
 A simulated Unitree G1 humanoid rides a bicycle through a slalom in three setups. It is ridden three ways: by a frontier model choosing joint targets at every step under three clocks, by a controller the model wrote and practiced, and by a PPO policy. The aim is to separate whether a language model is too slow to control a machine, or does not know it well enough.
 
+Paper: https://arxiv.org/abs/2612.06920
+
 Project page: https://by-crux.github.io/thinking-faster/
 
 ## In this repository
